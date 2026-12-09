@@ -1,0 +1,41 @@
+services:
+  phone-relay:
+    build:
+      context: ../..
+      dockerfile: services/phone-relay/Dockerfile
+    container_name: crewbot-phone-relay
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: "${HOST:-127.0.0.1}"
+      PORT: "${PORT:-8788}"
+      RELAY_NODE_NAME: "${RELAY_NODE_NAME:-relay.zzyxiangnian.xyz}"
+      WEB_CLIENT_DIR: "${WEB_CLIENT_DIR:-/app/mobile-pwa}"
+      RELAY_MAX_CONNECTIONS: "${RELAY_MAX_CONNECTIONS:-20000}"
+      RELAY_MAX_HOSTS: "${RELAY_MAX_HOSTS:-2000}"
+      RELAY_MAX_TUNNELS: "${RELAY_MAX_TUNNELS:-10000}"
+      RELAY_MAX_TUNNELS_PER_HOST: "${RELAY_MAX_TUNNELS_PER_HOST:-16}"
+      RELAY_RATE_LIMIT_PER_MIN: "${RELAY_RATE_LIMIT_PER_MIN:-120}"
+      RELAY_MAX_SOCKETS_PER_IP: "${RELAY_MAX_SOCKETS_PER_IP:-128}"
+    volumes:
+      - ../../out/mobile-pwa:/app/mobile-pwa:ro
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          'const p = process.env.PORT || "8788"; fetch("http://127.0.0.1:" + p + "/healthz").then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))',
+        ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

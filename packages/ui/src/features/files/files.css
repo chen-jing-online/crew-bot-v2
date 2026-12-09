@@ -1,0 +1,2135 @@
+/*
+ * Files and storage (issue 496). The storage bar takes its hues from the
+ * `--crewbot-chart-storage-*` tokens in a fixed order; everything else uses the
+ * shared text, surface and space tokens.
+ */
+
+/* Storage bar ------------------------------------------------------------- */
+
+.storage-usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+}
+
+.storage-usage [data-group="workspaces"] {
+  --storage-color: var(--crewbot-chart-storage-workspaces);
+}
+.storage-usage [data-group="files"] {
+  --storage-color: var(--crewbot-chart-storage-files);
+}
+.storage-usage [data-group="chats"] {
+  --storage-color: var(--crewbot-chart-storage-chats);
+}
+.storage-usage [data-group="downloads"] {
+  --storage-color: var(--crewbot-chart-storage-downloads);
+}
+.storage-usage [data-group="runtimes"] {
+  --storage-color: var(--crewbot-chart-storage-runtimes);
+}
+.storage-usage [data-group="app"] {
+  --storage-color: var(--crewbot-chart-storage-app);
+}
+
+/* A 2px surface gap between segments; each segment keeps a minimum width so a
+   small share stays a visible mark next to its legend row. */
+.storage-usage-bar {
+  display: flex;
+  height: var(--crewbot-space-2);
+  gap: var(--crewbot-space-0-5);
+}
+
+.storage-usage-segment {
+  min-width: 4px;
+  flex-basis: 0;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--storage-color);
+  transition: opacity var(--crewbot-duration-fast) ease;
+}
+
+.storage-usage[data-hovering="true"] :is(.storage-usage-segment, .storage-usage-legend-row):not([data-active]) {
+  opacity: 0.35;
+}
+
+.storage-usage-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--crewbot-space-1) var(--crewbot-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.storage-usage-legend-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-1) 0;
+  font-size: var(--crewbot-text-md);
+  transition: opacity var(--crewbot-duration-fast) ease;
+}
+
+.storage-usage-swatch {
+  width: var(--crewbot-space-2);
+  height: var(--crewbot-space-2);
+  align-self: center;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--storage-color);
+}
+
+.storage-usage-legend-label {
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storage-usage-legend-value {
+  color: var(--crewbot-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.storage-usage-legend-percent {
+  min-width: 4ch;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* Storage page ------------------------------------------------------------ */
+
+.storage-overview {
+  container-type: inline-size;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-8);
+  color: var(--crewbot-text-primary);
+}
+
+.storage-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+}
+
+.storage-summary-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-3);
+}
+
+.storage-summary-label {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.storage-summary-total {
+  margin: var(--crewbot-space-1) 0;
+  font-size: var(--crewbot-text-display);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.storage-summary-total-skeleton {
+  width: 140px;
+  height: 36px;
+  margin: var(--crewbot-space-1) 0;
+}
+
+.storage-summary-caption {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.storage-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border-grouped);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-grouped);
+}
+
+.storage-message-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--crewbot-text-muted);
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.storage-message[role="alert"] .storage-message-icon {
+  color: var(--crewbot-danger-text);
+}
+
+.storage-message-title {
+  margin: 0;
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.storage-message-description {
+  margin: var(--crewbot-space-0-5) 0 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.storage-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+}
+
+.storage-section-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+}
+
+.storage-section-heading {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.storage-section-aside {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.storage-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border-grouped);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-grouped);
+  list-style: none;
+}
+
+.storage-rows > li + li {
+  border-top: 1px solid var(--crewbot-border-grouped);
+}
+
+.storage-row.ui-button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 52px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-4);
+  border-radius: 0;
+  text-align: start;
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.storage-row-avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+}
+
+.storage-row-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.storage-row-title {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.storage-row-meta {
+  overflow: hidden;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One series, so the share bar is one neutral hue; the size beside it is the
+   readable value. Scaled to the largest agent, so the top agent fills it. */
+.storage-row-share {
+  width: 96px;
+  height: 6px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-hover);
+}
+
+.storage-row-share-fill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-muted);
+}
+
+.storage-row-size {
+  display: flex;
+  min-width: 72px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.storage-row-percent {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.storage-row-chevron {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--crewbot-text-dim);
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* Right to left, the arrow points the other way. */
+.storage-row-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.storage-cleanup-row {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-4);
+}
+
+.storage-cleanup-row .storage-row-meta {
+  white-space: normal;
+}
+
+.storage-subview-header {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+/* The same size as the back icon in the settings panel header. */
+.storage-subview-back > svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.storage-subview-header h3 {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+@container (max-width: 520px) {
+  .storage-row-share {
+    display: none;
+  }
+}
+
+/* File list ---------------------------------------------------------------- */
+
+.file-list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+}
+
+.file-list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.file-list-search {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+}
+
+.file-list-search-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--crewbot-space-2);
+  width: 14px;
+  height: 14px;
+  color: var(--crewbot-text-muted);
+  pointer-events: none;
+  stroke-width: var(--crewbot-icon-stroke);
+  transform: translateY(-50%);
+}
+
+.file-list-search .file-list-search-input {
+  width: 100%;
+  padding-inline-start: calc(var(--crewbot-space-2) + 14px + var(--crewbot-space-1-5));
+}
+
+.file-list-toolbar > .ui-select {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.file-list-sort {
+  width: 120px;
+}
+
+.file-list[data-compact="true"] .file-list-sort {
+  width: auto;
+}
+
+.file-list-filters {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-1);
+}
+
+.file-list[data-compact="true"] .file-list-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.file-list-filter.ui-button {
+  flex: 0 0 auto;
+  gap: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  color: var(--crewbot-text-muted);
+}
+
+.file-list-filter.ui-button[aria-pressed="true"] {
+  background: var(--crewbot-bg-control-active);
+  color: var(--crewbot-text-primary);
+}
+
+.file-list-filter-count {
+  color: var(--crewbot-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.file-list-filter[aria-pressed="true"] .file-list-filter-count {
+  color: var(--crewbot-text-secondary);
+}
+
+.file-list-summary {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.file-list-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+}
+
+.file-list-group + .file-list-group {
+  margin-top: var(--crewbot-space-2);
+}
+
+.file-list-group-heading {
+  margin: 0;
+  padding: 0 var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.file-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file-list-skeleton {
+  height: 48px;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.file-list-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-8) var(--crewbot-space-4);
+  text-align: center;
+}
+
+.file-list-message-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--crewbot-danger-text);
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.file-list-empty-icon,
+.library-empty-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--crewbot-text-muted);
+}
+
+.file-list-message-title {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.file-list-message-description {
+  max-width: 320px;
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  padding-inline-end: var(--crewbot-space-1);
+  border-radius: var(--crewbot-radius-md);
+}
+
+.file-row:hover,
+.file-row:focus-within {
+  background: var(--crewbot-hover);
+}
+
+.file-row-main.ui-button {
+  display: flex;
+  min-width: 0;
+  height: auto;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-2);
+  text-align: start;
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.file-row-main.ui-button:hover {
+  background: transparent;
+}
+
+/* A missing or remote file cannot preview, but its row still reads as a row
+   rather than a disabled control. */
+.file-row-main.ui-button:disabled {
+  opacity: 1;
+}
+
+.files-file-visual {
+  --file-reference-color: var(--crewbot-text-secondary);
+  --file-reference-soft: var(--crewbot-bg-control);
+
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--file-reference-soft);
+  color: var(--file-reference-color);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+/* The shared danger colour is too dark for 12px text on its soft fill. */
+.files-file-visual[data-file-tone="document"] {
+  color: var(--crewbot-danger-text);
+}
+
+.files-file-visual[data-status="missing"],
+.files-file-visual[data-status="failed"] {
+  opacity: 0.5;
+}
+
+.files-file-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-row-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.file-row-name {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-row[data-status="missing"] .file-row-name {
+  color: var(--crewbot-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--crewbot-text-dim);
+}
+
+.file-row-meta {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  white-space: pre;
+}
+
+.file-row-meta-part {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-row-meta-part:first-child {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.file-row-status {
+  flex: 0 0 auto;
+}
+
+/* The chat panel surface is lighter than the page; the shared danger colour is too dark on it at 12px. */
+.file-row-status.z-badge-variant-destructive-light {
+  color: var(--crewbot-danger-text);
+}
+
+.file-row-menu-trigger {
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+}
+
+.file-row-menu-trigger > svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* Icons next to button text: the ui-button leaves lucide at its 24px default. */
+.files-button-icon {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* Agent settings > Files ------------------------------------------------- */
+
+.agent-files-view {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--crewbot-bg-canvas);
+}
+
+.agent-files-body {
+  container-type: inline-size;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--crewbot-space-6);
+  overflow-y: auto;
+  padding: var(--crewbot-space-4);
+}
+
+.agent-files-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+}
+
+.agent-files-total-label {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.agent-files-total {
+  margin: var(--crewbot-space-0-5) 0 0;
+  font-size: var(--crewbot-text-3xl);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.agent-files-total-skeleton {
+  width: 96px;
+  height: 28px;
+  margin-top: var(--crewbot-space-0-5);
+}
+
+/* One grouped card with a label and a value per row: the settings panel is too narrow for
+   tiles, and a row keeps a long label such as "Files from agents" on one line. */
+.agent-files-tiles {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border-grouped);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-grouped);
+}
+
+.agent-files-tile {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+}
+
+.agent-files-tile + .agent-files-tile {
+  border-top: 1px solid var(--crewbot-border-grouped);
+}
+
+.agent-files-tile dt {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+}
+
+.agent-files-tile-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-files-tile dd {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row keeps its height: the button overlaps the row padding, not the text. */
+.agent-files-tile-action {
+  flex: 0 0 auto;
+  margin-block: calc(var(--crewbot-space-1) * -1);
+  color: var(--crewbot-text-muted);
+}
+
+.agent-files-tile-skeleton {
+  width: 64px;
+  height: 18px;
+}
+
+.agent-files-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+}
+
+/* Chat > Files panel ------------------------------------------------------ */
+
+.conversation-files-summary {
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.conversation-files-content {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--crewbot-space-3);
+}
+
+/* Machine use, at the top of Storage -------------------------------------- */
+
+.machine-resources-metrics,
+.machine-resources-settings {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--crewbot-border-grouped);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-grouped);
+  list-style: none;
+}
+
+.machine-resources-metric {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 96px 44px;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+}
+
+.machine-resources-metric + .machine-resources-metric {
+  border-top: 1px solid var(--crewbot-border-grouped);
+}
+
+.machine-resources-icon {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-secondary);
+}
+
+.machine-resources-metric[data-tone="warning"] .machine-resources-icon {
+  color: var(--crewbot-text-primary);
+}
+
+.machine-resources-metric[data-tone="danger"] .machine-resources-icon {
+  color: var(--crewbot-danger);
+}
+
+.machine-resources-copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--crewbot-space-0-5);
+}
+
+.machine-resources-title {
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.machine-resources-meta {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.machine-resources-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.machine-resources-bar .ui-progress-track {
+  height: 6px;
+}
+
+.machine-resources-metric[data-tone="warning"] .ui-progress-fill {
+  background: var(--crewbot-text-primary);
+}
+
+.machine-resources-metric[data-tone="danger"] .ui-progress-fill {
+  background: var(--crewbot-danger);
+}
+
+/* The alert level of the metric, on its bar. */
+.machine-resources-threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-secondary);
+}
+
+.machine-resources-value {
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.storage-message.machine-resources-alert .storage-message-icon {
+  color: var(--crewbot-text-primary);
+}
+
+.machine-resources-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  padding: var(--crewbot-space-4);
+}
+
+.machine-resources-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-4);
+}
+
+.machine-resources-select {
+  flex: 0 0 220px;
+}
+
+@container (max-width: 520px) {
+  .machine-resources-metric {
+    grid-template-columns: auto minmax(0, 1fr) 44px;
+  }
+
+  .machine-resources-bar {
+    display: none;
+  }
+
+  .machine-resources-setting {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .machine-resources-select {
+    flex-basis: auto;
+  }
+}
+
+/* Library ----------------------------------------------------------------------- */
+
+/* The files and pictures of every chat of a server. The page fills the space that its caller gives it. */
+/* Holds the scrolled page and the selection pill over its bottom edge. */
+.library-frame {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.library-page {
+  position: relative;
+  display: flex;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  overflow-y: auto;
+  padding: var(--crewbot-space-6) var(--crewbot-space-8) var(--crewbot-space-8);
+}
+
+/* The last row can scroll up above the pill. */
+.library-frame[data-pill] .library-page {
+  padding-bottom: calc(var(--crewbot-space-8) * 3);
+}
+
+.library-page[data-marquee] {
+  cursor: default;
+  user-select: none;
+}
+
+/* The rectangle that a drag draws over the files to select them. */
+.library-marquee {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-selected);
+  pointer-events: none;
+}
+
+/* The selection pill has the surface of the jump-to-latest pill, without a drop shadow. */
+.library-pill {
+  position: absolute;
+  z-index: 5;
+  bottom: var(--crewbot-space-6);
+  left: 50%;
+  display: flex;
+  box-sizing: border-box;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+  translate: -50% 0;
+  transition:
+    background-color var(--crewbot-duration-normal) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-normal) var(--crewbot-ease-standard);
+}
+
+.library-pill[data-tone="danger"] {
+  border-color: var(--crewbot-danger-border);
+  /* The soft danger color is translucent: lay it over the opaque surface. */
+  background: linear-gradient(var(--crewbot-danger-soft), var(--crewbot-danger-soft)), var(--crewbot-bg-surface-raised);
+}
+
+/* The content keeps its own width; the pill clips it while it springs to that width. */
+.library-pill-face {
+  position: relative;
+  display: flex;
+  width: max-content;
+  flex: none;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-1-5);
+  white-space: nowrap;
+}
+
+.library-pill-progress {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--crewbot-bg-selected);
+  transition: width var(--crewbot-duration-slow) var(--crewbot-ease-standard);
+}
+
+.library-pill-count,
+.library-pill-text {
+  display: inline-flex;
+  overflow: hidden;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-pill-count > span {
+  display: inline-block;
+}
+
+.library-pill-status {
+  padding-inline: var(--crewbot-space-3);
+}
+
+.ui-button.library-pill-button {
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.library-pill-clear {
+  color: var(--crewbot-text-muted);
+}
+
+.library-pill-rule {
+  width: 1px;
+  height: 18px;
+  margin-inline: var(--crewbot-space-0-5);
+  background: var(--crewbot-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-pill,
+  .library-pill-progress {
+    transition: none;
+  }
+}
+
+.library-truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+}
+
+.library-title {
+  margin: 0;
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.library-search {
+  width: min(300px, 100%);
+  flex: 0 1 300px;
+}
+
+.library-search .file-list-search-input {
+  height: var(--crewbot-control-lg);
+  border-color: var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+}
+
+.library-bar {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  padding-bottom: var(--crewbot-space-3);
+  border-bottom: 1px solid var(--crewbot-border);
+}
+
+.library-bar-sep {
+  width: 1px;
+  height: calc(var(--crewbot-space-1) * 5);
+  flex: none;
+  margin-inline: var(--crewbot-space-0-5);
+  background: var(--crewbot-border);
+}
+
+.library-bar-end {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  margin-inline-start: auto;
+}
+
+.ui-button.library-agent-trigger {
+  display: inline-flex;
+  min-width: 0;
+  height: calc(var(--crewbot-space-8) + var(--crewbot-space-0-5));
+  max-width: min(240px, 100%);
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  padding-inline: var(--crewbot-space-1-5) var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.library-agent-trigger:hover {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-field);
+}
+
+.library-agent-stack {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.library-agent-stack-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--crewbot-space-6));
+  height: calc(var(--crewbot-space-6));
+  border: 2px solid var(--crewbot-bg-canvas);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-canvas);
+  overflow: hidden;
+}
+
+.library-agent-stack-ring + .library-agent-stack-ring {
+  margin-inline-start: calc(var(--crewbot-space-1-5) * -1);
+}
+
+.library-agent-stack-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(20px * -0.14);
+
+  width: calc(var(--crewbot-space-1) * 5);
+  height: calc(var(--crewbot-space-1) * 5);
+}
+
+.library-agent-single-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(22px * -0.14);
+
+  width: calc(var(--crewbot-space-1) * 5 + var(--crewbot-space-0-5));
+  height: calc(var(--crewbot-space-1) * 5 + var(--crewbot-space-0-5));
+  flex: none;
+}
+
+.library-agent-trigger-icon {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  flex: none;
+  color: var(--crewbot-text-secondary);
+}
+
+.library-agent-trigger-label {
+  min-width: 0;
+  color: var(--crewbot-text-primary);
+}
+
+.library-agent-chevron {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+  color: var(--crewbot-text-secondary);
+}
+
+.ui-popover-menu-surface.library-agent-popover {
+  z-index: var(--crewbot-layer-popover);
+  width: min(280px, calc(100vw - var(--crewbot-space-8)));
+  padding: var(--crewbot-space-1-5);
+}
+
+.library-agent-search-wrap {
+  position: relative;
+  margin-bottom: var(--crewbot-space-1-5);
+}
+
+.library-agent-search-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--crewbot-space-2);
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.library-agent-search-wrap .library-agent-search-input {
+  width: 100%;
+  height: var(--crewbot-control-md);
+  padding-inline-start: calc(var(--crewbot-space-2) + var(--crewbot-icon-sm) + var(--crewbot-space-1-5));
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+}
+
+.library-agent-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.library-agent-scroll {
+  display: flex;
+  max-height: calc(var(--crewbot-control-xl) * 7);
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+  overflow-y: auto;
+}
+
+.ui-button.library-agent-option {
+  display: flex;
+  width: 100%;
+  height: var(--crewbot-control-xl);
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--crewbot-space-2-5);
+  padding-inline: var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  text-align: start;
+}
+
+.ui-button.library-agent-option:hover:not(:disabled) {
+  background: var(--crewbot-hover);
+}
+
+.ui-button.library-agent-option[data-selected="true"] {
+  background: var(--crewbot-bg-selected);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.library-agent-option-removed {
+  color: var(--crewbot-text-secondary);
+}
+
+.library-agent-all-badge,
+.library-agent-removed-badge {
+  display: grid;
+  width: calc(var(--crewbot-space-6) + var(--crewbot-space-0-5));
+  height: calc(var(--crewbot-space-6) + var(--crewbot-space-0-5));
+  flex: none;
+  place-items: center;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.library-agent-all-icon,
+.library-agent-removed-icon {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.library-agent-option-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(26px * -0.14);
+
+  width: calc(var(--crewbot-space-6) + var(--crewbot-space-0-5));
+  height: calc(var(--crewbot-space-6) + var(--crewbot-space-0-5));
+  flex: none;
+}
+
+.library-agent-option-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-agent-share {
+  width: calc(var(--crewbot-space-1) * 14);
+  height: var(--crewbot-space-1);
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+}
+
+.library-agent-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-secondary);
+}
+
+.library-agent-share-fill[data-nonzero="true"] {
+  min-width: var(--crewbot-space-1);
+}
+
+.library-agent-option-count {
+  min-width: 2ch;
+  flex: none;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.library-agent-sep {
+  height: 1px;
+  border: 0;
+  margin: var(--crewbot-space-1) var(--crewbot-space-2);
+  background: var(--crewbot-border);
+}
+
+.library-agent-empty {
+  margin: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-2-5);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  text-align: center;
+}
+
+.library-type-filters {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+}
+
+.ui-button.library-type-chip {
+  display: inline-flex;
+  height: calc(var(--crewbot-space-6) + var(--crewbot-space-1-5));
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-pill);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.ui-button.library-type-chip:hover:not(:disabled) {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.ui-button.library-type-chip[aria-pressed="true"] {
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-bg-canvas);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.library-type-chip[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-bg-canvas);
+}
+
+.ui-button.library-type-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.library-type-label {
+  white-space: nowrap;
+}
+
+.ui-button.library-sort-trigger {
+  display: inline-flex;
+  height: var(--crewbot-control-md);
+  flex: none;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.ui-button.library-sort-trigger:hover {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.library-sort-label {
+  white-space: nowrap;
+}
+
+.library-sort-chevron {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+}
+
+.library-views {
+  flex: none;
+}
+
+.library-views .ui-sliding-tabs-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.library-path-count {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.library-time-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-6);
+}
+
+.library-time-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2-5);
+}
+
+.library-time-heading {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--crewbot-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-tile {
+  position: relative;
+  min-width: 0;
+}
+
+.library-tile-type-badge {
+  position: absolute;
+  top: var(--crewbot-space-2-5);
+  inset-inline-start: var(--crewbot-space-2-5);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-sm);
+  pointer-events: none;
+  transition: opacity var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.library-tile[data-selected] .library-tile-type-badge,
+.library-tile[data-selectable="true"]:is(:hover, :focus-within) .library-tile-type-badge,
+.library-page[data-selecting="true"] .library-tile[data-selectable="true"] .library-tile-type-badge {
+  opacity: 0;
+}
+
+.library-tile-menu {
+  position: absolute;
+  top: var(--crewbot-space-2);
+  inset-inline-end: var(--crewbot-space-2);
+  opacity: 0;
+}
+
+.library-tile[data-kind="image"] .library-tile-menu {
+  background: var(--crewbot-bg-overlay);
+}
+
+.library-tile:is(:hover, :focus-within) .library-tile-menu,
+.library-tile-menu[data-expanded] {
+  opacity: 1;
+}
+
+/* The check mark of a file that can be picked for a delete. The tile or row button holds the state. */
+.file-select-mark {
+  display: inline-flex;
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-control);
+  color: transparent;
+}
+
+.file-select-mark[data-selected] {
+  border-color: var(--crewbot-primary-btn-bg);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+}
+
+.file-select-mark svg {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+  stroke-width: 2.5;
+}
+
+.file-row[data-selected] {
+  background: var(--crewbot-bg-selected);
+}
+
+.library-tile-mark {
+  position: absolute;
+  top: var(--crewbot-space-2-5);
+  inset-inline-start: var(--crewbot-space-2-5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.library-tile:is(:hover, :focus-within) .library-tile-mark,
+.library-tile[data-selected] .library-tile-mark,
+.library-page[data-selecting="true"] .library-tile-mark {
+  opacity: 1;
+}
+
+.library-tile[data-kind="image"] .library-tile-mark:not([data-selected]) {
+  background: var(--crewbot-bg-overlay);
+}
+
+@media (max-width: 720px) {
+  .library-page {
+    padding: var(--crewbot-space-4);
+  }
+
+  .library-search {
+    width: auto;
+    flex: 1;
+  }
+}
+
+/* Single-column centered layout for C-6 Library. */
+.library-shell {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.library-shell > .library-frame {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+/* Breadcrumb path row above folders view (L5: 14px secondary text + New folder action). */
+.library-path-head {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.library-path,
+.library-path-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.library-path {
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-0-5);
+}
+
+.library-path-tools {
+  flex: 0 0 auto;
+  gap: var(--crewbot-space-1-5);
+}
+
+.library-path-head .ui-button.library-crumb,
+.library-path-current {
+  display: flex;
+  min-width: 0;
+  height: var(--crewbot-control-sm);
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  margin: 0;
+  padding: 0 var(--crewbot-space-1-5);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.library-path-head .ui-button.library-crumb {
+  flex: 0 1 auto;
+  border-radius: var(--crewbot-radius-sm);
+  color: var(--crewbot-text-secondary);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.library-path-head .ui-button.library-crumb[data-drop="into"] {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+  outline: 1px solid var(--crewbot-text-primary);
+  outline-offset: -1px;
+}
+
+.library-path-current {
+  color: var(--crewbot-text-secondary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.library-path-current > svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+}
+
+/* The face is lower than the middle of its box, so each avatar moves up by 14% of its size, as in the app. */
+.library-path-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(18px * -0.14);
+
+  width: 18px;
+  height: 18px;
+}
+
+.library-path-rule {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+}
+
+.ui-button.library-new-folder-btn {
+  display: inline-flex;
+  height: var(--crewbot-control-sm);
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.library-new-folder-btn:hover {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+/* Folder cards row at top of file area (L5: 56px cards grouped by assistant or scoped). */
+.library-folders-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+}
+
+.library-folder-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+}
+
+.library-folder-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.library-folder-group-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(18px * -0.14);
+
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.library-folder-group-name {
+  min-width: 0;
+}
+
+.ui-button.library-folder-group-add {
+  width: var(--crewbot-control-xs);
+  height: var(--crewbot-control-xs);
+  min-width: 0;
+  color: var(--crewbot-text-muted);
+}
+
+.ui-button.library-folder-group-add:hover {
+  color: var(--crewbot-text-primary);
+}
+
+.library-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--crewbot-space-2-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-folder-card {
+  position: relative;
+  display: flex;
+  height: calc(var(--crewbot-space-1) * 14);
+  min-width: 0;
+  align-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  transition:
+    border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.library-folder-card:hover {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-field);
+}
+
+.library-folder-card[data-drop="into"] {
+  border-color: var(--crewbot-text-primary);
+  background: var(--crewbot-bg-selected);
+  box-shadow: inset 0 0 0 1px var(--crewbot-text-primary);
+}
+
+.ui-button.library-folder-card-main {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2-5);
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-8);
+  border-radius: var(--crewbot-radius-card);
+  color: var(--crewbot-text-primary);
+  text-align: start;
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.ui-button.library-folder-card-main:hover {
+  background: transparent;
+}
+
+.library-folder-card-icon-box {
+  display: grid;
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  flex: none;
+  place-items: center;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.library-folder-card-icon {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.library-folder-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.library-folder-card-name {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+}
+
+.library-folder-card-count {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.library-folder-card-action {
+  position: absolute;
+  inset-inline-end: var(--crewbot-space-2);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--crewbot-text-muted);
+  opacity: 0;
+}
+
+.library-folder-card:is(:hover, :focus-within) .library-folder-card-action,
+.library-folder-card-action[data-expanded] {
+  opacity: 1;
+}
+
+.library-folder-card-edit {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-2-5);
+  padding-inline: var(--crewbot-space-3);
+}
+
+.library-folder-card-input {
+  min-width: 0;
+  flex: 1;
+  font-size: var(--crewbot-text-md);
+}
+
+/* Pointer drag feedback for moving files into folder cards. */
+html.library-dragging body * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.library-tile[data-dragging] {
+  opacity: 0.45;
+}
+
+.library-drag-chip {
+  position: fixed;
+  z-index: var(--crewbot-layer-dropdown);
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  max-width: 240px;
+  height: var(--crewbot-control-sm);
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  pointer-events: none;
+}
+
+.library-drag-chip > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+  color: var(--crewbot-text-muted);
+}
+
+/* A folder in the Move menu starts after the folder that holds it. */
+.library-move-item > svg {
+  margin-inline-start: calc(var(--library-depth, 0) * var(--crewbot-space-4));
+}
+
+/* The arrow of a submenu and the mark of the current folder are at the end of their menu row. */
+.library-menu-end {
+  margin-inline-start: auto;
+  color: var(--crewbot-text-muted);
+}
+
+/* Grid file cards (L6): 132px thumbnail, 12px radius, 1px border, top-left badge, bottom-right 20px avatar. */
+.library-tile .ui-button.library-folder-tile-main {
+  display: flex;
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: normal;
+  cursor: pointer;
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.library-folder-tile-thumb {
+  position: relative;
+  display: grid;
+  height: calc(var(--crewbot-space-1) * 33);
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  border-radius: 0;
+  background: var(--crewbot-bg-field);
+}
+
+.library-folder-tile-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.library-doc-sheet {
+  display: flex;
+  width: calc(var(--crewbot-space-1) * 16 + var(--crewbot-space-0-5));
+  height: calc(var(--crewbot-space-1) * 21);
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-card);
+}
+
+.library-doc-ext {
+  color: var(--crewbot-text-secondary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-sm);
+  letter-spacing: 0.02em;
+}
+
+.library-doc-ext[data-file-tone="document"] {
+  color: var(--crewbot-danger-text);
+}
+
+.library-doc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+}
+
+.library-doc-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-border);
+}
+
+.library-doc-line[data-short="true"] {
+  width: 65%;
+}
+
+.library-doc-line[data-mid="true"] {
+  width: 82%;
+}
+
+.library-tile-agent-badge {
+  position: absolute;
+  bottom: var(--crewbot-space-2-5);
+  inset-inline-end: var(--crewbot-space-2-5);
+  display: inline-flex;
+  width: calc(var(--crewbot-space-6));
+  height: calc(var(--crewbot-space-6));
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--crewbot-bg-card);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  pointer-events: none;
+}
+
+.library-tile-agent-avatar.agent-avatar {
+  --agent-avatar-optical-offset: calc(20px * -0.14);
+
+  width: calc(var(--crewbot-space-1) * 5);
+  height: calc(var(--crewbot-space-1) * 5);
+}
+
+.library-tile-agent-removed {
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-muted);
+}
+
+.library-tile-agent-removed-icon {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+}
+
+.library-folder-tile-name {
+  margin-top: var(--crewbot-space-2-5);
+  padding-inline: var(--crewbot-space-3);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+}
+
+.library-folder-tile-source {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-3) var(--crewbot-space-3);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.library-tile[data-selected] .ui-button.library-folder-tile-main {
+  border-color: var(--crewbot-text-primary);
+  box-shadow: inset 0 0 0 1px var(--crewbot-text-primary);
+}
+
+@media (hover: hover) {
+  .library-tile .ui-button.library-folder-tile-main:hover:not(:disabled) {
+    border-color: var(--crewbot-border-strong);
+    background: var(--crewbot-bg-card);
+    color: inherit;
+  }
+}
+
+/* Library list view polish (L6): scoped strictly to .library-page so chat sidebar and settings stay untouched. */
+.library-page .file-list-rows {
+  gap: var(--crewbot-space-1);
+}
+
+.library-page .file-row {
+  min-height: calc(var(--crewbot-space-1) * 14);
+  border-radius: var(--crewbot-radius-md);
+}
+
+.library-page .file-row-main.ui-button {
+  min-height: calc(var(--crewbot-space-1) * 14);
+  padding: var(--crewbot-space-2) var(--crewbot-space-2-5);
+}
+
+.library-page .file-row .file-row-name {
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+}
+
+.library-page .file-row .file-row-meta {
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.library-page .file-list-group-heading {
+  padding: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+/* Centered empty state inside the Library (L7). */
+.library-page .file-list-message,
+.library-empty-state {
+  min-height: calc(var(--crewbot-space-8) * 8);
+  justify-content: center;
+}
+
+.library-views .ui-sliding-tabs-trigger > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-folder-card,
+  .library-tile-type-badge,
+  .library-tile-mark,
+  .library-tile .ui-button.library-folder-tile-main {
+    transition: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .library-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .library-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .library-type-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .library-bar-end {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .library-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

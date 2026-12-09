@@ -1,0 +1,84 @@
+/*
+ * The desktop window title bar strip (`WindowTitleBar.tsx`). Holds the 43px chrome bar at the top
+ * of desktop windows: application menu, page-drawer toggle, and Back/Forward history controls on
+ * the start side, plus native window controls clearance on the end side (or macOS traffic lights
+ * at the start side on darwin).
+ */
+:root {
+  --window-titlebar-height: 43px;
+}
+
+:root[data-window-titlebar] :is(#root, #storybook-root) {
+  height: calc(100% - var(--window-titlebar-height));
+  margin-top: var(--window-titlebar-height);
+}
+
+.window-titlebar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: var(--window-titlebar-height);
+  background: var(--crewbot-bg-sidebar);
+  padding-inline: 10px 140px;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.window-titlebar[data-platform="darwin"] {
+  padding-inline: 78px 14px;
+}
+
+.window-titlebar-signed-out {
+  background: var(--crewbot-bg-canvas);
+}
+
+.window-titlebar-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.window-titlebar-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+}
+
+.window-titlebar-button > svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.window-titlebar-button:hover:not(:disabled),
+.window-titlebar-button:focus-visible:not(:disabled),
+.window-titlebar-menu-trigger[aria-expanded="true"] {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+}
+
+.ui-button.window-titlebar-button:not(.window-titlebar-menu-trigger)[aria-expanded="true"]:not(:hover):not(
+  :focus-visible
+) {
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+}
+
+.window-titlebar-button:disabled {
+  opacity: 0.35;
+}
+
+.window-titlebar-menu-trigger {
+  cursor: pointer;
+}

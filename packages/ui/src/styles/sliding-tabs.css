@@ -1,0 +1,120 @@
+.ui-sliding-tabs {
+  --sliding-tabs-duration: var(--crewbot-duration-slow);
+  --sliding-tabs-ease: var(--crewbot-ease-standard);
+  --sliding-tabs-inset: 3px;
+  position: relative;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-tabs-bar-bg);
+  box-shadow: none;
+  padding: var(--sliding-tabs-inset);
+}
+
+.ui-sliding-tabs-trigger {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--crewbot-control-sm);
+  appearance: none;
+  border: 0;
+  border-radius: var(--crewbot-radius-pill);
+  outline: 0;
+  background: transparent;
+  padding-block: 0;
+  padding-inline: var(--crewbot-space-3);
+  color: var(--crewbot-text-muted);
+  font: inherit;
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-sm);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--sliding-tabs-duration) var(--sliding-tabs-ease);
+}
+
+.ui-sliding-tabs-trigger > svg {
+  display: block;
+  flex: none;
+}
+
+.ui-sliding-tabs-trigger[aria-selected="true"],
+.ui-sliding-tabs-trigger:not([aria-selected="true"]):hover {
+  color: var(--crewbot-text-primary);
+}
+
+.ui-sliding-tabs-trigger:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ui-sliding-tabs-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.ui-sliding-tabs-pill {
+  position: absolute;
+  top: var(--sliding-tabs-inset);
+  bottom: var(--sliding-tabs-inset);
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: auto;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-tabs-pill-bg);
+  pointer-events: none;
+  transition:
+    transform var(--sliding-tabs-duration) var(--sliding-tabs-ease),
+    width var(--sliding-tabs-duration) var(--sliding-tabs-ease);
+  will-change: transform, width;
+}
+
+.ui-sliding-tabs-pill:is([data-initializing], [data-resizing]) {
+  transition: none;
+}
+
+.ui-sliding-tabs-content-slot {
+  --sliding-tabs-content-duration: var(--crewbot-duration-menu);
+  --sliding-tabs-content-distance: 4px;
+  min-width: 0;
+  display: grid;
+}
+
+.ui-sliding-tabs-content {
+  min-width: 0;
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--sliding-tabs-content-distance));
+  pointer-events: none;
+  transition:
+    transform var(--sliding-tabs-content-duration) var(--crewbot-ease-standard),
+    opacity var(--sliding-tabs-content-duration) var(--crewbot-ease-standard),
+    visibility 0s linear var(--sliding-tabs-content-duration);
+  will-change: transform, opacity;
+}
+
+.ui-sliding-tabs-content[data-selected] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    transform var(--sliding-tabs-content-duration) var(--crewbot-ease-standard),
+    opacity var(--sliding-tabs-content-duration) var(--crewbot-ease-standard),
+    visibility 0s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-sliding-tabs-pill,
+  .ui-sliding-tabs-trigger,
+  .ui-sliding-tabs-content {
+    transition: none;
+  }
+}

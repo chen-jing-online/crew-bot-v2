@@ -1,0 +1,59 @@
+/*
+ * The name of a new server on this computer. The same small dialog as the OpenCode key dialog:
+ * a left-aligned title, one description line, one field.
+ */
+
+.create-local-server-dialog {
+  width: min(400px, 100%);
+  max-height: calc(100dvh - var(--crewbot-space-6) * 2);
+  overflow-y: auto;
+  outline: 0;
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-control);
+  padding: var(--crewbot-space-6);
+  color: var(--crewbot-text-primary);
+  animation: create-local-server-dialog-in var(--crewbot-duration-slow) var(--crewbot-ease-out) both;
+}
+
+.create-local-server-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--crewbot-space-1);
+}
+
+.create-local-server-title {
+  margin: 0;
+  font-size: var(--crewbot-text-xl);
+  line-height: var(--crewbot-leading-xl);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.create-local-server-description {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.create-local-server-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  margin: var(--crewbot-space-4) 0 0;
+}
+
+.create-local-server-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+}
+
+@keyframes create-local-server-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

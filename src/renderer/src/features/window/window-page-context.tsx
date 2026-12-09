@@ -1,0 +1,170 @@
+import type { KnowledgeDeepLinkTarget } from "@crewbot/ui/features/knowledge/knowledge-port";
+import type { SettingsPageBack, SettingsPagePlacement } from "@crewbot/ui/features/settings/SettingsDialogShell";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
+import { createSimpleContext } from "../../simple-context";
+import { useServerSettings } from "../servers/server-settings";
+import { useServers } from "../servers/servers-context";
+import { useSettings } from "../settings/settings-context";
+import { useUsage } from "../usage/usage-context";
+
+/** The pages of the window rail. Each one fills the card below the top row. */
+export type WindowPage =
+  | "agents"
+  | "agents-directory"
+  | "schedule"
+  | "workflows"
+  | "usage"
+  | "library"
+  | "knowledge"
+  | "marketplace"
+  | "settings"
+  | "server-settings";
+
+export type WindowPageKind = "agents" | "settings" | "titled";
+
+export function windowPageKind(page: WindowPage): WindowPageKind {
+  if (page === "settings" || page === "server-settings") return "settings";
+  return page === "agents" ? "agents" : "titled";
+}
+
+/** The settings pages: the settings of the user, or the settings of one server. */
+export type SettingsKind = "personal" | "server";
+
+/**
+ * The page of the desktop window, from the state that already opens each page: the settings flags,
+ * the Marketplace flag and the host pane of `usage-context`. Every opener keeps its call, and this provider joins them.
+ *
+ * The user settings and the server settings are two pages. An opener of one closes the other. When
+ * the user selects another server, the server settings page follows it.
+ *
+ * It sits above `ServerScopeBoundary`: the boundary rebuilds everything below it on a server switch,
+ * so only a provider above it can see the switch.
+ */
+const context = createSimpleContext({
+  name: "WindowPageProvider",
+  init: () => {
+    const settings = useSettings();
+    const serverSettings = useServerSettings();
+    const usage = useUsage();
+    const { activeServerId } = useServers();
+    /** The elements of the settings page that the settings panel shows in. The page sets them. */
+    const [settingsMounts, setSettingsMounts] = createSignal<SettingsPagePlacement | undefined>();
+    /** The search of the server settings page. The server settings show only the sections that match it. */
+    const [serverSettingsQuery, setServerSettingsQuery] = createSignal("");
+    /** Each Enter in the server settings search adds one. The server settings then open the first match. */
+    const [openFirstServerSectionRequest, setOpenFirstServerSectionRequest] = createSignal(0);
+
+    const [agentsDirectoryOpen, setAgentsDirectoryOpen] = createSignal(false);
+    const [agentsDirectoryAgentId, setAgentsDirectoryAgentId] = createSignal<string | null>(null);
+
+    const page = createMemo<WindowPage>(() => {
+      if (settings.skillsMarketplaceOpen()) return "marketplace";
+      if (usage.state.serverId) return usage.state.view;
+      if (agentsDirectoryOpen()) return "agents-directory";
+      return "agents";
+    });
+
+    // Opening the Marketplace closes the settings dialog and the host pane.
+    createEffect(settings.skillsMarketplaceOpen, (open) => {
+      if (!open) return;
+      setAgentsDirectoryOpen(false);
+      setAgentsDirectoryAgentId(null);
+      usage.dismissUsage();
+      if (untrack(settings.appSettingsOpen)) settings.setAppSettingsOpen(false);
+      if (untrack(serverSettings.serverSettingsOpen)) serverSettings.setServerSettingsOpen(false);
+    });
+
+    // The server settings page follows the server that the user selects.
+    createEffect(activeServerId, (serverId, previous) => {
+      if (previous === undefined || serverId === previous || !serverId) return;
+      // An effect calls this, and the opener reads the state of the server settings.
+      if (untrack(serverSettings.serverSettingsOpen)) untrack(() => serverSettings.openServerSettings(serverId, null));
+    });
+
+    /** The way back from the open detail page of each settings page. */
+    const [personalBack, setPersonalBack] = createSignal<SettingsPageBack | null>(null);
+    const [serverBack, setServerBack] = createSignal<SettingsPageBack | null>(null);
+    const placementFor = (kind: SettingsKind) =>
+      createMemo<SettingsPagePlacement | undefined>(() => {
+        const mounts = settingsMounts();
+        if (!mounts || page() !== (kind === "personal" ? "settings" : "server-settings")) return undefined;
+        return { ...mounts, onBack: (back) => (kind === "personal" ? setPersonalBack(back) : setServerBack(back)) };
+      });
+    const placements = { personal: placementFor("personal"), server: placementFor("server") };
+
+    /** Where the panel of a settings page shows, or nothing while that page is not on screen. */
+    function settingsPlacement(kind: SettingsKind): SettingsPagePlacement | undefined {
+      return placements[kind]();
+    }
+
+    /** The way back from the detail page that shows, such as Providers › ChatGPT, or nothing. */
+    function pageBack(): SettingsPageBack | null {
+      if (page() === "settings") return personalBack();
+      return page() === "server-settings" ? serverBack() : null;
+    }
+
+    return {
+      page,
+      /** Whether a page other than the agents covers the conversation. A message there is not seen. */
+      conversationCovered: () => page() !== "agents",
+      setSettingsMounts,
+      settingsPlacement,
+      serverSettingsQuery,
+      setServerSettingsQuery: (query: string) => setServerSettingsQuery(query),
+      openFirstServerSectionRequest,
+      openFirstServerSection: () => setOpenFirstServerSectionRequest((request) => request + 1),
+      pageBack,
+      showAgents() {
+        setAgentsDirectoryOpen(false);
+        setAgentsDirectoryAgentId(null);
+        settings.setAppSettingsOpen(false);
+        serverSettings.setServerSettingsOpen(false);
+        settings.setSkillsMarketplaceOpen(false);
+        usage.dismissUsage();
+      },
+      agentsDirectoryAgentId,
+      openAgentsDirectory() {
+        settings.setAppSettingsOpen(false);
+        serverSettings.setServerSettingsOpen(false);
+        settings.setSkillsMarketplaceOpen(false);
+        usage.dismissUsage();
+        setAgentsDirectoryAgentId(null);
+        setAgentsDirectoryOpen(true);
+      },
+      openAgentDetail(agentId: string) {
+        settings.setAppSettingsOpen(false);
+        serverSettings.setServerSettingsOpen(false);
+        settings.setSkillsMarketplaceOpen(false);
+        usage.dismissUsage();
+        setAgentsDirectoryAgentId(agentId);
+        setAgentsDirectoryOpen(true);
+      },
+      openSchedule(source: HTMLElement | null) {
+        const serverId = activeServerId();
+        if (serverId) usage.openSchedule(serverId, source);
+      },
+      openWorkflows(source: HTMLElement | null, workflow?: { serverId: string; workflowId: string }) {
+        const serverId = workflow?.serverId ?? activeServerId();
+        if (serverId) usage.openWorkflows(serverId, source, workflow?.workflowId);
+      },
+      openUsage(source: HTMLElement | null) {
+        const serverId = activeServerId();
+        if (serverId) usage.openUsage(serverId, source);
+      },
+      openLibrary(source: HTMLElement | null) {
+        const serverId = activeServerId();
+        if (serverId) usage.openLibrary(serverId, source);
+      },
+      openKnowledge(source: HTMLElement | null, target?: KnowledgeDeepLinkTarget) {
+        const serverId = activeServerId();
+        if (serverId) usage.openKnowledge(serverId, source, target);
+      },
+      openSettings(source: HTMLElement | null) {
+        settings.openAppSettings(source);
+      },
+    };
+  },
+});
+
+export const WindowPageProvider = context.provider;
+export const useWindowPage = context.use;

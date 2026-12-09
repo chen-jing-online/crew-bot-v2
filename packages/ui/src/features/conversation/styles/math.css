@@ -1,0 +1,19 @@
+/* KaTeX output. `katex.min.css` owns the formula layout; these rules keep it centered and monochrome. */
+.message-math-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  color: var(--crewbot-text-primary);
+}
+
+.message-markdown .katex {
+  color: var(--crewbot-text-primary);
+}
+
+/* KaTeX gives display math a vertical margin; the message already spaces its blocks. */
+.message-math-display > * {
+  margin: 0 auto;
+  padding: var(--crewbot-space-1) 0;
+}

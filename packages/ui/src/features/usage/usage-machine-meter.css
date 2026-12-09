@@ -1,0 +1,134 @@
+/* The machine use of the server in the Usage header, and the details that a click opens. */
+
+.usage-machine-icon {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex-shrink: 0;
+}
+
+.usage-machine-trigger {
+  flex-shrink: 0;
+  gap: var(--crewbot-space-3);
+  color: var(--crewbot-text-muted);
+}
+
+.usage-machine-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.usage-machine-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-machine-ring {
+  width: var(--crewbot-icon-md);
+  --ui-radial-progress-color: var(--crewbot-text-secondary);
+}
+
+.usage-machine-ring .ui-radial-progress-track,
+.usage-machine-ring .ui-radial-progress-indicator {
+  stroke-width: 6;
+}
+
+/* The default track is almost invisible on the dark header, so a part-full ring looks like a spinner. */
+.usage-machine-ring .ui-radial-progress-track {
+  stroke: var(--crewbot-text-dim);
+  stroke-opacity: 0.35;
+}
+
+/* Above an alert level, as Storage colours the metric. */
+.usage-machine-item[data-tone="warning"] {
+  color: var(--crewbot-text-primary);
+}
+
+.usage-machine-item[data-tone="danger"] {
+  color: var(--crewbot-danger-text);
+}
+
+/* The open motion of the filter selects beside it: it moves down 8px and grows from 95%. */
+.ui-popover-menu-surface.usage-machine-popover {
+  animation: ui-select-content-in var(--crewbot-duration-dialog) var(--crewbot-ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-popover-menu-surface.usage-machine-popover {
+    animation-name: ui-select-content-fade-in;
+  }
+}
+
+.usage-machine-popover .usage-machine-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+}
+
+.usage-machine-popover .usage-machine-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+}
+
+.usage-machine-popover .usage-machine-detail-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.usage-machine-popover .usage-machine-icon {
+  color: var(--crewbot-text-secondary);
+}
+
+.usage-machine-popover .usage-machine-detail-value {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-machine-popover [data-tone="warning"] .usage-machine-detail-value {
+  color: var(--crewbot-text-primary);
+}
+
+.usage-machine-popover [data-tone="danger"] .usage-machine-detail-value {
+  color: var(--crewbot-danger-text);
+}
+
+.usage-machine-popover .usage-machine-bar .ui-progress-track {
+  height: 6px;
+}
+
+.usage-machine-popover [data-tone="warning"] .ui-progress-fill {
+  background: var(--crewbot-text-primary);
+}
+
+.usage-machine-popover [data-tone="danger"] .ui-progress-fill {
+  background: var(--crewbot-danger);
+}
+
+/* The disk row is the action of the popover: a full-width row that opens Storage. */
+.usage-machine-popover .context-meter-action.usage-machine-storage {
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--crewbot-space-1-5);
+  padding-block: var(--crewbot-space-2);
+  color: var(--crewbot-text-primary);
+  font-weight: inherit;
+  text-align: start;
+}
+
+.usage-machine-popover .usage-machine-storage .usage-machine-chevron {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-muted);
+}
+
+.usage-machine-popover .usage-machine-detail-size {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}

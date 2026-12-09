@@ -1,0 +1,100 @@
+/* The switch over the sidebar list, and the 44px capsule header row of the 3-in-1 drawer. */
+
+.sidebar-view-switch {
+  padding: 2px 12px 6px;
+}
+
+.sidebar-view-tabs.ui-sliding-tabs {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sidebar-view-tab.ui-sliding-tabs-trigger {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-1);
+  overflow: hidden;
+  padding-inline: var(--crewbot-space-1-5);
+  font-size: var(--crewbot-text-md);
+  white-space: nowrap;
+}
+
+.sidebar-view-tab svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+}
+
+/* Back and forward follow the reading direction. */
+.sidebar-history-button > svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* Top 44px bar of the 3-in-1 drawer: capsule switch on the left, + create button on the right. */
+.sidebar-kind-row {
+  display: flex;
+  height: 44px;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  padding: 0 12px;
+}
+
+.sidebar-kind-row .sidebar-kind-switch {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.sidebar-kind-switch .sidebar-view-tabs.ui-sliding-tabs {
+  --sliding-tabs-inset: 2px;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+}
+
+.sidebar-kind-switch .sidebar-view-tab.ui-sliding-tabs-trigger {
+  position: relative;
+  height: 28px;
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.sidebar-kind-switch .ui-sliding-tabs-pill {
+  background: var(--crewbot-bg-selected);
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.sidebar-kind-row .sidebar-new-button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-secondary);
+}
+
+.sidebar-kind-row .sidebar-new-button:hover {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+}
+
+/* Hide legacy in-sidebar search wrapper inside 3-in-1 drawer while keeping search in PageRail. */
+.sidebar-search-wrap {
+  display: none;
+}
+
+/* Activity indicator dot on inactive tabs. */
+.sidebar-view-tab-dot {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 6px;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+}

@@ -1,0 +1,230 @@
+/* Marketplace suggestion: an app or skill an agent suggests in the chat, with its connect action. */
+
+/* The frame is a UiBlockCard (ui-blocks.css). */
+.marketplace-suggestion.ui-block-card {
+  max-width: 520px;
+}
+
+/* The listing icon keeps its tile border here, as on a dark chat its own fill meets the card. */
+.marketplace-suggestion .marketplace-suggestion-icon {
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  flex: none;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.marketplace-suggestion .marketplace-suggestion-icon img {
+  border-radius: inherit;
+}
+
+.marketplace-suggestion .marketplace-suggestion-icon > .connector-brand-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* The name and the tagline keep one line each, so the card stays short. */
+.marketplace-suggestion .ui-block-title,
+.marketplace-suggestion .ui-block-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-suggestion .marketplace-suggestion-name {
+  display: inline-block;
+  height: auto;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+/* Skip and the action sit in the actions of the card; the wrapper only carries their state. */
+.marketplace-suggestion-controls {
+  display: contents;
+}
+
+/* A question to answer with the action: all of it, in the body of the card, with the action in the footer. */
+.marketplace-suggestion-question {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  overflow-wrap: anywhere;
+}
+
+.marketplace-suggestion-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/*
+ * Connect, its busy step and Connected are one button. Both labels share one grid cell; the stage
+ * takes the width of the label on screen, and the cell keeps that width, so the wider label
+ * overflows on both sides instead of pushing the other one off-centre.
+ */
+.marketplace-suggestion .marketplace-suggestion-button {
+  overflow: clip;
+}
+
+/* Connected is a status: the success fill holds under the pointer. On-light text keeps AA on the dark-theme fill. */
+.marketplace-suggestion .marketplace-suggestion-button.ui-button[data-state="connected"],
+.marketplace-suggestion .marketplace-suggestion-button.ui-button[data-state="connected"]:hover {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+  cursor: default;
+}
+
+.marketplace-suggestion-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+}
+
+.marketplace-suggestion-layer {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  white-space: nowrap;
+}
+
+.marketplace-suggestion-button[data-state="connected"] [data-layer="start"],
+.marketplace-suggestion-button:not([data-state="connected"]) [data-layer="done"] {
+  opacity: 0;
+}
+
+.marketplace-suggestion-layer > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+/* The spinner takes no room until the step is busy. */
+.marketplace-suggestion-spinner {
+  display: inline-flex;
+  width: 0;
+  margin-inline-end: calc(-1 * var(--crewbot-space-1-5));
+  opacity: 0;
+}
+
+.marketplace-suggestion-button[data-state="busy"] .marketplace-suggestion-spinner {
+  width: auto;
+  margin-inline-end: 0;
+  opacity: 1;
+}
+
+.marketplace-suggestion-controls[data-state="connected"] .marketplace-suggestion-dismiss {
+  width: 0;
+  min-width: 0;
+  margin-inline-start: calc(-1 * var(--crewbot-space-2));
+  overflow: hidden;
+  border-width: 0;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/*
+ * The motion of a change the user started. With reduced motion, only the fill and the labels fade.
+ * The busy step: the spinner grows in and the button widens. Connected: the success fill comes in, the
+ * old label lifts away as the new one rises, the check draws from its short stroke, and Dismiss
+ * folds so the button glides to the edge.
+ */
+.marketplace-suggestion-controls[data-motion] .marketplace-suggestion-button.ui-button {
+  transition:
+    background-color var(--crewbot-duration-slow) var(--crewbot-ease-out),
+    color var(--crewbot-duration-slow) var(--crewbot-ease-out),
+    opacity var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.marketplace-suggestion-controls[data-motion] .marketplace-suggestion-layer {
+  transition: opacity var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-stage {
+    transition: width var(--crewbot-duration-slow) var(--crewbot-ease-out);
+  }
+
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-layer {
+    transition:
+      opacity var(--crewbot-duration-normal) var(--crewbot-ease-out),
+      transform var(--crewbot-duration-slow) var(--crewbot-ease-out);
+  }
+
+  .marketplace-suggestion-button[data-state="connected"] [data-layer="start"] {
+    transform: translateY(-40%);
+  }
+
+  .marketplace-suggestion-button:not([data-state="connected"]) [data-layer="done"] {
+    transform: translateY(40%);
+  }
+
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-layer > svg path {
+    stroke-dasharray: 24 24;
+    stroke-dashoffset: -24;
+    transition: stroke-dashoffset var(--crewbot-duration-overlay) var(--crewbot-ease-out) var(--crewbot-duration-fast);
+  }
+
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-button[data-state="connected"] svg path {
+    stroke-dashoffset: 0;
+  }
+
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-spinner {
+    transform: scale(0.6);
+    transition:
+      opacity var(--crewbot-duration-normal) var(--crewbot-ease-out),
+      transform var(--crewbot-duration-normal) var(--crewbot-ease-out);
+  }
+
+  .marketplace-suggestion-controls[data-motion]
+    .marketplace-suggestion-button[data-state="busy"]
+    .marketplace-suggestion-spinner {
+    transform: none;
+  }
+
+  .marketplace-suggestion-controls[data-motion] .marketplace-suggestion-dismiss {
+    transition:
+      opacity var(--crewbot-duration-fast) var(--crewbot-ease-out),
+      width var(--crewbot-duration-slow) var(--crewbot-ease-out),
+      margin var(--crewbot-duration-slow) var(--crewbot-ease-out),
+      visibility 0s linear var(--crewbot-duration-slow);
+  }
+}
+
+.marketplace-suggestion-unavailable {
+  display: flex;
+  margin: 0;
+  gap: var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.marketplace-suggestion-unavailable svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  margin-top: var(--crewbot-space-0-5);
+  color: var(--crewbot-text-muted);
+}
+
+.marketplace-suggestion-dismissed {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}

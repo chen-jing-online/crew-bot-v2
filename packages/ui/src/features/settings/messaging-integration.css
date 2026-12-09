@@ -1,0 +1,193 @@
+/* Marketplace > Apps > IM channels: the channel pages (ChannelParts.tsx). */
+
+.channel-stack {
+  display: grid;
+  gap: var(--crewbot-space-0-5);
+  justify-items: start;
+}
+
+/* ------------------------------------------------ connect dialog */
+
+.channel-checklist {
+  display: grid;
+  gap: var(--crewbot-space-2);
+  margin: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+  list-style: none;
+  font-size: var(--crewbot-text-sm);
+}
+
+.channel-checklist li {
+  display: flex;
+  gap: var(--crewbot-space-2);
+  align-items: center;
+}
+
+.channel-checklist li[data-state="done"] {
+  color: var(--crewbot-text-secondary);
+}
+
+.channel-checklist li[data-state="done"] svg {
+  color: var(--crewbot-text-primary);
+}
+
+.channel-checklist-dot {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.channel-waiting {
+  display: flex;
+  gap: var(--crewbot-space-2);
+  align-items: center;
+  justify-content: center;
+}
+
+.channel-orchestrator-card {
+  display: flex;
+  gap: var(--crewbot-space-3);
+  align-items: center;
+  padding: var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+}
+
+.channel-orchestrator-model {
+  display: grid;
+  gap: var(--crewbot-space-1);
+}
+
+/* ------------------------------------------------ local IM QR onboarding */
+
+.channel-qr-mode-bar,
+.channel-qr-domain-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.channel-qr-mode-tabs .ui-sliding-tabs-trigger,
+.channel-qr-domain-tabs .ui-sliding-tabs-trigger {
+  font-size: var(--crewbot-text-sm);
+}
+
+.channel-qr-view {
+  display: grid;
+  gap: var(--crewbot-space-3);
+}
+
+.channel-qr-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--crewbot-space-2);
+  margin: 0;
+  padding: var(--crewbot-space-2-5) var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+  list-style: none;
+}
+
+.channel-qr-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.channel-qr-step[data-state="current"] {
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.channel-qr-step[data-state="done"] {
+  color: var(--crewbot-text-secondary);
+}
+
+.channel-qr-step-index {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.channel-qr-step[data-state="current"] .channel-qr-step-index {
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-bg-surface);
+}
+
+.channel-qr-step-label {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.channel-qr-stage {
+  display: grid;
+  gap: var(--crewbot-space-3);
+  justify-items: center;
+}
+
+/* High-contrast quiet zone around the QR code so mobile cameras scan reliably on dark themes too. */
+.channel-qr-card {
+  display: grid;
+  place-items: center;
+  padding: var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-qr-background);
+}
+
+.channel-qr-placeholder {
+  display: grid;
+  gap: var(--crewbot-space-2);
+  place-items: center;
+  min-height: 220px;
+  padding: var(--crewbot-space-6);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-surface);
+  text-align: center;
+}
+
+.channel-qr-hint {
+  margin: 0;
+  text-align: center;
+}
+
+.channel-qr-user-code {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-2);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+}
+
+.channel-qr-code-value {
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--crewbot-tracking-wide);
+}

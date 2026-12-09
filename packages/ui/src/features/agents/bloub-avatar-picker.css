@@ -1,0 +1,106 @@
+.bloub-avatar-picker {
+  display: block;
+  min-width: 0;
+}
+
+.avatar-editor:has(.bloub-avatar-picker) {
+  max-height: min(600px, var(--kb-popper-content-available-height, 600px));
+}
+
+.bloub-avatar-shapes-fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.bloub-avatar-group-label {
+  padding: var(--crewbot-space-1) 13px var(--crewbot-space-0-5);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.bloub-avatar-charm-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: var(--crewbot-space-1-5);
+}
+
+.bloub-avatar-charm-grid .avatar-face-choice {
+  height: 44px;
+  padding: 0;
+}
+
+.bloub-avatar-charm-grid .agent-avatar {
+  --agent-avatar-optical-offset: calc(32px * -0.06);
+
+  width: 32px;
+  height: 32px;
+}
+
+.bloub-avatar-smooth-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: var(--crewbot-space-1-5);
+}
+
+.bloub-avatar-smooth-grid .avatar-face-choice {
+  height: 42px;
+  padding: 0;
+}
+
+.bloub-avatar-smooth-grid .agent-avatar {
+  --agent-avatar-optical-offset: calc(30px * -0.14);
+
+  width: 30px;
+  height: 30px;
+}
+
+.bloub-avatar-basic-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bloub-avatar-basic-grid .avatar-face-choice {
+  height: 42px;
+  padding: 0;
+}
+
+.bloub-avatar-basic-grid .agent-avatar {
+  --agent-avatar-optical-offset: calc(30px * -0.14);
+
+  width: 30px;
+  height: 30px;
+}
+
+.bloub-avatar-eyes-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bloub-avatar-eyes-grid .avatar-face-choice {
+  height: 46px;
+}
+
+.bloub-avatar-eyes-grid .agent-avatar {
+  --agent-avatar-optical-offset: calc(36px * -0.14);
+
+  width: 36px;
+  height: 36px;
+}
+
+.bloub-avatar-picker .avatar-face-choice:focus-visible,
+.bloub-avatar-picker .avatar-color-choice:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: -2px;
+}
+
+.bloub-avatar-swatch-auto {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--crewbot-text-muted);
+  background: transparent;
+  box-shadow: none;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: 1;
+}

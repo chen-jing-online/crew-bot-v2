@@ -1,0 +1,30 @@
+# crew bot as a self-hosted server in Docker. See docs/docker.md.
+#
+#   curl -fsSLO https://raw.githubusercontent.com/zzyxiangnian-star/crew-bot/main/docker/compose.yaml
+#   curl -fsSLO https://raw.githubusercontent.com/zzyxiangnian-star/crew-bot/main/docker/seccomp.json
+#   docker compose up -d
+#   docker compose exec crewbot crewbot login
+services:
+  crewbot:
+    # Use a version tag to choose when to upgrade. crew bot never goes back to an older version.
+    image: ghcr.io/zzyxiangnian-star/crew-bot:latest
+    restart: unless-stopped
+    security_opt:
+      # The Docker default profile, with user namespaces for the Electron sandbox.
+      - seccomp=./seccomp.json
+      - no-new-privileges:true
+    # Chromium uses shared memory. The Docker default of 64 MB is too small.
+    shm_size: 1g
+    # crew bot stops its agents and closes the database before it exits.
+    stop_grace_period: 60s
+    volumes:
+      - crewbot-data:/data
+    # crew bot only connects out. It needs no published port.
+    # On a local network or a Tailscale tailnet, host networking can let devices connect directly.
+    # It removes the network isolation of the container. See "Network" in docs/docker.md.
+    # network_mode: host
+    # environment:
+    #   XAI_API_KEY: ${XAI_API_KEY}
+
+volumes:
+  crewbot-data:

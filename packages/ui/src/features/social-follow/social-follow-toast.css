@@ -1,0 +1,96 @@
+/* Sonner gives an unstyled toast no width, so the host takes the toaster width. */
+.social-follow-toast-host {
+  width: var(--width);
+}
+
+/* The raised toast surface with the 1px ring only, as the GitHub star toast. */
+.social-follow-toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-4);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--crewbot-border);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+}
+
+.social-follow-toast-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-follow-toast-main {
+  display: grid;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.social-follow-toast-copy {
+  display: grid;
+  gap: var(--crewbot-space-0-5);
+  /* The close control sits on the corner, mostly outside the card, so the title keeps a small space. */
+  padding-inline-end: var(--crewbot-space-1);
+}
+
+.social-follow-toast-copy strong {
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  font-weight: var(--crewbot-weight-semibold);
+  text-wrap: balance;
+}
+
+.social-follow-toast-copy p {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-wrap: pretty;
+}
+
+/* The network row: filled round chips, aligned with the text. */
+.social-follow-networks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The follow request: one main button with the network mark, below the thanks. */
+.social-follow-toast .social-follow-toast-follow {
+  justify-content: flex-start;
+  margin-inline-end: 0;
+}
+
+.social-follow-toast .social-follow-network {
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-secondary);
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-out),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-out);
+}
+
+.social-follow-toast .social-follow-network:hover {
+  background: var(--crewbot-bg-control-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.social-follow-mark {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-follow-toast .social-follow-network {
+    transition: none;
+  }
+}

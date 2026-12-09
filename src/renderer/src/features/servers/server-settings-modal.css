@@ -1,0 +1,435 @@
+.server-settings-modal-shell .settings-modal-main {
+  background: var(--crewbot-bg-canvas);
+}
+
+.server-settings-modal-shell .settings-modal-scroll-frame::before {
+  background: linear-gradient(
+    to bottom,
+    var(--crewbot-bg-canvas) 0%,
+    var(--crewbot-bg-canvas) 28%,
+    var(--crewbot-bg-canvas-clear) 100%
+  );
+}
+
+.server-settings-modal-shell .settings-modal-scroll-frame::after {
+  background: linear-gradient(
+    to top,
+    var(--crewbot-bg-canvas) 0%,
+    var(--crewbot-bg-canvas) 28%,
+    var(--crewbot-bg-canvas-clear) 100%
+  );
+}
+
+.server-settings-panel {
+  width: 100%;
+  gap: var(--crewbot-space-6);
+  animation: none;
+}
+
+.server-settings-logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-control-hover);
+}
+
+.server-settings-plush {
+  --server-plush-logo-size: 40px;
+}
+
+.server-settings-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  outline: 1px solid var(--crewbot-image-outline);
+  outline-offset: -1px;
+}
+
+.server-settings-logo-trigger {
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-muted);
+}
+
+.server-settings-logo-trigger .server-settings-logo {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.server-settings-logo-placeholder {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.server-settings-item-error {
+  color: var(--crewbot-danger);
+}
+
+.server-settings-readonly-name.ui-item {
+  min-height: 72px;
+}
+
+.server-settings-publish-setting.ui-switch-field,
+.server-settings-publish-setting.ui-switch-field {
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+}
+
+.server-settings-publish-setting.ui-switch-field {
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--crewbot-space-6);
+}
+
+.server-settings-readonly-value {
+  min-width: 180px;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-medium);
+  text-align: end;
+  user-select: text;
+}
+
+.server-settings-error-toast {
+  position: absolute;
+  right: var(--crewbot-space-6);
+  bottom: var(--crewbot-space-6);
+  left: var(--crewbot-space-6);
+  z-index: 3;
+  box-shadow: var(--crewbot-shadow-dialog);
+}
+
+.server-settings-error-toast[data-with-save-bar] {
+  bottom: calc(60px + var(--crewbot-space-3));
+}
+
+.server-settings-members-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.server-settings-search {
+  position: relative;
+  width: 188px;
+  flex: 0 0 auto;
+}
+
+.server-settings-search > svg {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--crewbot-space-3);
+  z-index: 1;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.server-settings-search .ui-input {
+  padding-inline-start: var(--crewbot-space-8);
+}
+
+.server-settings-invite-card.ui-card {
+  border: 0;
+  background: var(--crewbot-bg-surface);
+  padding: var(--crewbot-space-4);
+  box-shadow: none;
+}
+
+.server-settings-invite-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px auto;
+  align-items: start;
+  gap: var(--crewbot-space-2);
+}
+
+/* The hidden tab panels stay mounted for the slide animation, so without this the
+   slot sizes to the widest panel and the active one inherits its width as dead space. */
+.server-settings-invite-composer .ui-sliding-tabs-content-slot {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.server-settings-invite-composer .ui-sliding-tabs-content:not([data-selected]) {
+  position: absolute;
+  inset: 0;
+}
+
+.server-settings-invite-mode-panel,
+.server-settings-invite-email-field,
+.server-settings-invite-email-field .ui-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.server-settings-invite-email-field {
+  position: relative;
+  width: 22rem;
+  max-width: 100%;
+}
+
+.server-settings-invite-email-field > .ui-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.server-settings-invite-link-input.ui-input {
+  font-family: var(--crewbot-font-mono);
+  cursor: text;
+}
+
+.server-settings-invite-link-input.ui-input::placeholder {
+  font-family: var(--crewbot-font-sans);
+}
+
+.server-settings-invite-copy > span {
+  min-width: 9ch;
+  text-align: center;
+}
+
+.server-settings-invite-copy > svg,
+.server-settings-invite-new-link > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.server-settings-invite-hint {
+  display: block;
+  margin-top: var(--crewbot-space-2);
+}
+
+.server-settings-role-select {
+  width: 100%;
+}
+
+.server-settings-invite-result {
+  border: 0;
+  background: var(--crewbot-bg-surface-raised);
+  margin-top: var(--crewbot-space-3);
+}
+
+.server-settings-member-row[data-disabled] {
+  background: var(--crewbot-bg-control);
+}
+
+.server-settings-member-meta {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-settings-member-actions {
+  min-width: 92px;
+}
+
+.server-settings-member-menu-trigger {
+  position: relative;
+}
+
+.server-settings-member-menu-trigger::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.server-settings-member-menu-trigger svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.server-settings-empty-row .ui-item-content {
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .server-settings-readonly-name {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .server-settings-readonly-name .ui-item-actions {
+    width: 100%;
+    max-width: none;
+    justify-content: space-between;
+  }
+
+  .server-settings-readonly-value {
+    min-width: 0;
+    max-width: none;
+    text-align: start;
+  }
+
+  .server-settings-error-toast {
+    right: var(--crewbot-space-4);
+    left: var(--crewbot-space-4);
+  }
+
+  .server-settings-invite-composer {
+    grid-template-columns: minmax(0, 1fr) 118px;
+  }
+
+  .server-settings-invite-email-field {
+    max-width: none;
+  }
+
+  .server-settings-invite-composer > .ui-button,
+  .server-settings-invite-share {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  :is(.server-settings-invite-section, .server-settings-members-section) .ui-settings-section-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .server-settings-invite-section .ui-settings-section-actions,
+  .server-settings-members-section .ui-settings-section-actions,
+  .server-settings-search {
+    width: 100%;
+  }
+
+  .server-settings-member-row {
+    flex-wrap: wrap;
+  }
+
+  .server-settings-member-actions {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+
+  .server-settings-invite-composer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .server-settings-role-select,
+  .server-settings-invite-composer > .ui-button,
+  .server-settings-invite-share {
+    width: 100%;
+    grid-column: 1;
+  }
+}
+
+.server-settings-invite-share {
+  display: flex;
+  gap: var(--crewbot-space-1);
+}
+
+.server-settings-invite-share > .ui-button:last-child {
+  animation: server-settings-invite-qr-in var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+@keyframes server-settings-invite-qr-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--crewbot-space-4)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.server-settings-invite-qr {
+  animation: server-settings-invite-panel-in var(--crewbot-duration-normal) var(--crewbot-ease-out);
+  transform-origin: top;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .server-settings-invite-share > .ui-button:last-child {
+    animation: none;
+  }
+}
+
+@keyframes server-settings-invite-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--crewbot-space-3))) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .server-settings-invite-qr {
+    animation: none;
+  }
+}
+
+/* Quiet static empty state for pending invitations. */
+.server-invites-empty {
+  display: grid;
+  place-items: center;
+  padding: var(--crewbot-space-8) var(--crewbot-space-6);
+}
+
+.server-invites-empty-pitch {
+  width: 100%;
+  max-width: 28rem;
+  display: grid;
+  justify-items: center;
+  gap: var(--crewbot-space-3);
+  text-align: center;
+}
+
+.server-invites-empty-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--crewbot-text-muted);
+}
+
+.server-invites-empty-title {
+  display: grid;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: 1.4;
+}
+
+.server-invites-empty-quiet {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.server-invites-empty-action.ui-button {
+  margin-top: var(--crewbot-space-2);
+}
+
+/* The width of the zone list, which shows the long "Automatic (zone)" label of most hosts. */
+.server-settings-timezone-pending {
+  width: 200px;
+  min-height: var(--crewbot-control-sm);
+}

@@ -1,0 +1,8 @@
+/* The schedule fills the pane the usage report uses, and scrolls inside it. */
+.schedule-pane {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--crewbot-bg-canvas);
+  padding: var(--crewbot-space-6) var(--crewbot-space-8) var(--crewbot-space-8);
+}

@@ -1,0 +1,11 @@
+# The app of instance %i asks for an update with an empty file in update-requests.
+# `crewbot-instance start` enables this unit for each instance.
+[Unit]
+Description=Update requests of crew bot instance %i
+
+[Path]
+PathExists=/srv/crewbot/%i/update-requests/update-stage
+PathExists=/srv/crewbot/%i/update-requests/update-install
+
+[Install]
+WantedBy=paths.target

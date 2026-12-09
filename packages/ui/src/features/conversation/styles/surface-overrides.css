@@ -1,0 +1,68 @@
+.settings-panel,
+.browser-panel {
+  background: var(--crewbot-bg-canvas);
+}
+
+.composer-reply-preview {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-surface);
+  color: var(--crewbot-text-primary);
+}
+
+.message-reaction-pill {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .message-reaction-pill:not(.message-reaction-pill-readonly):hover {
+    background: var(--crewbot-bg-selected);
+  }
+}
+
+.composer,
+.direct-composer {
+  background: var(--crewbot-bg-composer);
+}
+
+.direct-composer > button:hover:not(:disabled) {
+  background: var(--crewbot-primary-btn-bg);
+  opacity: 0.88;
+}
+
+.voice-button:active,
+.voice-button-active:active {
+  transform: scale(0.97);
+}
+
+/* A filled field with no border, in the menu item shape. */
+.provider-model-search {
+  height: var(--crewbot-control-md);
+  flex-shrink: 0;
+  margin-bottom: var(--ui-menu-padding);
+  border-color: transparent;
+  border-radius: var(--ui-menu-item-radius);
+  background: var(--ui-menu-item-hover);
+  padding-inline: var(--ui-menu-inset);
+  font-size: var(--crewbot-text-md);
+}
+
+.provider-model-search:focus-visible {
+  border-color: var(--ui-menu-edge);
+}
+
+/* A short list fills the panel, so the effort row stays at the bottom, as high as the provider rail. */
+.provider-model-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.provider-model-group {
+  padding: var(--crewbot-space-2) var(--ui-menu-inset) var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 500;
+}

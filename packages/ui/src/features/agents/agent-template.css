@@ -1,0 +1,272 @@
+/* The publish dialog and the install dialog of an agent template. Both are one centred card: the
+ * agent's identity on top, its content below, and the actions in a footer on the right. */
+
+.agent-template-dialog {
+  position: relative;
+  display: flex;
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 48px);
+  flex-direction: column;
+  overflow: hidden;
+  outline: 0;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-sidebar);
+  color: var(--crewbot-text-primary);
+}
+
+.agent-template-status {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--crewbot-space-3);
+  inset-inline-start: var(--crewbot-space-3);
+}
+
+.agent-template-corner-actions {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  gap: var(--crewbot-space-1);
+  inset-block-start: var(--crewbot-space-2);
+  inset-inline-end: var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+}
+
+.agent-template-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  padding: var(--crewbot-space-6) var(--crewbot-space-4) var(--crewbot-space-4);
+}
+
+.agent-template-scroll {
+  overflow-y: auto;
+}
+
+.agent-template-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  text-align: center;
+}
+
+.agent-template-avatar {
+  width: 72px;
+  height: 72px;
+  margin-block-end: var(--crewbot-space-3);
+}
+
+.agent-template-name {
+  overflow-wrap: anywhere;
+}
+
+.agent-template-description {
+  display: -webkit-box;
+  margin-block-start: var(--crewbot-space-1);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.agent-template-rows {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-grouped);
+}
+
+.agent-template-row {
+  display: grid;
+  width: 100%;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  border-radius: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  text-align: start;
+  color: var(--crewbot-text-muted);
+}
+
+.agent-template-row + .agent-template-row {
+  border-top: 1px solid var(--crewbot-border-grouped);
+}
+
+.agent-template-row-copy {
+  display: grid;
+  min-width: 0;
+  gap: var(--crewbot-space-0-5);
+}
+
+.agent-template-row-title {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.agent-template-row-detail {
+  overflow: hidden;
+  color: var(--crewbot-text-grouped-secondary);
+  font-size: var(--crewbot-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-template-actions {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+  border-top: 1px solid var(--crewbot-border);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+}
+
+.agent-template-copy {
+  margin-inline-end: auto;
+}
+
+.agent-template-detail-header {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-block-start: calc(var(--crewbot-space-2) * -1);
+}
+
+.agent-template-detail {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  overflow-y: auto;
+}
+
+.agent-template-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+}
+
+/* The instructions as Markdown, at the body size of the dialog. Headings stay below the agent's name. */
+.agent-template-prose {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  overflow-wrap: anywhere;
+}
+
+.agent-template-prose .message-markdown-heading[data-level] {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.agent-template-prose .message-markdown-heading:not([data-level="1"], [data-level="2"]) {
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.agent-template-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-template-list > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.agent-template-skill-toggle {
+  justify-content: flex-start;
+  align-self: flex-start;
+  gap: var(--crewbot-space-1);
+  margin-inline-start: calc(var(--crewbot-space-2) * -1);
+}
+
+.agent-template-skill-text {
+  max-height: 240px;
+  margin: var(--crewbot-space-1) 0 0;
+  overflow: auto;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-control);
+  padding: var(--crewbot-space-3);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  white-space: pre-wrap;
+}
+
+/* Back, the row chevrons and the closed skill chevron follow the reading direction. */
+.agent-template-row > svg[class~="lucide-chevron-right"]:dir(rtl),
+.agent-template-skill-toggle > svg[class~="lucide-chevron-right"]:dir(rtl),
+.agent-template-detail-header .ui-icon-button > svg[class~="lucide-arrow-left"]:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* C-4b F2 unification for Template Install dialog (scoped so PublishAgentDialog stays untouched) */
+.agent-template-dialog.agent-template-install-dialog {
+  width: min(480px, calc(100vw - 32px));
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-modal);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-dialog);
+}
+
+.agent-template-install-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  padding: var(--crewbot-space-4) var(--crewbot-space-6);
+}
+
+.agent-template-install-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-2xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-2xl);
+}
+
+.agent-template-install-dialog .agent-template-body {
+  padding: var(--crewbot-space-4) var(--crewbot-space-6);
+}
+
+.agent-template-install-dialog .agent-template-avatar {
+  width: 48px;
+  height: 48px;
+  margin-block-end: var(--crewbot-space-2);
+}
+
+.agent-template-install-dialog .agent-template-actions {
+  border-top: 1px solid var(--crewbot-border-subtle);
+  padding: var(--crewbot-space-3) var(--crewbot-space-6) var(--crewbot-space-4);
+}
+
+.agent-template-install-dialog .agent-template-list {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border-subtle);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-card);
+}
+
+.agent-template-install-dialog .agent-template-list > li {
+  padding: var(--crewbot-space-3);
+}
+
+.agent-template-install-dialog .agent-template-list > li + li {
+  border-top: 1px solid var(--crewbot-border-subtle);
+}
+
+.agent-template-install-dialog .agent-template-skill-text {
+  border: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-field);
+}

@@ -1,0 +1,106 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: Target macOS architecture
+        type: choice
+        default: arm64
+        options:
+          - arm64
+          - x64
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-mac-dmg-${{ github.ref }}-${{ inputs.arch || 'arm64' }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  build-mac-dmg:
+    name: macOS DMG (${{ inputs.arch || 'arm64' }})
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      TARGET_ARCH: ${{ inputs.arch || 'arm64' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck workspace
+        run: bun run typecheck
+
+      - name: Build mobile PWA bundle
+        run: bun run build:mobile-pwa
+
+      - name: Prepare voice runtime
+        run: bun run voice:prepare-runtime
+
+      - name: Prepare Computer Use driver
+        run: |
+          bun run prepare:cua-driver
+          if [ "$TARGET_ARCH" = "x64" ]; then
+            bun scripts/install-cua-driver.ts darwin x64
+          fi
+
+      - name: Package macOS DMG and ZIP
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+        run: |
+          set -euo pipefail
+          HAS_SIGNING_SECRETS=false
+          if [ -n "${APPLE_TEAM_ID:-}" ] \
+            && [ -n "${CSC_LINK:-}" ] \
+            && [ -n "${CSC_KEY_PASSWORD:-}" ] \
+            && [ -n "${APPLE_ID:-}" ] \
+            && [ -n "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]; then
+            HAS_SIGNING_SECRETS=true
+          fi
+
+          if [ "$HAS_SIGNING_SECRETS" = "true" ]; then
+            echo "Signing and notarizing macOS ${TARGET_ARCH} build with configured Apple credentials."
+            bun run build
+            bunx electron-builder --mac "--${TARGET_ARCH}" --publish never
+          else
+            echo "Apple signing secrets not configured; building unsigned macOS ${TARGET_ARCH} DMG."
+            if [ "$TARGET_ARCH" = "arm64" ]; then
+              bun run dist:mac
+            else
+              bun run build
+              bunx electron-builder --mac --x64 --config.mac.identity=null --config.mac.notarize=false --publish never
+            fi
+          fi
+
+          ls -lh dist/*.dmg dist/*.zip
+
+      - name: Upload macOS DMG and ZIP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crew-bot-macos-${{ inputs.arch || 'arm64' }}
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 30

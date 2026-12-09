@@ -1,0 +1,312 @@
+.phone-pocket-banner {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+  width: 100%;
+  min-width: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: clip;
+  padding-block: var(--crewbot-space-2);
+  padding-inline: max(var(--crewbot-space-3), env(safe-area-inset-left, 0px))
+    max(var(--crewbot-space-3), env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-sidebar);
+  color: var(--crewbot-text-primary);
+}
+
+.phone-pocket-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.phone-pocket-count-chip {
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.phone-pocket-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.phone-pocket-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+  padding: var(--crewbot-space-2) var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-card);
+}
+
+.phone-pocket-card[data-kind="approval"] {
+  border-color: var(--crewbot-warning-soft);
+}
+
+.phone-pocket-card[data-kind="takeover"] {
+  border-color: var(--crewbot-info-bg);
+}
+
+.phone-pocket-card-main {
+  display: flex;
+  flex: 1 1 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--crewbot-space-0-5);
+  min-width: 0;
+}
+
+.ui-button.phone-pocket-agent-btn {
+  min-height: var(--crewbot-control-xs);
+  max-width: 100%;
+  padding-inline: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-sm);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  touch-action: manipulation;
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.ui-button.phone-pocket-agent-btn:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.phone-pocket-card-text {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.phone-pocket-card-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.ui-button.phone-pocket-action-btn {
+  min-height: var(--crewbot-control-lg);
+  gap: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-md);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  touch-action: manipulation;
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    transform var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.ui-button.phone-pocket-action-btn:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.phone-pocket-working-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.ui-button.phone-pocket-working-pill {
+  display: inline-flex;
+  min-height: var(--crewbot-control-md);
+  max-width: 100%;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  touch-action: manipulation;
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.ui-button.phone-pocket-working-pill:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.phone-pocket-working-spin {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  color: var(--crewbot-info-fg);
+  animation: phone-pocket-rotate var(--crewbot-duration-spin) linear infinite;
+}
+
+.phone-pocket-working-name {
+  flex: 0 0 auto;
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.phone-pocket-working-step {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-secondary);
+}
+
+.phone-pocket-push-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+}
+
+.phone-pocket-push-copy {
+  display: flex;
+  flex: 1 1 180px;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.phone-voice-hold {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.ui-button.phone-voice-hold-btn {
+  min-height: var(--crewbot-control-xl);
+  gap: var(--crewbot-space-2);
+  padding-inline: var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-button);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    transform var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    opacity var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.ui-button.phone-voice-hold-btn[data-state="recording"] {
+  border-color: var(--crewbot-info-fg);
+  background: var(--crewbot-info-bg);
+  color: var(--crewbot-info-fg);
+  transform: scale(0.99);
+}
+
+.ui-button.phone-voice-hold-btn[data-state="cancelling"] {
+  border-color: var(--crewbot-danger-border);
+  background: var(--crewbot-danger-soft);
+  color: var(--crewbot-danger-text);
+}
+
+.ui-button.phone-voice-hold-btn:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.phone-voice-hold-pulse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.phone-voice-hold-pulse[data-active="true"] {
+  animation: phone-pocket-pulse var(--crewbot-duration-face-pulse) var(--crewbot-ease-in-out) infinite;
+}
+
+.phone-voice-hold-hint {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-align: center;
+}
+
+.phone-voice-hold-hint[data-tone="danger"] {
+  color: var(--crewbot-danger-text);
+}
+
+.phone-voice-hold-alert {
+  min-width: 0;
+}
+
+@keyframes phone-pocket-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes phone-pocket-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-pocket-working-spin,
+  .phone-voice-hold-pulse[data-active="true"] {
+    animation: none;
+  }
+
+  .ui-button.phone-pocket-agent-btn,
+  .ui-button.phone-pocket-action-btn,
+  .ui-button.phone-pocket-working-pill,
+  .ui-button.phone-voice-hold-btn {
+    transition: none;
+    transform: none;
+  }
+}

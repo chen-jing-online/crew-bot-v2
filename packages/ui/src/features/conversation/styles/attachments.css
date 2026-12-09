@@ -1,0 +1,366 @@
+.message-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: var(--crewbot-space-2);
+  margin-top: var(--crewbot-space-2);
+}
+
+.message-attachment:not([data-media]) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 200px;
+  height: 160px;
+  box-sizing: border-box;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-3);
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.message-attachment[data-media] {
+  display: grid;
+  width: min(100%, 360px);
+  grid-template-columns: minmax(0, 1fr) var(--crewbot-control-sm) var(--crewbot-control-sm);
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-3);
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+[data-slot="bubble"]:not([data-variant="ghost"]) > [data-slot="bubble-content"] > .message-attachments:last-child {
+  margin-bottom: var(--crewbot-space-1);
+}
+
+[data-slot="bubble"]:not([data-variant="ghost"])
+  > [data-slot="bubble-content"]
+  > .message-attachments-group:last-child {
+  margin-bottom: var(--crewbot-space-1);
+}
+
+[data-slot="bubble"]:not([data-variant="ghost"])
+  > [data-slot="bubble-content"]
+  > .message-attachments:last-child
+  .message-attachment {
+  border-radius: var(--crewbot-radius-lg);
+}
+
+.message-attachments-group {
+  display: grid;
+  width: 100%;
+  margin-top: var(--crewbot-space-2);
+  gap: var(--crewbot-space-1-5);
+}
+
+.message-attachments-group .message-attachments {
+  width: 100%;
+  margin-top: 0;
+}
+
+.ui-button.attachment-preview-button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  text-align: start;
+}
+
+.message-attachment[data-media] .ui-button.attachment-preview-button {
+  height: 40px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.attachment-card-actions {
+  display: contents;
+}
+
+.message-attachment:not([data-media]) .attachment-card-actions {
+  position: absolute;
+  top: var(--crewbot-space-2);
+  inset-inline-end: var(--crewbot-space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-0-5);
+  opacity: 0;
+  transition: opacity var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.message-attachment:not([data-media]):is(:hover, :focus-within, [data-download]) .attachment-card-actions {
+  opacity: 1;
+}
+
+.message-attachment:not([data-media]) .attachment-file-visual:not(.attachment-file-image) {
+  width: auto;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.attachment-file-badge {
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: 1;
+}
+
+.message-attachment:not([data-media]) .attachment-file-visual.attachment-file-image {
+  width: 100%;
+  height: 76px;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.attachment-preview-button:disabled {
+  cursor: default;
+}
+
+.attachment-file-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.attachment-file-copy {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.message-attachment:not([data-media]) strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.message-attachment[data-media] strong {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-attachment small {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.attachment-open-button {
+  display: grid;
+  width: var(--crewbot-control-sm);
+  height: var(--crewbot-control-sm);
+  place-items: center;
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  padding: 0;
+  color: var(--crewbot-text-secondary);
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.attachment-open-button svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.attachment-open-button:focus-visible,
+.attachment-preview-button:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+.attachment-open-button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .message-attachment:hover {
+    border-color: var(--crewbot-border-strong);
+    background: var(--crewbot-bg-control-hover);
+  }
+
+  .attachment-open-button:hover {
+    background: var(--crewbot-bg-control-active);
+    color: var(--crewbot-text-primary);
+  }
+}
+
+/* While a file from a joined server downloads, its download button shows the progress and stops it. */
+.attachment-download-ring {
+  --ui-radial-progress-color: var(--crewbot-text-primary);
+
+  width: var(--crewbot-control-xs);
+}
+
+/* The card sizes every button icon; the ring chart fills its own box instead. */
+.attachment-download-stop .ui-radial-progress-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.attachment-download-stop .ui-radial-progress-content {
+  padding: 0;
+}
+
+.attachment-download-stop .ui-radial-progress-content svg {
+  width: var(--crewbot-glyph-sm);
+  height: var(--crewbot-glyph-sm);
+  fill: currentcolor;
+  stroke: none;
+}
+
+.message-attachment[data-download] small {
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-attachment[data-download="failed"] small {
+  color: var(--crewbot-danger);
+}
+
+.agent-queue-panel {
+  --queue-row-height: 29px;
+  --queue-composer-overlap: 14px;
+  /* The leading glyph fills its column, so this inset is the gap the eye sees on the left. */
+  --queue-row-inset-start: 13px;
+  /* The trailing buttons are 26px boxes around 16px glyphs, so 5px of the gap is already in them. */
+  --queue-row-inset-end: 8px;
+  /* What stays between the panel edge and a row's hover fill, the same on all four sides. */
+  --queue-row-gutter: 5px;
+
+  position: relative;
+  z-index: 10;
+  overflow: visible;
+  margin: 0 12px calc(-1 * var(--queue-composer-overlap));
+  border: 1px solid var(--crewbot-border-composer);
+  border-radius: var(--crewbot-radius-xl) var(--crewbot-radius-xl) 0 0;
+  background: var(--crewbot-bg-field);
+  padding-bottom: var(--queue-composer-overlap);
+  box-shadow: none;
+  animation: queue-panel-in var(--crewbot-duration-normal) cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.agent-queue-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--crewbot-duration-overlay) var(--crewbot-ease-out);
+}
+
+.agent-queue-slot[data-open="false"] {
+  grid-template-rows: 0fr;
+}
+
+.agent-queue-slot-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.agent-queue-panel-resize {
+  min-height: 0;
+}
+
+/*
+ * Why the queue waits, above the rows that wait. Sits inside the panel's own
+ * padding because the list below owns the row insets, not the panel.
+ */
+.agent-queue-hold {
+  margin: 0;
+  padding-block: var(--queue-row-gutter) 0;
+  padding-inline: var(--queue-row-inset-start) var(--queue-row-inset-end);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-attachments-group:has(.attachment-media-player),
+.message-attachments:has(.attachment-media-player) {
+  width: min(100%, 360px);
+}
+
+.attachment-media-player {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.message-attachment[data-media] {
+  grid-template-columns: minmax(0, 1fr) var(--crewbot-control-sm) var(--crewbot-control-sm);
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-3);
+}
+
+.message-attachment[data-media] .attachment-file-visual {
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-muted);
+}
+
+.message-attachment[data-media] .attachment-file-visual svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.message-attachment[data-media] .attachment-open-button {
+  width: var(--crewbot-control-sm);
+  height: var(--crewbot-control-sm);
+}
+
+.message-attachment[data-media] .attachment-open-button svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.message-attachment[data-media="audio"] .attachment-media-player {
+  height: var(--crewbot-control-xl);
+}

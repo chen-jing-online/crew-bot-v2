@@ -1,0 +1,585 @@
+/* C-4b Agents Directory, Agent Detail Page & F2 Edit Dialogs */
+
+.agents-directory-page,
+.agent-detail-page {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-primary);
+  pointer-events: auto;
+}
+
+.agents-directory-container,
+.agent-detail-container {
+  width: min(1080px, 100%);
+  margin-inline: auto;
+  padding: 36px var(--crewbot-space-8) 48px;
+}
+
+.agents-directory-header {
+  display: grid;
+  gap: var(--crewbot-space-4);
+  margin-bottom: var(--crewbot-space-6);
+}
+
+.agents-directory-title,
+.agent-detail-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.agents-directory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+}
+
+.agents-directory-actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.agents-directory-search {
+  position: relative;
+  display: flex;
+  flex: 1 1 180px;
+  min-width: 0;
+  align-items: center;
+  width: min(240px, 100%);
+}
+
+.agents-directory-search-icon {
+  position: absolute;
+  display: block;
+  inset-inline-start: 10px;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-secondary);
+  pointer-events: none;
+}
+
+.agents-directory-search .agents-directory-search-input {
+  width: 100%;
+  height: var(--crewbot-control-md);
+  border: 1px solid var(--crewbot-transparent);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  padding-inline: 32px 28px;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+}
+
+.agents-directory-search .agents-directory-search-input:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 0;
+}
+
+.agents-directory-search-clear {
+  position: absolute;
+  inset-inline-end: 4px;
+}
+
+.agents-directory-sort-menu {
+  min-width: 168px;
+}
+
+.agents-directory-sort-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+}
+
+.agents-directory-sort-check {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-primary);
+}
+
+.agents-directory-new-button {
+  gap: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-md);
+}
+
+.agents-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--crewbot-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agents-directory-card {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding-inline-end: var(--crewbot-space-3);
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agents-directory-card:hover {
+    border-color: var(--crewbot-border-strong);
+    background: var(--crewbot-hover);
+  }
+}
+
+.agents-directory-card:has(.agents-directory-card-main:focus-visible) {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 1px;
+}
+
+.ui-button.agents-directory-card-main {
+  display: flex;
+  height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-3);
+  border: 0;
+  background: transparent;
+  padding: 14px var(--crewbot-space-2) 14px var(--crewbot-space-4);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ui-button.agents-directory-card-main:hover:not(:disabled):not([data-disabled]) {
+  background: transparent;
+}
+
+.ui-button.agents-directory-card-main:focus-visible {
+  outline: none;
+}
+
+.agents-directory-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.agents-directory-card-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.agents-directory-card-name {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-base);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agents-directory-card-meta {
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agents-directory-card-action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.agents-directory-pin-button {
+  opacity: 0;
+  color: var(--crewbot-text-secondary);
+  transition: opacity var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.agents-directory-card:hover .agents-directory-pin-button,
+.agents-directory-card:focus-within .agents-directory-pin-button,
+.agents-directory-pin-button.is-pinned {
+  opacity: 1;
+}
+
+.agents-directory-pin-button.is-pinned {
+  color: var(--crewbot-text-primary);
+}
+
+.agents-directory-empty {
+  display: grid;
+  min-height: 260px;
+  place-content: center;
+  justify-items: center;
+  gap: var(--crewbot-space-2);
+  border: 1px dashed var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  padding: var(--crewbot-space-8);
+  text-align: center;
+}
+
+.agents-directory-empty-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  color: var(--crewbot-text-secondary);
+}
+
+.agents-directory-empty-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.agents-directory-empty h2 {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-base);
+}
+
+.agents-directory-empty p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+/* Detail page (60% / 40% split) */
+.agent-detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  margin-bottom: var(--crewbot-space-6);
+}
+
+.agent-detail-back {
+  margin-inline-start: calc(var(--crewbot-space-2) * -1);
+  color: var(--crewbot-text-secondary);
+}
+
+.agent-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--crewbot-space-6);
+}
+
+.agent-detail-primary {
+  display: grid;
+  gap: var(--crewbot-space-6);
+  min-width: 0;
+}
+
+.agent-detail-hero {
+  display: grid;
+  gap: var(--crewbot-space-2);
+}
+
+.agent-detail-hero-row {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+}
+
+.agent-detail-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.agent-detail-subtitle {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-base);
+  line-height: var(--crewbot-leading-base);
+}
+
+.agent-detail-composer {
+  display: grid;
+  gap: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-modal);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+}
+
+.agent-detail-composer:focus-within {
+  border-color: var(--crewbot-border-strong);
+}
+
+.agent-detail-composer-input {
+  width: 100%;
+  min-height: 52px;
+  max-height: 160px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-base);
+  line-height: var(--crewbot-leading-base);
+  resize: none;
+}
+
+.agent-detail-composer-input::placeholder {
+  color: var(--crewbot-text-placeholder);
+}
+
+.agent-detail-composer-input:focus {
+  outline: none;
+}
+
+.agent-detail-composer-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.agent-detail-composer-send {
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.agent-detail-threads {
+  display: grid;
+  gap: var(--crewbot-space-2);
+}
+
+.agent-detail-section-title {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.agent-detail-threads-empty {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.agent-detail-thread-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--crewbot-border-subtle);
+}
+
+.agent-detail-thread-item {
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+}
+
+.agent-detail-thread-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  border: 0;
+  background: transparent;
+  padding: var(--crewbot-space-3) var(--crewbot-space-2);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.agent-detail-thread-row:hover {
+  background: var(--crewbot-hover);
+}
+
+.agent-detail-thread-title {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-detail-thread-time {
+  flex: 0 0 auto;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+}
+
+.agent-detail-secondary {
+  display: grid;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.agent-detail-card {
+  display: grid;
+  gap: var(--crewbot-space-1-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-4);
+}
+
+.agent-detail-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+}
+
+.agent-detail-card-header h2 {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-base);
+}
+
+.agent-detail-card-edit {
+  color: var(--crewbot-text-secondary);
+}
+
+.agent-detail-card-summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.agent-detail-card-summary.is-empty {
+  color: var(--crewbot-text-placeholder);
+}
+
+/* F2 Edit Modal wrapper for C11-C15 cards */
+.agent-detail-edit-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--crewbot-layer-dialog);
+  display: grid;
+  place-items: center;
+  padding: var(--crewbot-space-6);
+  background: var(--crewbot-scrim);
+}
+
+.agent-detail-edit-dialog {
+  display: flex;
+  width: min(640px, calc(100vw - 48px));
+  max-height: min(680px, calc(100dvh - 80px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-modal);
+  background: var(--crewbot-bg-overlay);
+  color: var(--crewbot-text-primary);
+  box-shadow: var(--crewbot-shadow-dialog);
+  outline: 0;
+}
+
+.agent-detail-edit-dialog.is-wide {
+  width: min(720px, calc(100vw - 48px));
+}
+
+.agent-detail-edit-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  padding: var(--crewbot-space-4) var(--crewbot-space-6);
+}
+
+.agent-detail-edit-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-2xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-2xl);
+}
+
+.agent-detail-edit-body {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--crewbot-space-4) var(--crewbot-space-6) var(--crewbot-space-6);
+}
+
+.agent-detail-edit-dialog.has-inner-header > .agent-detail-edit-body {
+  padding: 0;
+}
+
+.agent-detail-edit-dialog.has-inner-header .settings-panel-header {
+  min-height: 56px;
+  padding-inline: var(--crewbot-space-4);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-overlay);
+}
+
+.agent-detail-edit-dialog.has-inner-header .settings-panel-content,
+.agent-detail-edit-dialog.has-inner-header .agent-files-body {
+  padding: var(--crewbot-space-4) var(--crewbot-space-6) var(--crewbot-space-6);
+}
+
+.confirm-dialog-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+@media (max-width: 860px) {
+  .agent-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 719px) {
+  .agents-directory-container,
+  .agent-detail-container {
+    padding: var(--crewbot-space-6) var(--crewbot-space-4) var(--crewbot-space-8);
+  }
+
+  .agents-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .agents-directory-search {
+    width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agents-directory-card,
+  .agents-directory-pin-button {
+    transition: none;
+  }
+}

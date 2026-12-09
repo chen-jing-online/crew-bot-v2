@@ -1,0 +1,455 @@
+.conversation-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-anchor: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--crewbot-space-4) var(--crewbot-space-4) var(--crewbot-space-6);
+}
+
+.virtual-chat-list {
+  position: relative;
+  width: 100%;
+}
+
+/* While the chat moves up under the working face, a new message comes up from behind the face line. */
+.virtual-chat-list[data-pushing] {
+  overflow-y: clip;
+}
+
+.virtual-chat-row {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  padding-top: var(--crewbot-chat-entry-gap);
+}
+
+/* Rows the timeline marks as grouped (marker runs, same-sender messages) sit tighter. */
+.virtual-chat-row[data-grouped] {
+  padding-top: var(--crewbot-chat-marker-gap);
+}
+
+.virtual-chat-row > .chat-action-marker + .message-entry {
+  margin-top: var(--crewbot-chat-marker-gap);
+}
+
+.virtual-chat-list-static .virtual-chat-row {
+  position: relative;
+  inset: auto;
+}
+
+/*
+ * The mark on a message that a quote opened. The band reaches 12px past the chat column, which is
+ * the edge of the scroll area below the column width, and leaves out the gap above the row; it
+ * holds, then fades out.
+ */
+.virtual-chat-row[data-reply-flash] {
+  isolation: isolate;
+}
+
+.virtual-chat-row[data-reply-flash]::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--crewbot-chat-entry-gap) -12px 0;
+  background: var(--crewbot-bg-selected);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: reply-flash 1.6s var(--crewbot-ease-standard);
+}
+
+.virtual-chat-row[data-grouped][data-reply-flash]::before {
+  top: var(--crewbot-chat-marker-gap);
+}
+
+@keyframes reply-flash {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.conversation-history-status {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+/*
+ * The way back to the newest message: a standalone 32px circular button, optionally paired with an
+ * adjacent `bg-field` capsule when unread new messages arrive. `ReplyReturnButton` keeps a single pill.
+ */
+.scroll-to-latest {
+  position: sticky;
+  z-index: 3;
+  top: calc(100% - 44px);
+  left: 50%;
+  display: flex;
+  width: max-content;
+  height: var(--crewbot-control-md);
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-bottom: calc(-1 * var(--crewbot-control-md));
+  transform: translateX(-50%);
+}
+
+.scroll-to-latest[data-reply-return] {
+  gap: 0;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+  transition: background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.scroll-to-latest-button {
+  display: grid;
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  place-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-menu);
+  padding: 0;
+  color: var(--crewbot-text-primary);
+  transition:
+    background-color var(--crewbot-duration-hover) ease,
+    transform var(--crewbot-duration-fast) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-to-latest-pill {
+  display: inline-flex;
+  height: var(--crewbot-control-md);
+  align-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+}
+
+.scroll-to-latest-count-button {
+  display: inline-flex;
+  height: 100%;
+  align-items: center;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-1-5);
+  color: inherit;
+  transition: transform var(--crewbot-duration-fast) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-to-latest[data-reply-return] .scroll-to-latest-button {
+  width: auto;
+  height: 100%;
+  grid-auto-flow: column;
+  gap: var(--crewbot-space-2);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding-inline: var(--crewbot-space-1-5) var(--crewbot-space-2);
+}
+
+.scroll-to-latest-count {
+  font-size: var(--crewbot-text-sm);
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+/*
+ * The whole height stays clickable, but nothing here is painted: a highlight on this button would
+ * fill the end of the pill. The hover and focus marks sit on the icon below, which is round, and
+ * that round mark is what separates the two halves. No rule divides them.
+ */
+.scroll-to-latest-dismiss {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding-inline: 0 var(--crewbot-space-1-5);
+  color: inherit;
+  transition: transform var(--crewbot-duration-fast) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-to-latest-button svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* The mark is as tall as the arrow, so one padding can hold both away from every edge. */
+.scroll-to-latest-dismiss svg {
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--crewbot-radius-pill);
+  padding: var(--crewbot-space-1);
+  transition: background-color var(--crewbot-duration-hover) ease;
+}
+
+/* The ring follows the button or capsule edge. */
+.scroll-to-latest-button:focus-visible,
+.scroll-to-latest-count-button:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: -2px;
+}
+
+/* The dismiss ring follows its round icon mark, for the same reason its hover does. */
+.scroll-to-latest-dismiss:focus-visible {
+  outline: none;
+}
+
+.scroll-to-latest-dismiss:focus-visible svg {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+}
+
+/* The way back to a reply has a smaller arrow, so the label reads first. */
+.scroll-to-latest-button .scroll-to-latest-reply-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.scroll-to-latest-button:active,
+.scroll-to-latest-count-button:active,
+.scroll-to-latest-dismiss:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* These are shared ghost buttons, whose own hover is written with two `:not()`s and so outweighs
+     a plain class. Each rule that has to replace it is matched at the same strength, or its own
+     hover paints over the pill and repaints the text for a light background. */
+  .scroll-to-latest-button:hover:not(:disabled):not([data-disabled]) {
+    background: var(--crewbot-bg-selected);
+    color: inherit;
+  }
+
+  .scroll-to-latest-count-button:hover:not(:disabled):not([data-disabled]) {
+    background: none;
+    color: inherit;
+  }
+
+  /* The dismiss box itself stays unpainted: its mark is the round one on the icon. */
+  .scroll-to-latest-dismiss:hover:not(:disabled):not([data-disabled]) {
+    background: none;
+    color: inherit;
+  }
+
+  .scroll-to-latest-dismiss:hover svg {
+    background: var(--crewbot-bg-selected);
+  }
+
+  .scroll-to-latest[data-reply-return] .scroll-to-latest-button:hover:not(:disabled):not([data-disabled]) {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-latest,
+  .scroll-to-latest-button,
+  .scroll-to-latest-count-button,
+  .scroll-to-latest-dismiss,
+  .scroll-to-latest-dismiss svg {
+    transition: none;
+  }
+
+  .scroll-to-latest-button:active,
+  .scroll-to-latest-count-button:active,
+  .scroll-to-latest-dismiss:active {
+    transform: none;
+  }
+}
+
+.unread-messages-banner {
+  position: relative;
+  display: flex;
+  min-height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0 0 var(--crewbot-radius-md) var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  padding: 0 12px;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 620;
+  line-height: 16px;
+  transition: background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.unread-messages-banner button {
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  background: transparent;
+  color: inherit;
+}
+
+.unread-messages-jump {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 12px;
+  font-size: var(--crewbot-text-sm);
+  font-weight: 620;
+  line-height: 16px;
+  text-align: start;
+}
+
+.unread-messages-mark-read {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: auto;
+  padding: 0;
+  font-size: var(--crewbot-text-sm);
+  font-weight: 680;
+  line-height: 14px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: transform var(--crewbot-duration-fast) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.unread-messages-mark-read-label {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--crewbot-radius-sm);
+  padding: 3px 5px;
+  transition: background-color var(--crewbot-duration-hover) var(--crewbot-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .unread-messages-banner:hover {
+    background-color: var(--crewbot-bg-selected);
+  }
+
+  .unread-messages-banner .ui-button:hover:not(:disabled):not([data-disabled]) {
+    background: transparent;
+    color: var(--crewbot-text-primary);
+  }
+
+  .unread-messages-banner
+    .unread-messages-mark-read:hover:not(:disabled):not([data-disabled])
+    .unread-messages-mark-read-label {
+    background: var(--crewbot-bg-selected);
+  }
+}
+
+.unread-messages-banner button:focus-visible {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+}
+
+.unread-messages-mark-read:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.unread-messages-banner button:disabled {
+  opacity: 0.55;
+}
+
+.unread-messages-divider {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin: var(--crewbot-space-1) 0 var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  letter-spacing: var(--crewbot-tracking-normal);
+  line-height: 12px;
+}
+
+.unread-messages-divider hr {
+  width: 100%;
+  height: 1px;
+  flex: 1;
+  border: 0;
+  background: var(--crewbot-border);
+}
+
+.unread-messages-divider hr:last-child {
+  display: none;
+}
+
+.unread-messages-divider span {
+  flex: 0 0 auto;
+}
+
+/* A new NEW line: the badge comes in first, then each line grows out from it. */
+.unread-messages-divider[data-arrive] span {
+  animation: unread-divider-badge-in var(--crewbot-duration-slow) var(--crewbot-ease-out) both;
+}
+
+.unread-messages-divider[data-arrive] hr {
+  animation: unread-divider-line-in var(--crewbot-duration-toast-enter) var(--crewbot-ease-out) 60ms both;
+}
+
+.unread-messages-divider[data-arrive] hr:first-child {
+  transform-origin: right center;
+}
+
+.unread-messages-divider[data-arrive] hr:last-child {
+  transform-origin: left center;
+}
+
+@keyframes unread-divider-badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes unread-divider-line-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unread-messages-divider[data-arrive] :is(hr, span) {
+    animation: none;
+  }
+}
+
+/* The time stands in the middle of the space between two messages. The row above it already has
+   12px of padding at its top, so the time gets less margin above than under it. */
+.time-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--conversation-column-width, 720px);
+  height: 24px;
+  margin: var(--crewbot-space-2) auto var(--crewbot-space-4);
+  padding: 4px 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-align: center;
+}
+
+/* The two lines grow out from the badge. In RTL the first line is on the right. */
+:dir(rtl) .unread-messages-divider[data-arrive] hr:first-child {
+  transform-origin: left center;
+}
+
+:dir(rtl) .unread-messages-divider[data-arrive] hr:last-child {
+  transform-origin: right center;
+}

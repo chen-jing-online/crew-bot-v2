@@ -1,0 +1,155 @@
+/*
+ * The home page (Plan C · Crew Stage): an empty agent chat or unsent draft thread.
+ * Centers the 640px focal column with the agent identity card above the dual-layer composer
+ * and up to three recent conversation cards below.
+ */
+.conversation-panel.conversation-home {
+  overflow-y: auto;
+}
+
+.conversation-panel.conversation-home > .conversation-scroll {
+  display: flex;
+  min-height: auto;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: visible;
+  padding-block: max(calc(var(--crewbot-space-1) * 16), 14dvh) calc(var(--crewbot-space-1) * 5.5);
+}
+
+.conversation-panel.conversation-home > .composer-wrap {
+  width: min(640px, 100% - 2 * clamp(var(--crewbot-space-3), 4vw, var(--crewbot-space-8)));
+  margin-inline: auto;
+  padding-inline: 0;
+  padding-bottom: 0;
+  --composer-editor-limit: max(44px, min(132px, 33dvh));
+}
+
+/* On Home, give the inner card at least two lines of breathing room to start writing. */
+.conversation-home .composer-tray > .composer .composer-input-label,
+.conversation-home .composer-tray > .composer .composer-editor-root,
+.conversation-home .composer-tray > .composer .composer-editor-surface,
+.conversation-home .composer-tray > .composer[data-has-attachments] .composer-input-label,
+.conversation-home .composer-tray > .composer[data-has-attachments] .composer-editor-root,
+.conversation-home .composer-tray > .composer[data-has-attachments] .composer-editor-surface {
+  min-height: 44px;
+}
+
+/* Crew Stage identity card: 48px avatar, sans-serif name + model pill, single-line subtitle. */
+.home-greeting {
+  display: flex;
+  width: min(640px, 100% - 2 * clamp(var(--crewbot-space-3), 4vw, var(--crewbot-space-8)));
+  margin-inline: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.home-greeting-avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+
+.home-greeting-fallback-avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.home-greeting-fallback-avatar > svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-greeting-name-row {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-2);
+}
+
+.home-greeting-name {
+  overflow: hidden;
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-2xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .home-greeting-name {
+    font-size: var(--crewbot-text-xl);
+  }
+}
+
+.home-greeting-model-pill {
+  display: inline-flex;
+  height: calc(var(--crewbot-space-1) * 5.5);
+  flex: none;
+  align-items: center;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  padding-inline: var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.home-greeting-subtitle {
+  overflow: hidden;
+  max-width: 100%;
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shared dropdown styles used by ComposerContextBar & ComposerPermissionPicker. */
+.home-permission-menu {
+  min-width: 148px;
+}
+
+.home-agent-menu {
+  min-width: 240px;
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
+}
+
+.home-agent-search {
+  padding: var(--crewbot-space-1);
+}
+
+.home-agent-item {
+  gap: var(--crewbot-space-2);
+}
+
+.home-agent-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-agent-empty {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+}

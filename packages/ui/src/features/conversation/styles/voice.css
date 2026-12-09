@@ -1,0 +1,265 @@
+/* Spoken replies: the speaking bar above the composer, and the voice pane in the side panel. */
+
+.speaking-bar {
+  display: flex;
+  width: min(560px, 100%);
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  margin: 0 auto var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  box-shadow: var(--crewbot-shadow-menu);
+  padding-block: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2) var(--crewbot-space-1-5);
+  animation: speaking-bar-in var(--crewbot-duration-normal) var(--crewbot-ease-out) both;
+}
+
+@keyframes speaking-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The face is drawn low in its own box; the app lifts it by the same share. */
+.speaking-bar-avatar {
+  --agent-avatar-optical-offset: calc(28px * -0.14);
+
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+}
+
+.speaking-bar-waveform {
+  max-width: 120px;
+  flex: 0 0 auto;
+  color: var(--crewbot-text-primary);
+}
+
+.speaking-bar-caption {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.voice-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: var(--crewbot-space-4);
+}
+
+.voice-panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-0-5);
+}
+
+.voice-panel-name {
+  margin: 0;
+  font-size: var(--crewbot-text-md);
+  font-weight: 600;
+}
+
+.voice-panel-phase {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.voice-panel-stage {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-8);
+}
+
+.voice-panel-presence {
+  position: relative;
+  display: grid;
+  width: 140px;
+  height: 140px;
+  place-items: center;
+  transform: scale(var(--voice-presence-scale, 1));
+  transition:
+    transform var(--crewbot-duration-fast) linear,
+    opacity var(--crewbot-duration-normal) ease;
+}
+
+/* A soft glow of the accent colour behind the face, brighter while the agent speaks. */
+.voice-panel-presence::before {
+  position: absolute;
+  inset: -16px;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-pill);
+  background: transparent;
+  content: "";
+  opacity: 0.5;
+  transition: opacity var(--crewbot-duration-normal) ease;
+}
+
+.voice-panel-presence[data-phase="speaking"]::before {
+  opacity: 1;
+}
+
+.voice-panel-presence[data-phase="thinking"]::before {
+  animation: voice-panel-think 1.6s var(--crewbot-ease-in-out) infinite alternate;
+}
+
+@keyframes voice-panel-think {
+  to {
+    opacity: 0.15;
+  }
+}
+
+.voice-panel-avatar {
+  --agent-avatar-optical-offset: calc(112px * -0.14);
+
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+/* The waveform keeps its place when it is hidden, so the captions do not move. */
+/* A muted microphone: the agent's face dims until the user speaks again. */
+.voice-panel-presence[data-muted] {
+  opacity: 0.5;
+}
+
+.voice-panel-waveform {
+  display: flex;
+  width: 141px;
+  color: var(--crewbot-text-secondary);
+  opacity: 0;
+  transition: opacity var(--crewbot-duration-normal) ease;
+}
+
+.voice-panel-waveform[data-phase] {
+  opacity: 1;
+}
+
+.voice-panel-waveform[data-phase="speaking"] {
+  color: var(--crewbot-text-primary);
+}
+
+.voice-panel-captions {
+  width: 100%;
+  min-height: calc(var(--crewbot-leading-xl) * 4);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.voice-panel-caption {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-xl);
+  line-height: var(--crewbot-leading-xl);
+}
+
+.voice-panel-caption[data-empty] {
+  color: var(--crewbot-text-muted);
+}
+
+.voice-panel-error {
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.voice-panel-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--crewbot-space-4);
+}
+
+.voice-panel-control {
+  border-radius: var(--crewbot-radius-pill);
+  transition:
+    background-color var(--crewbot-duration-fast) ease,
+    color var(--crewbot-duration-fast) ease;
+}
+
+/* The speed is text: the size of the player time, and the same width of each digit. */
+.voice-panel-speed {
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speaking-bar,
+  .voice-panel-presence[data-phase="thinking"]::before {
+    animation: none;
+  }
+
+  .voice-panel-presence {
+    transform: none;
+  }
+}
+
+/* Under a message of a spoken turn: plays the user's recording, or reads the reply aloud again. */
+.voice-player {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-top: var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+}
+
+.voice-player-toggle {
+  flex: none;
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.voice-player-toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.voice-player-track {
+  flex: none;
+}
+
+.voice-player-bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+}
+
+.voice-player-bar {
+  width: 2px;
+  height: calc(3px + var(--voice-peak, 0) * 17px);
+  border-radius: var(--crewbot-radius-pill);
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.voice-player-bar[data-played] {
+  background: var(--crewbot-text-primary);
+  opacity: 1;
+}
+
+.voice-player-time {
+  min-width: 3ch;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A pill of fixed width, so that it does not move when its speed changes. */
+.voice-player-speed {
+  flex: none;
+  width: calc(var(--crewbot-space-6) * 2);
+  padding-inline: 0;
+  border-radius: var(--crewbot-radius-pill);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,592 @@
+/*
+ * Every --crewbot-* token in the product is written here, once. The desktop
+ * renderer, the public web app and the mobile app all @import this file; none of
+ * them declares a token of its own. That was not true until recently - the same
+ * names lived in three files that no single commit had ever touched together, so
+ * the web palette was a frozen snapshot of a desktop palette that had moved on by
+ * two hundred tokens, and a token added for one surface was simply absent on the
+ * other two. Keep this file the only declaration site.
+ *
+ * The values here are the base, dark palette. The desktop app and the web client
+ * layer tokens-light.css on top of this file for their light appearance; mobile
+ * layers tokens-native.css. Both change values only; neither declares a new token.
+ */
+
+:root {
+  --crewbot-provider-current: currentcolor;
+  /* Main screen canvas and drawer, used by the native app. The desktop also uses the sidebar, the
+     sheet (its menus) and the grouped tokens, so tokens-light.css sets them too. */
+  --crewbot-bg-native-canvas: var(--crewbot-bg-canvas);
+  --crewbot-bg-native-sidebar: var(--crewbot-bg-sidebar);
+  /* Grouped sheet surfaces, used by the native app. */
+  --crewbot-bg-sheet: var(--crewbot-bg-overlay);
+  --crewbot-bg-grouped: var(--crewbot-bg-card);
+  --crewbot-text-grouped-secondary: var(--crewbot-text-secondary);
+  --crewbot-border-grouped: var(--crewbot-border);
+  --crewbot-radius-grouped: var(--crewbot-radius-xl);
+  /* The milky chrome of the native app where it has no Liquid Glass: the search field and bar buttons. */
+  --crewbot-bg-chrome-glass: rgba(38, 38, 40, 0.96);
+  --crewbot-border-chrome-glass: rgba(255, 255, 255, 0.08);
+  /* The fill of that chrome over a real blur, lighter than the solid glass. */
+  --crewbot-bg-chrome-blur: rgba(26, 26, 28, 0.62);
+
+  /* Semantic monochrome surface system (dark palette). */
+  --crewbot-bg-canvas: #191919;
+  --crewbot-bg-sidebar: #1f1f1f;
+  --crewbot-border-sidebar: transparent;
+  --crewbot-bg-composer: #303030;
+  --crewbot-border-composer: #383838;
+  --crewbot-bg-card: #202020;
+  --crewbot-bg-card-thumb: #2f2f2f;
+  --crewbot-bg-overlay: #1f1f1f;
+  --crewbot-bg-overlay-nav: #191919;
+  --crewbot-bg-field: #2a2a2a;
+  --crewbot-bg-button: #3b3b3b;
+  --crewbot-bg-selected: #3b3b3b;
+  --crewbot-bg-selected-sidebar: #404040;
+  --crewbot-scrim: rgba(0, 0, 0, 0.55);
+  --crewbot-lightbox-scrim: rgba(0, 0, 0, 0.9);
+
+  /* Legacy surface tokens mapped to the semantic tokens above. */
+  --crewbot-bg-frame: var(--crewbot-bg-sidebar);
+  --crewbot-bg-sheet-inset: var(--crewbot-bg-overlay-nav);
+  --crewbot-bg-canvas-clear: rgba(25, 25, 25, 0);
+  --crewbot-marketplace-detail-bg: var(--crewbot-bg-canvas);
+  --crewbot-bg-surface: var(--crewbot-bg-card);
+  --crewbot-bg-surface-raised: var(--crewbot-bg-overlay);
+  --crewbot-bg-control: var(--crewbot-bg-button);
+  --crewbot-bg-control-hover: var(--crewbot-bg-selected);
+  --crewbot-bg-control-active: var(--crewbot-bg-selected);
+  --crewbot-tabs-bar-bg: var(--crewbot-bg-field);
+  --crewbot-tabs-pill-bg: var(--crewbot-bg-selected);
+  --crewbot-dialog-overlay: var(--crewbot-scrim);
+  --crewbot-dialog-ring: var(--crewbot-border);
+  /* Retained for apps/auth-api public marketing surfaces only; unused on desktop. */
+  --crewbot-bg-glass: rgba(31, 31, 31, 0.76);
+
+  /* Translucent glass surfaces: the landing page, and the browser dock and previews of the desktop. */
+  --crewbot-glass-surface: rgba(255, 255, 255, 0.07);
+  --crewbot-glass-surface-hover: rgba(255, 255, 255, 0.11);
+  --crewbot-glass-border: rgba(255, 255, 255, 0.18);
+  --crewbot-glass-highlight: rgba(255, 255, 255, 0.12);
+  --crewbot-glass-shadow: rgba(0, 0, 0, 0.28);
+  --crewbot-hero-grid-line: rgba(143, 217, 251, 0.11);
+
+  /* The landing price figure, and nothing else: a dark glass "$0" lit by one soft
+     iridescent band. These are a material, not aliases of the neutral palette -
+     the body sits a shade either side of the canvas so the glyph reads as a solid
+     object, and the band is the only warm/cool pair on the page. */
+  --crewbot-price-metal-high: #4c4c4c;
+  --crewbot-price-metal-core: #1f1f1f;
+  --crewbot-price-metal-low: #343434;
+  --crewbot-price-sheen-cool: rgba(150, 196, 255, 0.92);
+  --crewbot-price-sheen-light: rgba(240, 244, 250, 0.98);
+  --crewbot-price-sheen-warm: rgba(255, 184, 132, 0.94);
+  /* The band has to fade out through its own hue. Fading to --crewbot-transparent
+     would interpolate towards transparent *black* and leave a dirty grey halo
+     above and below the light. */
+  --crewbot-price-sheen-cool-soft: rgba(150, 196, 255, 0.26);
+  --crewbot-price-sheen-warm-soft: rgba(255, 184, 132, 0.28);
+  --crewbot-price-sheen-cool-clear: rgba(150, 196, 255, 0);
+  --crewbot-price-sheen-warm-clear: rgba(255, 184, 132, 0);
+  --crewbot-price-rim: rgba(255, 255, 255, 0.28);
+  --crewbot-price-rim-under: rgba(255, 255, 255, 0.1);
+  /* The accent of the pricing page: the frame of the order form and the glow behind it. The web page has the
+     same pink. */
+  --crewbot-price-accent: #8fd9fb;
+  --crewbot-price-glow: rgba(143, 217, 251, 0.22);
+  --crewbot-bg-host-inset: #101216;
+  --crewbot-bg-notch: #000000;
+  --crewbot-mask-solid: #000000;
+  --crewbot-transparent: rgba(0, 0, 0, 0);
+  /* The color picker draws real colors, so these stay the same in both themes: the rim and the
+     ends of the saturation area, and the hue spectrum. */
+  --crewbot-color-picker-light: #ffffff;
+  --crewbot-color-picker-dark: #000000;
+  --crewbot-color-picker-spectrum: linear-gradient(
+    to right,
+    #ff0000,
+    #ffff00,
+    #00ff00,
+    #00ffff,
+    #0000ff,
+    #ff00ff,
+    #ff0000
+  );
+  --crewbot-drawer-scrim: #000000;
+  --crewbot-scroll-edge-overlay: rgba(0, 0, 0, 0.72);
+  --crewbot-queue-surface: var(--crewbot-bg-surface);
+  --crewbot-queue-border: var(--crewbot-border-strong);
+  --crewbot-queue-text: var(--crewbot-text-primary);
+  --crewbot-queue-action: var(--crewbot-text-muted);
+  --crewbot-border: #2a2a2a;
+  --crewbot-border-subtle: #2a2a2a;
+  --crewbot-border-strong: var(--crewbot-border);
+  --crewbot-image-outline: rgba(255, 255, 255, 0.08);
+  --crewbot-border-focus: var(--crewbot-info-fg);
+  --crewbot-text-primary: #efefef;
+  --crewbot-primary-btn-bg: #efefef;
+  --crewbot-primary-btn-fg: #191919;
+  --crewbot-primary-btn-hover: #dcdcdc;
+  --crewbot-text-on-light: var(--crewbot-primary-btn-fg);
+  --crewbot-surface-light: var(--crewbot-primary-btn-bg);
+  --crewbot-action: var(--crewbot-primary-btn-bg);
+  --crewbot-action-foreground: var(--crewbot-primary-btn-fg);
+  --crewbot-qr-background: #ffffff;
+  /* Ink on paper that is always light, in both themes: a QR code, the onboarding drawing of a
+     computer, the profile image that is shared. */
+  --crewbot-paper: #f0f0f0;
+  --crewbot-paper-text: #141414;
+  --crewbot-paper-text-muted: rgba(20, 20, 20, 0.52);
+  --crewbot-paper-text-dim: rgba(20, 20, 20, 0.36);
+  --crewbot-paper-border: rgba(20, 20, 20, 0.14);
+  --crewbot-onboarding-desktop-mist: #d8ebf2;
+  --crewbot-onboarding-desktop-blue: #87ceeb;
+  --crewbot-onboarding-desktop-indigo: #6495ed;
+  --crewbot-onboarding-window: #f3f5f8;
+  --crewbot-text-secondary: #9e9e9e;
+  --crewbot-text-placeholder: #838383;
+  --crewbot-text-muted: var(--crewbot-text-secondary);
+  --crewbot-text-dim: var(--crewbot-text-placeholder);
+  --crewbot-text-readable: var(--crewbot-text-secondary);
+  --crewbot-text-muted-on-light: rgba(25, 25, 25, 0.6);
+  --crewbot-text-dim-on-light: rgba(25, 25, 25, 0.4);
+  --crewbot-download-card-muted: rgba(20, 20, 20, 0.68);
+  --crewbot-download-card-chip: rgba(20, 20, 20, 0.1);
+  --crewbot-download-card-border: rgba(20, 20, 20, 0.16);
+  --crewbot-download-card-focus: rgba(242, 242, 242, 0.86);
+  --crewbot-text-on-accent: #ffffff;
+  --crewbot-text-on-status: #191919;
+  --crewbot-info-bg: #1e2a36;
+  --crewbot-info-fg: #90d5ff;
+  --crewbot-accent: #8fd9fb;
+  --crewbot-avatar-user: #3a72d8;
+  /* Legacy accent aliases neutralized to monochrome. On the desktop --crewbot-accent colors only the Computer Use border and cursor; the mobile and status apps also read it. The user avatar has --crewbot-avatar-user. */
+  --crewbot-accent-text: var(--crewbot-text-primary);
+  --crewbot-accent-soft: var(--crewbot-bg-field);
+  --crewbot-accent-strong: var(--crewbot-bg-selected);
+  --crewbot-settings-text-muted: var(--crewbot-text-secondary);
+  /* Eight agent icon colors (brightened one step on dark canvas) + 15% soft surfaces. */
+  --crewbot-agent-orange: #f59e0b;
+  --crewbot-agent-yellow: #eab308;
+  --crewbot-agent-green: #22c55e;
+  --crewbot-agent-teal: #14b8a6;
+  --crewbot-agent-blue: #6495ed;
+  --crewbot-agent-purple: #a78bfa;
+  --crewbot-agent-red: #f87171;
+  --crewbot-agent-gray: #a3a3a3;
+  --crewbot-agent-orange-bg: color-mix(in srgb, var(--crewbot-agent-orange) 15%, transparent);
+  --crewbot-agent-yellow-bg: color-mix(in srgb, var(--crewbot-agent-yellow) 15%, transparent);
+  --crewbot-agent-green-bg: color-mix(in srgb, var(--crewbot-agent-green) 15%, transparent);
+  --crewbot-agent-teal-bg: color-mix(in srgb, var(--crewbot-agent-teal) 15%, transparent);
+  --crewbot-agent-blue-bg: color-mix(in srgb, var(--crewbot-agent-blue) 15%, transparent);
+  --crewbot-agent-purple-bg: color-mix(in srgb, var(--crewbot-agent-purple) 15%, transparent);
+  --crewbot-agent-red-bg: color-mix(in srgb, var(--crewbot-agent-red) 15%, transparent);
+  --crewbot-agent-gray-bg: color-mix(in srgb, var(--crewbot-agent-gray) 15%, transparent);
+  --crewbot-provider-codex: var(--crewbot-text-primary);
+  --crewbot-provider-claude: #d97757;
+  --crewbot-provider-grok: var(--crewbot-text-primary);
+  /* The Gemini brand colour that Simple Icons gives. */
+  --crewbot-provider-antigravity: #8e75b2;
+  /* Multi-provider chart series aligned with the 8-step Baby Blue palette (dark surface). */
+  --crewbot-chart-series-codex: #8fd9fb;
+  --crewbot-chart-series-claude: #6495ed;
+  --crewbot-chart-series-grok: #87ceeb;
+  --crewbot-chart-series-other: var(--crewbot-text-muted);
+  /* B17 monochrome chart series: highlight series uses primary text color, zero brand orange. */
+  --crewbot-chart-gray-1: var(--crewbot-text-primary);
+  --crewbot-chart-gray-2: #b8b8b8;
+  --crewbot-chart-gray-3: #8f8f8f;
+  --crewbot-chart-gray-4: #6b6b6b;
+  --crewbot-chart-gray-5: #4f4f4f;
+  --crewbot-chart-gray-6: #3a3a3a;
+  /* D20 neutral monochrome storage chart series (6 distinct steps on dark surface). */
+  --crewbot-chart-storage-workspaces: #f0f0f0;
+  --crewbot-chart-storage-files: #cccccc;
+  --crewbot-chart-storage-chats: #a3a3a3;
+  --crewbot-chart-storage-downloads: #7e7e7e;
+  --crewbot-chart-storage-runtimes: #5c5c5c;
+  --crewbot-chart-storage-app: #424242;
+  /* Usage / schedule / marketplace 8-step Baby Blue accent palette (dark, registered exception in C-总则.md, 2026-12-03). */
+  --crewbot-chart-heat-0: #2c2c2c;
+  --crewbot-chart-heat-1: #284466;
+  --crewbot-chart-heat-2: #6495ed;
+  --crewbot-chart-heat-3: #87ceeb;
+  --crewbot-chart-heat-4: #00f0ff;
+  --crewbot-chart-usage-1: #8fd9fb;
+  --crewbot-chart-usage-2: #6495ed;
+  --crewbot-chart-usage-3: #b3ebf2;
+  --crewbot-chart-usage-4: #b4cde6;
+  --crewbot-chart-usage-bar: #8fd9fb;
+  /* Static theme preview card tokens (D1): stay light/dark regardless of active scheme. */
+  --crewbot-theme-preview-light-canvas: #ffffff;
+  --crewbot-theme-preview-light-sidebar: #f2f2f2;
+  --crewbot-theme-preview-light-surface: #e6e6e6;
+  --crewbot-theme-preview-light-ink: #2b2b2b;
+  --crewbot-theme-preview-dark-canvas: #191919;
+  --crewbot-theme-preview-dark-sidebar: #252525;
+  --crewbot-theme-preview-dark-surface: #333333;
+  --crewbot-theme-preview-dark-ink: #e5e5e5;
+  --crewbot-logo-production: #8fd9fb;
+  --crewbot-logo-eye: #191919;
+  /* The eyes of the release logo. The logo color setting changes it with `--crewbot-logo-production`;
+     a dev or preview logo keeps `--crewbot-logo-eye`. */
+  --crewbot-logo-production-eye: var(--crewbot-logo-eye);
+  --crewbot-logo-dev: #e3b866;
+  --crewbot-logo-preview: #61c985;
+  /* Brand mark (floating scallop #06): Baby Blue (#8fd9fb) silhouette + primary ink (#191919) eyes (11.29:1 AAA). */
+  --crewbot-brand-mark-fill: #8fd9fb;
+  --crewbot-brand-mark-eye: #191919;
+  /* Status fills kept for non-desktop consumers (status/auth-api/mobile); desktop chrome stays monochrome + danger/info. */
+  --crewbot-success: #31cf76;
+  --crewbot-success-text: #31cf76;
+  --crewbot-warning-text: #ff9412;
+  --crewbot-danger-text: var(--crewbot-danger);
+  --crewbot-success-soft: rgba(49, 207, 118, 0.12);
+  --crewbot-success-wash: rgba(49, 207, 118, 0.045);
+  --crewbot-warning: #ff9412;
+  --crewbot-warning-soft: rgba(255, 148, 18, 0.12);
+  --crewbot-island-identity-name: var(--crewbot-text-primary);
+  /* The star of a GitHub star request: a full yellow fill and a darker edge. */
+  --crewbot-star: #facc15;
+  --crewbot-star-edge: #ca8a04;
+  /* In-chat search match highlights: pale yellow in dark and light palettes. */
+  --crewbot-search-highlight: rgba(250, 204, 21, 0.28);
+  --crewbot-search-highlight-current: rgba(250, 204, 21, 0.52);
+  /* Controls over a video or an image. */
+  --crewbot-media-control-text: #ffffff;
+  --crewbot-media-control-muted: rgba(255, 255, 255, 0.78);
+  --crewbot-media-control-track: rgba(255, 255, 255, 0.3);
+  --crewbot-media-control-hover: rgba(255, 255, 255, 0.16);
+  --crewbot-media-control-surface: rgba(0, 0, 0, 0.5);
+  --crewbot-media-control-surface-hover: rgba(0, 0, 0, 0.64);
+  --crewbot-media-control-scrim: rgba(0, 0, 0, 0.55);
+  /* Danger / destructive semantic tokens. */
+  --crewbot-danger: #e06a6a;
+  --crewbot-danger-fill: #c94a4a;
+  --crewbot-text-on-danger: #ffffff;
+  --crewbot-danger-hover: #e88484;
+  --crewbot-danger-soft: color-mix(in srgb, var(--crewbot-danger) 14%, transparent);
+  --crewbot-danger-soft-hover: color-mix(in srgb, var(--crewbot-danger) 22%, transparent);
+  --crewbot-danger-focus: color-mix(in srgb, var(--crewbot-danger) 40%, transparent);
+  --crewbot-danger-border: color-mix(in srgb, var(--crewbot-danger) 50%, transparent);
+  --crewbot-file-blue: #90d5ff;
+  --crewbot-file-blue-soft: rgba(144, 213, 255, 0.14);
+  --crewbot-file-yellow: #ff9412;
+  --crewbot-file-yellow-soft: rgba(255, 148, 18, 0.12);
+  --crewbot-file-orange: #f0a06a;
+  --crewbot-file-orange-soft: rgba(240, 160, 106, 0.14);
+  --crewbot-file-teal: #87ceeb;
+  --crewbot-file-teal-soft: rgba(135, 206, 235, 0.14);
+  --crewbot-file-green: #31cf76;
+  --crewbot-file-green-soft: rgba(49, 207, 118, 0.12);
+  --crewbot-file-red: #fd2f3b;
+  --crewbot-file-red-soft: rgba(253, 47, 59, 0.16);
+  --crewbot-file-pink: #d98ac9;
+  --crewbot-file-pink-soft: rgba(217, 138, 201, 0.14);
+  --crewbot-file-default: #90d5ff;
+  --crewbot-file-default-soft: rgba(144, 213, 255, 0.14);
+  --crewbot-data-table-border: var(--crewbot-border);
+  --crewbot-data-table-header-text: var(--crewbot-text-secondary);
+  --crewbot-data-table-text: var(--crewbot-text-primary);
+  --crewbot-data-table-outer-border: transparent;
+  --crewbot-data-table-ring: var(--crewbot-border);
+  --crewbot-border-on-light: rgba(25, 25, 25, 0.14);
+  --crewbot-hover: rgba(255, 255, 255, 0.06);
+  /* The default fonts. The desktop puts a font that the user chooses in Settings before them, in
+   * --crewbot-font-sans and --crewbot-font-mono, so a letter that the chosen font does not have still
+   * shows. */
+  --crewbot-font-sans-default:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", sans-serif;
+  --crewbot-font-serif: var(--crewbot-font-sans);
+  --crewbot-font-mono-default: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --crewbot-font-sans: var(--crewbot-font-sans-default);
+  --crewbot-font-mono: var(--crewbot-font-mono-default);
+  /* Type scale: existing 12/13/14/16/18/24/32 preserved plus 15px base body/menu and 28px page title. */
+  --crewbot-text-sm: 12px;
+  --crewbot-text-md: 13px;
+  --crewbot-text-lg: 14px;
+  --crewbot-text-base: 15px;
+  --crewbot-text-xl: 16px;
+  --crewbot-text-2xl: 18px;
+  --crewbot-text-heading: 20px;
+  --crewbot-text-3xl: 24px;
+  --crewbot-text-title: 28px;
+  --crewbot-leading-sm: 16px;
+  --crewbot-leading-md: 18px;
+  --crewbot-leading-lg: 20px;
+  --crewbot-leading-base: 22px;
+  --crewbot-leading-xl: 22px;
+  --crewbot-leading-2xl: 24px;
+  --crewbot-leading-heading: 28px;
+  --crewbot-leading-3xl: 30px;
+  --crewbot-leading-title: 34px;
+
+  /* Not scale steps, and named for their surface so they do not read as one. Three
+   * full-bleed screens (login wordmark, first-run setup, onboarding) and the public
+   * landing page carry type above 24px; .landing-hero-logo is sized in em off
+   * --crewbot-text-hero, so that token is layout, not just type. */
+  --crewbot-text-display: 32px;
+  --crewbot-text-usage-total: clamp(2rem, 3.5cqi, 2.75rem);
+  --crewbot-leading-display: 38px;
+  --crewbot-text-hero: clamp(3rem, 8vw, 6.5rem);
+
+  /* Glyphs, not copy: a file-extension string inside a fixed 16-24px chip. Below the
+   * scale's floor because the container is fixed, not because the text is small. Outside
+   * the text-* namespace so text-* means exactly the six steps above. */
+  --crewbot-glyph-xs: 7px;
+  --crewbot-glyph-sm: 8px;
+
+  --crewbot-weight-regular: 400;
+  --crewbot-weight-medium: 500;
+  --crewbot-weight-semibold: 600;
+  --crewbot-weight-bold: 700;
+  --crewbot-tracking-tight: -0.1px;
+  --crewbot-tracking-normal: 0;
+  --crewbot-tracking-wide: 0;
+  --crewbot-space-0-5: 2px;
+  --crewbot-space-1: 4px;
+  --crewbot-space-1-5: 6px;
+  --crewbot-space-2: 8px;
+  --crewbot-space-2-5: 10px;
+  --crewbot-space-3: 12px;
+  --crewbot-space-4: 16px;
+  --crewbot-space-6: 24px;
+  --crewbot-space-8: 32px;
+  --crewbot-scrollbar-size: 8px;
+  --crewbot-radius-xs: 4px;
+  --crewbot-radius-sm: 6px;
+  --crewbot-radius-md: 8px;
+  --crewbot-radius-lg: 12px;
+  --crewbot-radius-card: 12px;
+  --crewbot-radius-xl: 16px;
+  --crewbot-radius-bubble: 12px;
+  --crewbot-radius-bubble-inset: var(--crewbot-radius-md);
+  --crewbot-radius-modal: 16px;
+  --crewbot-radius-media-preview: var(--crewbot-radius-lg);
+  --crewbot-radius-pill: 999px;
+  --crewbot-radius-logo: 20%;
+  --crewbot-control-xs: 24px;
+  --crewbot-control-sm: 28px;
+  --crewbot-control-md: 32px;
+  --crewbot-control-lg: 36px;
+  --crewbot-control-xl: 40px;
+  /* The switch follows the same compact pill proportions across desktop and web.
+   * Keep its geometry named so the motion code can measure the same inset and travel
+   * that CSS paints. */
+  --crewbot-switch-width: 36px;
+  --crewbot-switch-height: 20px;
+  --crewbot-switch-thumb: 16px;
+  --crewbot-switch-inset: 2px;
+  --crewbot-switch-sm-width: 24px;
+  --crewbot-switch-sm-height: 14px;
+  --crewbot-switch-sm-thumb: 12px;
+  --crewbot-switch-sm-inset: 1px;
+  /* Unitless on purpose. Lucide icons carry viewBox="0 0 24 24", so CSS stroke-width
+   * resolves in user units, not px: a literal 1px paints 1 * (16/24) = 0.67 device px at
+   * the 16px default size and reads blurry. 2 user units paint 1.33 px at 16px, which is the
+   * weight of the Linear sidebar icons (1.5 on a 16-unit grid at 14px). The line stays the
+   * same on hover and selection; only the color changes.
+   *
+   * The line scales with the icon, so an icon of 18px or more uses --crewbot-icon-stroke-lg:
+   * 1.5 paints 1.13 px at 18px, 1.25 px at 20px and 1.5 px at 24px. With 2, a 20px icon
+   * paints 1.67 px and looks heavier than the 16px icons beside it. Icons smaller than 12px
+   * occur only on a zoomed canvas, where the line shrinks with the drawing.
+   *
+   * Which is also why three kinds of SVG keep a weight of their own rather than reading
+   * this: the hand-written icons under src/renderer/src/features draw on a 16- or 20-unit
+   * viewBox, so the same number paints a different device weight there; the onboarding
+   * computer is a drawing, not an icon; and the checkbox tick would come out at 0.75
+   * device px inside its 12px box. Every lucide icon in the renderer reads this token. */
+  --crewbot-icon-stroke: 2;
+  --crewbot-icon-stroke-lg: 1.5;
+  --crewbot-icon-xs: 12px;
+  --crewbot-icon-sm: 14px;
+  --crewbot-icon-md: 16px;
+  --crewbot-icon-lg: 20px;
+  --crewbot-chat-entry-gap: var(--crewbot-space-3);
+  --crewbot-chat-marker-gap: var(--crewbot-space-1);
+  --crewbot-chat-marker-height: var(--crewbot-control-xs);
+  --crewbot-chat-marker-avatar: var(--crewbot-icon-md);
+  /* Keep container-relative calculations at the CSS use site for native consumers. */
+  --crewbot-chat-marker-width: 680px;
+  --crewbot-duration-fast: 120ms;
+  --crewbot-duration-hover: 120ms;
+  --crewbot-duration-dialog: 150ms;
+  --crewbot-duration-normal: 150ms;
+  --crewbot-duration-menu: 150ms;
+  --crewbot-duration-slow: 200ms;
+  --crewbot-duration-overlay: 200ms;
+  --crewbot-duration-toast-enter: 200ms;
+  --crewbot-duration-toast-exit: 150ms;
+  --crewbot-duration-island-content: 200ms;
+  --crewbot-duration-island-content-exit: 150ms;
+  /* Expression faces (logo hop, agent faces): one playful beat, longer than a UI transition. */
+  --crewbot-duration-playful: 400ms;
+  --crewbot-duration-face-jitter: 250ms;
+  --crewbot-duration-face-shake: 600ms;
+  --crewbot-delay-face-star: 600ms;
+  --crewbot-duration-face-pulse: 1000ms;
+  --crewbot-duration-face-bounce: 1200ms;
+  --crewbot-duration-face-wobble: 1400ms;
+  --crewbot-duration-face-spin: 1600ms;
+  --crewbot-duration-face-fade: 1800ms;
+  --crewbot-duration-face-pop: 2000ms;
+  --crewbot-duration-face-sway: 2400ms;
+  --crewbot-duration-face-wink: 2600ms;
+  --crewbot-duration-face-drift: 3000ms;
+  --crewbot-duration-face-sleep: 3200ms;
+  --crewbot-duration-face-blink: 4000ms;
+  --crewbot-duration-spin: 1000ms;
+  --crewbot-duration-breathe: 2400ms;
+  --crewbot-duration-dots: 1100ms;
+  --crewbot-duration-dot-step: 160ms;
+  /*
+   * A new turn shows the working agent after this wait. The local host starts a turn at once, so a
+   * shorter wait shows the agent while the sent message still moves in. Grok Bot shows it after 670–900ms.
+   */
+  --crewbot-agent-activity-show-delay: 750ms;
+  --crewbot-agent-activity-exit-delay: 500ms;
+  /* A loading indicator waits this long, so a fast answer replaces it before it shows. */
+  --crewbot-loading-indicator-delay: 400ms;
+  --crewbot-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --crewbot-ease-out: var(--crewbot-ease-standard);
+  --crewbot-ease-in-out: var(--crewbot-ease-standard);
+  --crewbot-shadow-composer: none;
+  --crewbot-shadow-menu: none;
+  --crewbot-shadow-dialog: none;
+  --crewbot-shadow-raised: none;
+  --crewbot-shadow-card: none;
+  --crewbot-shadow-overlay: none;
+  --crewbot-focus-outline: 2px solid color-mix(in srgb, var(--crewbot-info-fg) 72%, transparent);
+  --crewbot-focus-ring: 0 0 0 2px color-mix(in srgb, var(--crewbot-info-fg) 72%, transparent);
+  --crewbot-focus-field-border: var(--crewbot-info-fg);
+  --crewbot-focus-field-halo: 0 0 0 3px color-mix(in srgb, var(--crewbot-info-fg) 16%, transparent);
+  --crewbot-focus-field-bg: var(--crewbot-bg-canvas);
+  --crewbot-layer-dropdown: 40;
+  --crewbot-layer-popover: 60;
+  --crewbot-layer-dialog: 100;
+  /* A dialog that opens other surfaces over itself, such as the marketplace. Its own menus take
+     one above it, and a dialog it opens takes two, so the order is stated once here instead of
+     being re-derived by arithmetic at each surface - where a tie is decided by insertion order,
+     and the surface opened last wins only by accident. */
+  --crewbot-layer-dialog-host: calc(var(--crewbot-layer-dialog) + var(--crewbot-layer-popover));
+  --crewbot-layer-toast: 120;
+  /* A tooltip names the control under the pointer. It shows above every other layer, also above
+     a dialog or a menu that holds the control. */
+  --crewbot-layer-tooltip: 240;
+  /* The ink of a stick figure avatar: one theme colour, never the agent's own. */
+  --crewbot-stick-ink: var(--crewbot-text-primary);
+}
+
+/* Every surface that paints a provider - the picker mark, the update toast and its progress bar,
+   the usage icon, the account picker, the landing page - used to carry one rule per provider per
+   surface, so a new provider meant ten new rules across five stylesheets before it had a colour.
+   These rules are the only place a provider id meets its colour; a surface writes
+   `data-provider` on the element and reads `--crewbot-provider-current`. A provider with no rule
+   here falls back to the current text colour rather than to another provider's brand. */
+[data-provider] {
+  --crewbot-provider-current: currentcolor;
+}
+
+[data-provider="codex"] {
+  --crewbot-provider-current: var(--crewbot-provider-codex);
+}
+
+[data-provider="claude"] {
+  --crewbot-provider-current: var(--crewbot-provider-claude);
+}
+
+[data-provider="grok"] {
+  --crewbot-provider-current: var(--crewbot-provider-grok);
+}
+
+[data-provider="opencode"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="antigravity"] {
+  --crewbot-provider-current: var(--crewbot-provider-antigravity);
+}
+
+[data-provider="cursor"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="cline"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="kimi"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="zhipu"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="qwen"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="codebuddy"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="minimax"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="devin"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="copilot"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="mistral"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="acp"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+[data-provider="sunra"] {
+  --crewbot-provider-current: var(--crewbot-text-primary);
+}
+
+/* school: the marketplace hero, filter chips and fish avatars. Their values are fixed rather
+   than theme-following, so they live here with the rest of the palette. */
+:root {
+  --school-ink: #1c1b19;
+  --school-ink-hover: #2f2d29;
+  --school-ink-hairline: rgba(28, 27, 25, 0.08);
+  --school-ink-line: rgba(28, 27, 25, 0.18);
+  --school-paper: #f2f1ed;
+  --school-paper-ink: #141413;
+  --school-white: #ffffff;
+  --school-sage: #d2dcc7;
+  --school-sage-deep: #6f8759;
+  --school-sage-bright: #9eb886;
+  --school-fish-ink: #201d19;
+  --school-fish-ink-light: #24201c;
+  --school-fish-mood-ink: #efece6;
+  --school-avatar-ring: rgba(255, 250, 240, 0.22);
+  --school-text-body: 15px;
+  --school-text-title: 22px;
+  --school-text-caption: 11px;
+  --school-radius-chip: 9px;
+  --school-radius-control: 10px;
+}
+
+/* school: the other tones of the featured deck in the marketplace (the first is the sage above). */
+:root {
+  --school-rose: #f6dfe6;
+  --school-rose-ink: #3f1626;
+  --school-sand: #f6e4cf;
+  --school-sand-ink: #3d2410;
+  --school-sky: #d8ebf2;
+  --school-sky-ink: #191919;
+}

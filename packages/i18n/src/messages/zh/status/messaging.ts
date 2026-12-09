@@ -1,0 +1,45 @@
+import type { PartialTranslation } from "../../../message";
+import type { messages as source } from "../../en/status/messaging";
+
+export const messages = {
+  // Text that crew bot posts in a Slack conversation. Slack users read it. It names no agent: in
+  // Slack, every answer comes from crew bot.
+  "status.messaging.working": "正在处理…",
+  "status.messaging.queued": "等待中：crew bot 正在处理另一个请求，回答会发到这里。",
+  "status.messaging.busy": "等待中的请求太多，请稍后再试。",
+  "status.messaging.failed": "crew bot 未能完成该请求，详情请见 crew bot 主机。",
+  "status.messaging.noAnswer": "crew bot 已完成，但没有书面回答。",
+  "status.messaging.noAgent": "这里还没有助手能回答。请在 crew bot 中添加 Slack 调度助手。",
+  "status.messaging.delegated": "团队成员正在处理，回答会发到这里。",
+  "status.messaging.stopped": "已停止。",
+  "status.messaging.stop": "停止",
+  "status.messaging.approvalTitle": "crew bot 请求批准以继续。",
+  "status.messaging.approvalCommand": "运行命令",
+  "status.messaging.approvalFileChange": "修改文件",
+  "status.messaging.approvalPermissions": "获取更多权限",
+  "status.messaging.approve": "批准",
+  "status.messaging.deny": "拒绝",
+  "status.messaging.approvedBy": "已由 {user} 批准。",
+  "status.messaging.deniedBy": "已由 {user} 拒绝。",
+  "status.messaging.answeredOnHost": "已在 crew bot 主机上回答。",
+  "status.messaging.requestInactive": "该请求已失效。",
+  "status.messaging.onlyRequester": "只有 {user} 可以操作，crew bot 主机也可以回答。",
+  "status.messaging.hostOnly": "只有 crew bot 主机可以回答该请求。",
+  "status.messaging.filesSkipped": "部分文件未发送：{names}。",
+  // The sidebar section that crew bot puts the Slack Orchestrator in. The user can rename it.
+  "status.messaging.integrationsSection": "集成",
+  "status.messaging.approvalMenu": "回复 1 批准，回复 2 拒绝。",
+  "status.messaging.stopMenu": "回复“stop”即可停止。",
+  "status.messaging.feishuOrchestratorName": "飞书调度助手",
+  "status.messaging.feishuOrchestratorTitle": "在飞书中回答并调度团队",
+  "status.messaging.feishuDirectChat": "私聊",
+  "status.messaging.dingtalkOrchestratorName": "钉钉调度助手",
+  "status.messaging.dingtalkOrchestratorTitle": "在钉钉中回答并调度团队",
+  "status.messaging.dingtalkAppName": "钉钉应用 {id}",
+  "status.messaging.wecomOrchestratorName": "企业微信调度助手",
+  "status.messaging.wecomOrchestratorTitle": "在企业微信中回答并调度团队",
+  "status.messaging.wecomRobotName": "企业微信机器人 {id}",
+  "status.messaging.qqOrchestratorName": "QQ 调度助手",
+  "status.messaging.qqOrchestratorTitle": "在 QQ 中回答并调度团队",
+  "status.messaging.qqRobotName": "QQ 机器人 {id}",
+} as const satisfies PartialTranslation<typeof source>;

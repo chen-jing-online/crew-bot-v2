@@ -1,0 +1,21 @@
+{
+  "name": "crew-bot-desktop",
+  "url": "https://github.com/zzyxiangnian-star",
+  "description": "Gives crew bot agents access to your repositories, issues and pull requests on your local computer.",
+  "public": true,
+  "hook_attributes": { "active": false },
+  "request_oauth_on_install": false,
+  "setup_on_update": false,
+  "default_permissions": {
+    "actions": "read",
+    "administration": "write",
+    "checks": "read",
+    "contents": "write",
+    "issues": "write",
+    "metadata": "read",
+    "pull_requests": "write",
+    "statuses": "read",
+    "workflows": "write"
+  },
+  "default_events": ["issues", "issue_comment", "pull_request", "pull_request_review", "check_suite"]
+}

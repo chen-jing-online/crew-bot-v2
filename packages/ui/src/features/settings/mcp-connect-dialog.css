@@ -1,0 +1,115 @@
+/*
+ * The content of the plugin connect dialogs. The frame is the shared connect dialog,
+ * `WizardDialog` in `integration-layout.css`: the two logos, the title, and the buttons.
+ */
+
+/* One card of facts, its rows divided rather than spaced: a connection is one thing to read. */
+.mcp-connect-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-grouped);
+}
+
+.mcp-connect-row {
+  position: relative;
+  margin: 0;
+  padding: var(--crewbot-space-3);
+}
+
+.mcp-connect-row + .mcp-connect-row {
+  border-top: 1px solid var(--crewbot-border-grouped);
+}
+
+/* The steps that turn on a server another app runs. The heading leaves room for the setup link
+   that sits in the row's corner. */
+.mcp-local-heading {
+  margin: 0;
+  padding-inline-end: var(--crewbot-space-6);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.mcp-local-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+  margin: var(--crewbot-space-2) 0 0;
+  padding-inline-start: var(--crewbot-space-4);
+  list-style: decimal;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.mcp-local-steps > li::marker {
+  color: var(--crewbot-text-muted);
+}
+
+.mcp-local-address {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.mcp-local-address > code {
+  overflow-wrap: anywhere;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+}
+
+/* On the label's line, at the far end of it: the way out to the key page is a quiet aside, and it
+   is the size of the other links in the marketplace rather than the size of the field. */
+.mcp-connect-docs {
+  position: absolute;
+  top: var(--crewbot-space-3);
+  inset-inline-end: var(--crewbot-space-3);
+  gap: var(--crewbot-space-1-5);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+/* The mark that says the link leaves the app. It reads beside the words rather than over them,
+   so it is the size of every other external-link mark in the marketplace. */
+.mcp-connect-docs > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.mcp-connect-privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.mcp-connect-privacy svg {
+  flex: none;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-muted);
+}
+
+/* A joined server's sign-in page, drawn from the host's browser. The page keeps the shape of the host's frame. */
+.mcp-sign-in-page {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+}
+
+.mcp-sign-in-page-note {
+  min-width: 0;
+  margin: 0;
+}

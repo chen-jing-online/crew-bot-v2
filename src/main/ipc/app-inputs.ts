@@ -1,0 +1,532 @@
+import { INPUT_LIMITS } from "@crewbot/contracts/input-limits";
+import type {
+  AgentDefaults,
+  AgentMemoryLimitPreference,
+  AgentProviderId,
+  AppBehaviorPreferenceChange,
+  AppFontFamily,
+  AvatarColor,
+  BrowserDockAction,
+  BrowserDockFrame,
+  BrowserDockPresentation,
+  BusyMessageModePreference,
+  ChatBackgroundColor,
+  ChatWindowTarget,
+  ExternalDestination,
+  ExternalLinkPreference,
+  HostUpdateSettingsChange,
+  IdleRestartTarget,
+  InstallMarketplaceAgentInput,
+  InstallSkillInput,
+  MacAutomationTarget,
+  MacPermissionId,
+  MarketplaceAgentQuery,
+  MarketplaceSkillQuery,
+  MarketplaceSkillSort,
+  MemoryReviewPreference,
+  NotificationPreference,
+  RemoteNetworkRoutePreference,
+  RemoteSessionReusePreference,
+  SaveSetupInput,
+  SetAppAppearancePreferenceInput,
+  SetAppInterfaceSizePreferenceInput,
+  SetAppLanguagePreferenceInput,
+  SetAppLogoColorPreferenceInput,
+  SetEnabledSkillInput,
+  SubmitMarketplaceAgentInput,
+  SubmitSkillInput,
+  UninstallSkillInput,
+  UpdatePreferenceChange,
+  VerifyEmailCodeInput,
+} from "@crewbot/contracts/ipc";
+import {
+  type BetaEmailCodeInput,
+  decodeExternalLinkTarget,
+  IDLE_RESTART_TARGETS,
+  isAgentDefaults,
+  isAgentMemoryLimit,
+  isAgentModel,
+  isAgentProvider,
+  isAppAppearance,
+  isAppFontFamily,
+  isAppInterfaceSize,
+  isAppLanguage,
+  isAppLogoColor,
+  isAppThemePaletteId,
+  isAvatarColor,
+  isBrowserDockAction,
+  isBrowserDockFrame,
+  isBrowserDockPresentation,
+  isBusyMessageMode,
+  isChatBackgroundColor,
+  isMemoryReviewInterval,
+  isRemoteNetworkRoute,
+  isSkillCategory,
+  MAC_AUTOMATION_TARGETS,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  type PasswordSignInInput,
+  QUIT_GUARDS,
+  type ResetPasswordInput,
+  type SetPasswordInput,
+} from "@crewbot/contracts/ipc";
+import {
+  type DynamicRecord,
+  isBoolean,
+  isDynamicRecord,
+  isNumber,
+  isOneOf,
+  isString,
+} from "@crewbot/contracts/runtime-values";
+import { validateProfileName } from "@crewbot/contracts/validation";
+import { parseAvatarImage } from "./avatar-inputs";
+import { isObject, optionalBoolean, requireString } from "./validation";
+
+export function parseSetup(input: unknown): SaveSetupInput {
+  if (!isDynamicRecord(input)) throw new Error("Setup input is required.");
+  const provider = input.preferredProvider;
+  if (!isAgentProvider(provider)) throw new Error("Unknown provider.");
+  // `null` is the whole meaning of "no model chosen", so a missing field is not accepted in its
+  // place: setup is written from one screen that always knows which of the two it means.
+  const model = input.preferredModel;
+  if (model !== null && !isAgentModel(model)) throw new Error("Unknown model.");
+  return { preferredProvider: provider, preferredModel: model };
+}
+
+export function parseProviderId(input: unknown): AgentProviderId {
+  if (!isAgentProvider(input)) throw new Error("Unknown provider.");
+  return input;
+}
+
+export function parseBusyMessageModePreference(input: unknown): BusyMessageModePreference {
+  if (!isDynamicRecord(input) || !isBusyMessageMode(input.mode)) throw new Error("Busy message mode is required.");
+  return { mode: input.mode };
+}
+
+export function parseAgentDefaults(input: unknown): AgentDefaults {
+  if (!isAgentDefaults(input)) throw new Error("Agent defaults are required.");
+  return {
+    allowAutomation: input.allowAutomation,
+    allowNewChat: input.allowNewChat,
+    quickAcknowledgement: input.quickAcknowledgement,
+    planStartAfterMs: input.planStartAfterMs,
+    automationRunsPerHour: input.automationRunsPerHour,
+    commitCoAuthor: input.commitCoAuthor,
+  };
+}
+
+export function parseAgentMemoryLimitPreference(input: unknown): AgentMemoryLimitPreference {
+  if (!isDynamicRecord(input) || !isAgentMemoryLimit(input.limit)) throw new Error("Agent memory limit is required.");
+  return { limit: input.limit };
+}
+
+export function parseMemoryReviewPreference(input: unknown): MemoryReviewPreference {
+  if (!isDynamicRecord(input) || !isMemoryReviewInterval(input.interval))
+    throw new Error("Memory review interval is required.");
+  return { interval: input.interval };
+}
+
+export function parseChatWindowTarget(input: unknown): ChatWindowTarget {
+  if (!isDynamicRecord(input)) throw new Error("A chat is required.");
+  return { serverId: requireString(input.serverId, "Server"), agentId: requireString(input.agentId, "Agent") };
+}
+
+export function parseExternalLinkPreference(input: unknown): ExternalLinkPreference {
+  const target = isDynamicRecord(input) ? decodeExternalLinkTarget(input.target) : null;
+  if (!target) throw new Error("The external link setting is required.");
+  return { target };
+}
+
+export function parseRemoteSessionReusePreference(input: unknown): RemoteSessionReusePreference {
+  if (!isDynamicRecord(input) || !isBoolean(input.keepBetweenRuns))
+    throw new Error("The remote session setting is required.");
+  return { keepBetweenRuns: input.keepBetweenRuns };
+}
+
+export function parseRemoteNetworkRoutePreference(input: unknown): RemoteNetworkRoutePreference {
+  if (!isDynamicRecord(input) || !isRemoteNetworkRoute(input.route)) throw new Error("The network route is required.");
+  return { route: input.route };
+}
+
+export function parseAppLanguagePreference(input: unknown): SetAppLanguagePreferenceInput {
+  if (!isDynamicRecord(input) || !isAppLanguage(input.language)) throw new Error("Language preference is required.");
+  return { language: input.language };
+}
+
+export function parseAppLogoColorPreference(input: unknown): SetAppLogoColorPreferenceInput {
+  if (!isDynamicRecord(input) || !isAppLogoColor(input.color)) throw new Error("Logo color is required.");
+  return { color: input.color };
+}
+
+function parseChatBackground(value: unknown): ChatBackgroundColor | null {
+  if (value !== null && !isChatBackgroundColor(value)) throw new Error("Chat background is invalid.");
+  return value;
+}
+
+function parseFontFamily(value: unknown): AppFontFamily | null {
+  if (value !== null && !isAppFontFamily(value)) throw new Error("Font is invalid.");
+  return value;
+}
+
+export function parseAppAppearancePreference(input: unknown): SetAppAppearancePreferenceInput {
+  if (!isDynamicRecord(input)) throw new Error("Appearance is required.");
+  const { appearance, transparentWindow, palette, chatBackgroundLight, chatBackgroundDark, interfaceFont, codeFont } =
+    input;
+  if (appearance !== undefined && !isAppAppearance(appearance)) throw new Error("Appearance is invalid.");
+  if (transparentWindow !== undefined && typeof transparentWindow !== "boolean")
+    throw new Error("Transparent window must be true or false.");
+  if (palette !== undefined && palette !== null && !isAppThemePaletteId(palette))
+    throw new Error("Theme palette is invalid.");
+  if (
+    appearance === undefined &&
+    transparentWindow === undefined &&
+    palette === undefined &&
+    chatBackgroundLight === undefined &&
+    chatBackgroundDark === undefined &&
+    interfaceFont === undefined &&
+    codeFont === undefined
+  )
+    throw new Error("Appearance is required.");
+  return {
+    ...(appearance === undefined ? {} : { appearance }),
+    ...(transparentWindow === undefined ? {} : { transparentWindow }),
+    ...(palette === undefined ? {} : { palette }),
+    ...(chatBackgroundLight === undefined ? {} : { chatBackgroundLight: parseChatBackground(chatBackgroundLight) }),
+    ...(chatBackgroundDark === undefined ? {} : { chatBackgroundDark: parseChatBackground(chatBackgroundDark) }),
+    ...(interfaceFont === undefined ? {} : { interfaceFont: parseFontFamily(interfaceFont) }),
+    ...(codeFont === undefined ? {} : { codeFont: parseFontFamily(codeFont) }),
+  };
+}
+
+export function parseAppInterfaceSizePreference(input: unknown): SetAppInterfaceSizePreferenceInput {
+  if (!isDynamicRecord(input) || !isAppInterfaceSize(input.percent)) throw new Error("Interface size is required.");
+  return { percent: input.percent };
+}
+
+export function parseIdleRestartTarget(input: unknown): IdleRestartTarget {
+  if (!isOneOf(IDLE_RESTART_TARGETS, input)) throw new Error("A restart target is required.");
+  return input;
+}
+
+const APP_BEHAVIOR_SWITCHES = ["launchAtLogin", "keepRunningInBackground", "keepAwake", "keepAwakeOnBattery"] as const;
+
+/** At least one switch or the quit guard. */
+export function parseAppBehaviorPreferenceChange(input: unknown): AppBehaviorPreferenceChange {
+  const message = "The app behavior setting is required.";
+  if (!isDynamicRecord(input)) throw new Error(message);
+  const hasSwitch = APP_BEHAVIOR_SWITCHES.some((key) => input[key] !== undefined);
+  const change: AppBehaviorPreferenceChange = hasSwitch ? parseSwitches(input, APP_BEHAVIOR_SWITCHES, message) : {};
+  if (input.quitGuard !== undefined) {
+    if (!isOneOf(QUIT_GUARDS, input.quitGuard)) throw new Error(message);
+    change.quitGuard = input.quitGuard;
+  }
+  if (Object.keys(change).length === 0) throw new Error(message);
+  return change;
+}
+
+export function parseUpdatePreference(input: unknown): UpdatePreferenceChange {
+  return parseSwitches(input, ["autoDownload", "allowRemoteUpdates", "autoInstall"], "Update preference is required.");
+}
+
+/** The switches an admin of a joined server sets on its host. `allowRemoteUpdates` stays with the host user. */
+export function parseHostUpdateSettings(input: unknown): HostUpdateSettingsChange {
+  return parseSwitches(input, ["autoDownload", "autoInstall"], "Update settings are required.");
+}
+
+/** At least one of `keys`, each a boolean. An absent key stays absent. */
+function parseSwitches<Key extends string>(
+  input: unknown,
+  keys: readonly Key[],
+  message: string,
+): Partial<Record<Key, boolean>> {
+  if (!isDynamicRecord(input)) throw new Error(message);
+  const change: Partial<Record<Key, boolean>> = {};
+  for (const key of keys) {
+    const value = input[key];
+    if (value === undefined) continue;
+    if (!isBoolean(value)) throw new Error(message);
+    change[key] = value;
+  }
+  if (Object.keys(change).length === 0) throw new Error(message);
+  return change;
+}
+
+export function parseNotificationPreference(input: unknown): NotificationPreference {
+  if (!isDynamicRecord(input) || !isBoolean(input.desktopNotifications) || !isBoolean(input.messagePreview)) {
+    throw new Error("Notification preference is required.");
+  }
+  return { desktopNotifications: input.desktopNotifications, messagePreview: input.messagePreview };
+}
+
+export function parseBrowserDockPresentation(input: unknown): BrowserDockPresentation | null {
+  if (input === null || isBrowserDockPresentation(input)) return input;
+  throw new Error("Browser dock presentation is invalid.");
+}
+
+export function parseBrowserDockAction(input: unknown): BrowserDockAction {
+  if (isBrowserDockAction(input)) return input;
+  throw new Error("Browser dock action is invalid.");
+}
+
+export function parseBrowserDockFrame(input: unknown): BrowserDockFrame {
+  if (isBrowserDockFrame(input)) return input;
+  throw new Error("Browser dock frame is invalid.");
+}
+
+export function parseMacPermission(input: unknown): MacPermissionId {
+  if (input !== "screen-recording" && input !== "accessibility") {
+    throw new Error("Unknown macOS permission.");
+  }
+  return input;
+}
+
+/** Each app once, in the order asked: macOS shows one prompt at a time. */
+export function parseMacAutomationTargets(input: unknown): readonly MacAutomationTarget[] {
+  if (!Array.isArray(input) || !input.every((target) => isOneOf(MAC_AUTOMATION_TARGETS, target))) {
+    throw new Error("Unknown Apple app.");
+  }
+  return [...new Set(input)];
+}
+
+const SOCIAL_DESTINATIONS = [
+  "threads",
+  "instagram",
+  "tiktok",
+  "facebook",
+  "linkedin",
+  "reddit",
+  "x-post",
+  "threads-post",
+  "linkedin-post",
+  "reddit-post",
+  "facebook-post",
+  "instagram-post",
+  "tiktok-post",
+] as const satisfies readonly ExternalDestination[];
+
+function isSocialDestination(input: unknown): input is (typeof SOCIAL_DESTINATIONS)[number] {
+  return SOCIAL_DESTINATIONS.some((destination) => destination === input);
+}
+
+export function parseExternalDestination(input: unknown): ExternalDestination {
+  if (
+    input !== "agent-setup" &&
+    input !== "claude-install" &&
+    input !== "hermes-install" &&
+    input !== "opencode-install" &&
+    input !== "opencode-auth" &&
+    input !== "report-problem" &&
+    input !== "message" &&
+    input !== "changelog" &&
+    input !== "guides" &&
+    input !== "github" &&
+    input !== "x" &&
+    !isSocialDestination(input) &&
+    input !== "mac-screen-recording"
+  ) {
+    throw new Error("Unknown external destination.");
+  }
+  return input;
+}
+
+export function parseEmailCodeVerification(input: unknown): VerifyEmailCodeInput {
+  if (!isObject(input)) throw new Error("Sign-in code details are required.");
+  return {
+    challengeId: requireString(input.challengeId, "challengeId", INPUT_LIMITS.identifier),
+    code: requireString(input.code, "code", 32),
+  };
+}
+
+export function parseBetaEmailCode(input: unknown): BetaEmailCodeInput {
+  if (!isObject(input)) throw new Error("Sign-in details are required.");
+  const purpose = input.purpose === "reset_password" ? "reset_password" : "auth";
+  const inviteCode =
+    input.inviteCode === undefined || input.inviteCode === ""
+      ? undefined
+      : requireString(input.inviteCode, "inviteCode", 64);
+  return { email: requireString(input.email, "email", INPUT_LIMITS.email), inviteCode, purpose };
+}
+
+export function parsePasswordSignIn(input: unknown): PasswordSignInInput {
+  if (!isObject(input)) throw new Error("Sign-in details are required.");
+  return {
+    email: requireString(input.email, "email", INPUT_LIMITS.email),
+    password: requirePassword(input.password, "password"),
+  };
+}
+
+export function parseResetPassword(input: unknown): ResetPasswordInput {
+  if (!isObject(input)) throw new Error("Reset details are required.");
+  return {
+    email: requireString(input.email, "email", INPUT_LIMITS.email),
+    challengeId: requireString(input.challengeId, "challengeId", INPUT_LIMITS.identifier),
+    code: requireString(input.code, "code", 32),
+    newPassword: requirePassword(input.newPassword, "newPassword"),
+  };
+}
+
+export function parseSetPasswordInput(input: unknown): SetPasswordInput {
+  if (!isObject(input)) throw new Error("Password details are required.");
+  const newPassword = requirePassword(input.newPassword, "newPassword");
+  if (input.currentPassword !== undefined) {
+    if (input.challengeId !== undefined || input.code !== undefined) {
+      throw new Error("Provide either currentPassword or challengeId and code, not both.");
+    }
+    if (
+      typeof input.currentPassword !== "string" ||
+      input.currentPassword.length === 0 ||
+      input.currentPassword.length > PASSWORD_MAX_LENGTH
+    ) {
+      throw new Error(`currentPassword must be 1 to ${PASSWORD_MAX_LENGTH} characters.`);
+    }
+    return { currentPassword: input.currentPassword, newPassword };
+  }
+  if (input.challengeId === undefined || input.code === undefined) {
+    throw new Error("Either currentPassword or challengeId and code are required.");
+  }
+  return {
+    challengeId: requireString(input.challengeId, "challengeId", INPUT_LIMITS.identifier),
+    code: requireString(input.code, "code", 32),
+    newPassword,
+  };
+}
+
+/** A password is taken as typed: no trimming, since spaces can be part of it. */
+function requirePassword(value: unknown, name: string): string {
+  if (typeof value !== "string" || value.length < PASSWORD_MIN_LENGTH || value.length > PASSWORD_MAX_LENGTH) {
+    throw new Error(`${name} must be ${PASSWORD_MIN_LENGTH} to ${PASSWORD_MAX_LENGTH} characters.`);
+  }
+  return value;
+}
+
+export function parseProfileName(input: unknown): string {
+  const validation = validateProfileName(requireString(input, "name", INPUT_LIMITS.accountName));
+  if (validation.error) {
+    throw new Error(`name must contain ${INPUT_LIMITS.profileNameMin} to ${INPUT_LIMITS.profileName} safe characters.`);
+  }
+  return validation.name;
+}
+
+/** The chat color of the account: a lower-case `#rrggbb`, or null for no chat color. */
+export function parseChatColor(input: unknown): AvatarColor | null {
+  if (input === null) return null;
+  if (!isAvatarColor(input)) throw new Error("chatColor must be null or a lower-case #rrggbb color.");
+  return input;
+}
+
+// The two marketplaces share query fields and validate their category filters at the boundary.
+// `query` is truncated rather than rejected, which is the behaviour these channels have always had.
+function parseMarketplaceQueryFields(input: DynamicRecord) {
+  return {
+    ...(isString(input.query) ? { query: input.query.slice(0, 100) } : {}),
+    ...(input.featured === true ? { featured: true } : {}),
+    ...(isString(input.cursor) ? { cursor: input.cursor } : {}),
+    ...(isNumber(input.limit) ? { limit: input.limit } : {}),
+  };
+}
+
+function parseMarketplaceSort<T extends string>(value: unknown, sorts: readonly T[], error: string): { sort?: T } {
+  if (value === undefined) return {};
+  if (!isOneOf(sorts, value)) throw new Error(error);
+  return { sort: value };
+}
+
+const SKILL_SORTS = ["installs", "updated", "name"] as const satisfies readonly MarketplaceSkillSort[];
+
+export function parseMarketplaceSkillQuery(input: unknown): MarketplaceSkillQuery {
+  if (!isObject(input)) throw new Error("Invalid marketplace query.");
+  const category = input.category;
+  if (category !== undefined && !isSkillCategory(category)) throw new Error("Unknown skill category.");
+  const verified = input.verified;
+  if (verified !== undefined && !isBoolean(verified)) throw new Error("Invalid skill source filter.");
+  return {
+    ...parseMarketplaceQueryFields(input),
+    ...parseMarketplaceSort(input.sort, SKILL_SORTS, "Unknown skill sort order."),
+    ...(verified === undefined ? {} : { verified }),
+    ...(category ? { category } : {}),
+  };
+}
+
+export function parseMarketplaceAgentQuery(input: unknown): MarketplaceAgentQuery {
+  if (!isObject(input)) throw new Error("Invalid agent marketplace query.");
+  const category = input.category;
+  if (category !== undefined && !isSkillCategory(category)) throw new Error("Unknown agent category.");
+  const verified = input.verified;
+  if (verified !== undefined && !isBoolean(verified)) throw new Error("Invalid agent source filter.");
+  return {
+    ...parseMarketplaceQueryFields(input),
+    ...parseMarketplaceSort(input.sort, ["installs"] as const, "Unknown agent sort order."),
+    ...(category ? { category } : {}),
+    ...(verified === undefined ? {} : { verified }),
+  };
+}
+
+export function parseSubmitSkill(input: unknown): SubmitSkillInput {
+  if (!isObject(input) || !isSkillCategory(input.category)) throw new Error("Invalid skill submission.");
+  return {
+    draftId: requireString(input.draftId, "draftId"),
+    ...creatorAvatarOption(input),
+    category: input.category,
+    icon: parseAvatarImage(input.icon),
+    ...(input.skillId === undefined ? {} : { skillId: requireString(input.skillId, "skillId") }),
+  };
+}
+
+export function parseInstallSkill(input: unknown): InstallSkillInput {
+  if (!isObject(input)) throw new Error("Invalid skill installation.");
+  return {
+    agentId: requireString(input.agentId, "agentId"),
+    skillId: requireString(input.skillId, "skillId"),
+    ...(input.versionId === undefined ? {} : { versionId: requireString(input.versionId, "versionId") }),
+    ...(input.replaceModified === true ? { replaceModified: true } : {}),
+  };
+}
+
+export function parseUninstallSkill(input: unknown): UninstallSkillInput {
+  if (!isObject(input)) throw new Error("Invalid skill removal.");
+  return {
+    agentId: requireString(input.agentId, "agentId"),
+    skillId: requireString(input.skillId, "skillId"),
+    ...(input.removeModified === true ? { removeModified: true } : {}),
+  };
+}
+
+export function parseSetEnabledSkill(input: unknown): SetEnabledSkillInput {
+  if (!isObject(input)) throw new Error("Invalid skill enablement.");
+  const enabled = optionalBoolean(input.enabled, "enabled");
+  if (enabled === undefined) throw new Error("Invalid skill enablement.");
+  return {
+    agentId: requireString(input.agentId, "agentId"),
+    skillId: requireString(input.skillId, "skillId"),
+    enabled,
+  };
+}
+
+export function parseSubmitMarketplaceAgent(input: unknown): SubmitMarketplaceAgentInput {
+  if (!isObject(input)) throw new Error("Invalid agent submission.");
+  const category = input.category;
+  if (category !== undefined && !isSkillCategory(category)) throw new Error("Unknown agent category.");
+  return {
+    agentId: requireString(input.agentId, "agentId"),
+    ...(input.listingId === undefined ? {} : { listingId: requireString(input.listingId, "listingId") }),
+    ...(category ? { category } : {}),
+    ...creatorAvatarOption(input),
+  };
+}
+
+export function parseInstallMarketplaceAgent(input: unknown): InstallMarketplaceAgentInput {
+  if (!isObject(input)) throw new Error("Invalid agent installation.");
+  return {
+    listingId: requireString(input.listingId, "listingId"),
+    ...(input.agentId === undefined
+      ? {}
+      : { agentId: requireString(input.agentId, "agentId", INPUT_LIMITS.identifier) }),
+    timezone: requireString(input.timezone, "timezone", 255),
+    receiptId: requireString(input.receiptId, "receiptId", INPUT_LIMITS.identifier),
+  };
+}
+
+function creatorAvatarOption(input: DynamicRecord): { showCreatorAvatar?: boolean } {
+  const showCreatorAvatar = optionalBoolean(input.showCreatorAvatar, "showCreatorAvatar");
+  return showCreatorAvatar === undefined ? {} : { showCreatorAvatar };
+}

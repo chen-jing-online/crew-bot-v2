@@ -1,0 +1,10 @@
+# Pulls the image of instance %i, and for an install makes the container again. `setup` replaces
+# /opt/crewbot-docker/instances/ with the folder of crewbot-instance.
+[Unit]
+Description=Update crew bot instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/crewbot-docker/instances/crewbot-instance update-request %i
+TimeoutStartSec=45min

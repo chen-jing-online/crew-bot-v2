@@ -1,0 +1,14 @@
+# Applies the firewall of the crew bot instances before Docker starts their containers.
+# `crewbot-instance setup` installs it. See docs/docker.md#several-instances-on-one-host.
+[Unit]
+Description=Firewall of the crew bot Docker instances
+After=ufw.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/crewbot-docker/instances/crewbot-firewall
+
+[Install]
+WantedBy=multi-user.target docker.service

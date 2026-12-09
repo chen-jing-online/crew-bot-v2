@@ -1,0 +1,18 @@
+# Caddy 自动 HTTPS 反向代理模板：wss://relay.zzyxiangnian.xyz
+# 将本文件放入 /etc/caddy/Caddyfile 后执行 `caddy reload`。
+
+relay.zzyxiangnian.xyz {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+    }
+
+    reverse_proxy 127.0.0.1:8788 {
+        flush_interval -1
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+    }
+}

@@ -1,0 +1,36 @@
+.conversation-interaction-card {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  padding: var(--crewbot-space-4);
+}
+
+.conversation-interaction-status[data-slot="badge"] {
+  flex: 0 0 auto;
+  gap: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-md);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.conversation-interaction-status svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* The badge says the card is waiting on the person, so its loader has to turn: a frozen spinner
+   reads as a stalled step rather than one that is ready for them. */
+.conversation-interaction-spinner {
+  animation: ui-spin var(--crewbot-duration-spin) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversation-interaction-spinner {
+    animation: none;
+  }
+}

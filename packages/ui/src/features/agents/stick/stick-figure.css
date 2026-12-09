@@ -1,0 +1,23 @@
+/*
+ * The ink of a stick figure comes only from the theme token --crewbot-stick-ink (near-white on the
+ * dark palette, near-black on the light one). A figure takes no colour of its own, and every stroke
+ * is a fill.
+ */
+.stick-figure {
+  display: inline-block;
+  flex: none;
+  color: var(--crewbot-stick-ink);
+  fill: currentColor;
+}
+
+.stick-figure path {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* In an agent avatar the figure fills the avatar box: the box sets the size, not the svg attributes. */
+.agent-avatar > svg.stick-figure {
+  width: 100%;
+  height: 100%;
+  translate: 0 0;
+}

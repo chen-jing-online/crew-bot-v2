@@ -1,0 +1,25 @@
+/* The Knowledge Workbench page inside the titled desktop window frame. */
+.knowledge-panel {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.knowledge-panel > * {
+  grid-row: 1;
+  grid-column: 1;
+  min-height: 0;
+}
+
+@media (min-width: 721px) {
+  /* Keep the top bar transparent to pointer events so the server menu remains reachable, matching Library. */
+  .app-frame-edge[data-window-page-kind="titled"] > .window-page > .knowledge-panel {
+    grid-template-rows: var(--left-header-height) minmax(0, 1fr);
+  }
+
+  .app-frame-edge[data-window-page-kind="titled"] > .window-page > .knowledge-panel > * {
+    grid-row: 2;
+    pointer-events: auto;
+  }
+}

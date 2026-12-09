@@ -1,0 +1,622 @@
+.onboarding-screen {
+  position: absolute;
+  z-index: var(--crewbot-layer-dialog);
+  inset: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-primary);
+  -webkit-app-region: drag;
+}
+
+.onboarding-shell {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 24px;
+  -webkit-app-region: no-drag;
+}
+
+.onboarding-progress-label {
+  margin: 0 0 var(--crewbot-space-4);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  text-align: center;
+}
+
+.onboarding-step {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.onboarding-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.onboarding-panel h1 {
+  max-width: 560px;
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-display);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--crewbot-leading-display);
+}
+
+.onboarding-description {
+  max-width: 560px;
+  margin: var(--crewbot-space-2) 0 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-base);
+  line-height: var(--crewbot-leading-base);
+}
+
+.onboarding-computer-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.onboarding-provider {
+  width: min(100%, 480px);
+  margin-top: 26px;
+  text-align: start;
+}
+
+.onboarding-provider .provider-picker-standalone {
+  margin-top: 0;
+}
+
+.onboarding-provider .provider-picker-label {
+  color: var(--crewbot-text-secondary);
+}
+
+.onboarding-provider .provider-picker-heading {
+  padding-inline: 1px;
+}
+
+.onboarding-provider .provider-picker-list {
+  background: var(--crewbot-bg-control);
+}
+
+.onboarding-provider .provider-picker-hint {
+  color: var(--crewbot-text-muted);
+}
+
+.onboarding-computer-visual {
+  position: relative;
+  width: min(100%, 400px);
+  margin-top: 20px;
+}
+
+.onboarding-computer-stop-mist,
+.onboarding-computer-highlight-start {
+  stop-color: var(--crewbot-onboarding-desktop-mist);
+}
+
+.onboarding-computer-stop-blue,
+.onboarding-computer-highlight-end {
+  stop-color: var(--crewbot-onboarding-desktop-blue);
+}
+
+.onboarding-computer-stop-indigo {
+  stop-color: var(--crewbot-onboarding-desktop-indigo);
+}
+
+.onboarding-computer-highlight-start {
+  stop-opacity: 0.92;
+}
+
+.onboarding-computer-highlight-end {
+  stop-opacity: 0;
+}
+
+.onboarding-computer-desktop {
+  stroke: var(--crewbot-paper-border);
+  stroke-width: 1;
+}
+
+.onboarding-computer-desktop-highlight {
+  pointer-events: none;
+}
+
+.onboarding-computer-desktop-beam {
+  fill: var(--crewbot-onboarding-desktop-mist);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.onboarding-computer-window-shadow {
+  fill: var(--crewbot-scrim);
+  opacity: 0.24;
+}
+
+.onboarding-computer-window {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.onboarding-computer-window-body {
+  fill: var(--crewbot-onboarding-window);
+  stroke: var(--crewbot-paper-border);
+  stroke-width: 1;
+}
+
+.onboarding-computer-window-bar,
+.onboarding-computer-window-bar-fill {
+  fill: var(--crewbot-paper-text-muted);
+  opacity: 0.24;
+}
+
+.onboarding-computer-window-bar {
+  stroke: var(--crewbot-paper-border);
+  stroke-width: 1;
+}
+
+.onboarding-computer-window-pane {
+  fill: var(--crewbot-paper-text-dim);
+  opacity: 0.18;
+}
+
+.onboarding-computer-window-card {
+  fill: var(--crewbot-paper-text-dim);
+  opacity: 0.24;
+}
+
+.onboarding-computer-window-line {
+  fill: var(--crewbot-paper-text-dim);
+  opacity: 0.54;
+}
+
+.onboarding-computer-window-line-short {
+  opacity: 0.44;
+}
+
+.onboarding-computer-dot-danger {
+  fill: var(--crewbot-danger);
+}
+
+.onboarding-computer-dot-warning {
+  fill: var(--crewbot-warning);
+}
+
+.onboarding-computer-dot-success {
+  fill: var(--crewbot-success);
+}
+
+.onboarding-computer-cursor {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  transform: translate(282px, 72px) scale(0.76);
+}
+
+.onboarding-computer-cursor path {
+  fill: var(--crewbot-paper-text);
+  stroke: var(--crewbot-onboarding-window);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  paint-order: stroke fill;
+}
+
+.onboarding-computer-avatar {
+  position: absolute;
+  z-index: 1;
+  top: 40%;
+  left: 73%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.onboarding-computer-avatar .agent-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.onboarding-computer-avatar .agent-avatar > svg:not(.expression-avatar) {
+  width: 128%;
+  height: 128%;
+}
+
+.onboarding-error {
+  width: min(100%, 480px);
+  margin: 12px 0 0;
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-sm);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.onboarding-actions {
+  width: min(100%, 288px);
+  display: grid;
+  gap: var(--crewbot-space-2);
+  margin-top: 22px;
+}
+
+.onboarding-screen[data-step="computer"] .onboarding-actions {
+  margin-top: 16px;
+}
+
+.onboarding-actions .ui-button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.onboarding-next {
+  order: -1;
+}
+
+.onboarding-next-reason {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .onboarding-shell {
+    padding: 48px 18px;
+  }
+
+  .onboarding-panel h1 {
+    font-size: var(--crewbot-text-3xl);
+  }
+
+  .onboarding-description {
+    font-size: var(--crewbot-text-md);
+  }
+
+  .onboarding-computer-visual {
+    width: min(100%, 320px);
+    margin-top: 16px;
+  }
+
+  .onboarding-computer-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .onboarding-computer-avatar .agent-avatar {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 460px) {
+  .onboarding-provider .provider-picker-option-selection {
+    grid-template-columns: 16px 18px minmax(0, 1fr);
+  }
+
+  .onboarding-provider .provider-picker-state {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  .onboarding-computer-visual {
+    width: min(100%, 320px);
+    margin-top: 14px;
+  }
+}
+
+/* The OpenCode note sits outside the list, so the list lets it through and its first and last rows
+   round their own corners instead of relying on the clip. The first run and the setup dialog both
+   show the note; without the row as its containing block, it points at a different row. */
+:is(.onboarding-provider, .setup-local-content) .provider-picker-list {
+  overflow: visible;
+}
+
+:is(.onboarding-provider, .setup-local-content) .provider-picker-list > :first-child,
+:is(.onboarding-provider, .setup-local-content)
+  .provider-picker-list
+  > :first-child
+  > .provider-picker-option:first-child {
+  border-top-left-radius: calc(var(--crewbot-radius-md) - 1px);
+  border-top-right-radius: calc(var(--crewbot-radius-md) - 1px);
+}
+
+:is(.onboarding-provider, .setup-local-content) .provider-picker-list > :last-child,
+:is(.onboarding-provider, .setup-local-content)
+  .provider-picker-list
+  > :last-child
+  > .provider-picker-option:last-child {
+  border-bottom-left-radius: calc(var(--crewbot-radius-md) - 1px);
+  border-bottom-right-radius: calc(var(--crewbot-radius-md) - 1px);
+}
+
+:is(.onboarding-provider, .setup-local-content) .provider-picker-option-with-callout {
+  position: relative;
+}
+
+/* Drawn like the drag hint of the macOS installer: a note, then a thin arrow into the row. */
+.provider-picker-callout {
+  position: absolute;
+  inset-inline-end: calc(100% + 10px);
+  bottom: 50%;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--crewbot-text-secondary);
+  pointer-events: none;
+  animation: provider-picker-callout-in 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.provider-picker-callout-title {
+  font-size: var(--crewbot-text-md);
+  font-weight: 620;
+  line-height: 18px;
+}
+
+.provider-picker-callout-detail {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+}
+
+.provider-picker-callout-arrow {
+  width: 92px;
+  height: 40px;
+  align-self: flex-end;
+  margin-top: 2px;
+  /* The note ends at the middle of its target; this puts the arrowhead (y 30 of 40) there too. */
+  margin-bottom: -10px;
+}
+
+@keyframes provider-picker-callout-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The same note on the right of the list, for "More providers": the text aligns right and the
+   arrow is mirrored to point left. */
+.provider-picker-callout-end {
+  inset-inline-end: auto;
+  inset-inline-start: calc(100% + 10px);
+  align-items: flex-end;
+  text-align: end;
+}
+
+.provider-picker-callout-end .provider-picker-callout-arrow {
+  align-self: flex-start;
+  transform: scaleX(-1);
+}
+
+/* Right to left, the notes change sides, so each arrow points the other way. */
+.provider-picker-callout:dir(rtl) .provider-picker-callout-arrow {
+  transform: scaleX(-1);
+}
+
+.provider-picker-callout-end:dir(rtl) .provider-picker-callout-arrow {
+  transform: none;
+}
+
+/* The arrows of the setup routes and the choice rows point to the reading direction. */
+:is(.setup-route-arrow, .first-run-choice-row-chevron):dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .provider-picker-callout {
+    animation: none;
+  }
+}
+
+/* No room beside the list: the row's own description says the same. */
+@media (max-width: 860px) {
+  .provider-picker-callout {
+    display: none;
+  }
+}
+
+/* The setup dialog is 620px wide, and a note needs 160px on each side of it. */
+@media (max-width: 960px) {
+  .setup-local-content .provider-picker-callout {
+    display: none;
+  }
+}
+
+/* The provider step of a joined server covers the window, over the rail and the sidebar. */
+.server-onboarding-screen {
+  position: fixed;
+}
+
+.server-onboarding-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  -webkit-app-region: no-drag;
+}
+
+/* The first question of first run. The team rises in from the sides to the large agent in the
+   middle; the two answers are rows of one grouped list. */
+
+.first-run-screen[data-step="choose"] .onboarding-shell {
+  width: min(100%, 560px);
+}
+
+.first-run-choice {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.first-run-choice-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-display);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--crewbot-leading-display);
+  text-wrap: balance;
+}
+
+.first-run-choice .onboarding-description {
+  margin-top: var(--crewbot-space-2);
+}
+
+.first-run-choice-rows {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  margin-top: var(--crewbot-space-6);
+}
+
+.first-run-choice-rows .first-run-choice-row {
+  height: auto;
+  min-height: 72px;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-4) calc(var(--crewbot-space-4) + var(--crewbot-space-1));
+  text-align: start;
+  white-space: normal;
+  transition:
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.first-run-choice-rows .first-run-choice-row:hover:not(:disabled) {
+  background: var(--crewbot-bg-field);
+}
+
+.first-run-choice-rows .first-run-choice-row.is-selected,
+.first-run-choice-rows .first-run-choice-row:focus-visible {
+  border-width: 2px;
+  border-color: var(--crewbot-text-primary);
+}
+
+.first-run-choice-row-text {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-md);
+}
+
+.first-run-choice-row-text strong {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.first-run-choice-logos {
+  display: flex;
+  gap: var(--crewbot-space-1-5);
+}
+
+.first-run-choice-logo {
+  width: 16px;
+  height: 16px;
+  overflow: visible;
+  fill: var(--crewbot-provider-current);
+}
+
+.first-run-choice-row-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--crewbot-text-placeholder);
+}
+
+.first-run-choice-reason {
+  margin-top: var(--crewbot-space-3);
+}
+
+.first-run-launch {
+  position: absolute;
+  z-index: var(--crewbot-layer-dialog);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--crewbot-bg-canvas);
+  -webkit-app-region: drag;
+}
+
+.first-run-launch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-4);
+}
+
+.first-run-launch-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  color: var(--crewbot-text-primary);
+}
+
+.first-run-launch-progress {
+  width: 180px;
+  height: var(--crewbot-space-1);
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-selected);
+}
+
+.first-run-launch-bar {
+  display: block;
+  width: var(--first-run-launch-percent, 0%);
+  height: 100%;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+  transition: width var(--crewbot-duration-normal) var(--crewbot-ease-standard);
+}
+
+.first-run-launch-label {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .first-run-launch-logo {
+    animation: first-run-launch-breathe var(--crewbot-duration-breathe) ease-in-out infinite;
+  }
+}
+
+@keyframes first-run-launch-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.setup-read-error-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--crewbot-space-1);
+}

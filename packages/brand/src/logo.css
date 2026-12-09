@@ -1,0 +1,34 @@
+/*
+ * The crew bot logo (`AppLogo`, and `StickAppLogo` in `@crewbot/ui`): floating scallop (#06)
+ * colored from `--crewbot-brand-mark-*` tokens in tokens.css / tokens-light.css.
+ */
+.app-logo {
+  position: relative;
+  display: inline-block;
+  fill: none;
+}
+
+.app-logo .app-logo-body {
+  fill: var(--crewbot-brand-mark-fill);
+}
+
+.app-logo .app-logo-eye {
+  fill: var(--crewbot-brand-mark-eye);
+}
+
+.app-logo[data-interactive="true"]:focus {
+  outline: none;
+}
+
+.app-logo[data-interactive="true"]:focus-visible {
+  border-radius: var(--crewbot-radius-logo);
+  outline: 2px solid var(--crewbot-text-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-logo[data-interactive="true"] {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "bytes": {
+    "catalog.descriptions": 38737,
+    "catalog.schemas": 69641,
+    "guidance": 21653,
+    "instructions.claude": 15175,
+    "instructions.codex": 15267,
+    "list-models.fixture": 2430,
+    "visible-tools": 15939
+  }
+}

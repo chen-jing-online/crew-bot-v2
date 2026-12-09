@@ -1,0 +1,10 @@
+# Backs up instance %i and verifies the backup. crewbot-instance-backup@%i.timer starts it. `setup`
+# replaces /opt/crewbot-docker/instances/ with the folder of crewbot-instance.
+[Unit]
+Description=Back up crew bot instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/crewbot-docker/instances/crewbot-instance backup %i --verify
+TimeoutStartSec=6h

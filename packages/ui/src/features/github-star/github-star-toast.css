@@ -1,0 +1,64 @@
+/* Sonner gives an unstyled toast no width, so the host takes the toaster width. */
+.github-star-toast-host {
+  width: var(--width);
+}
+
+/* The raised toast surface with the 1px ring only. */
+.github-star-toast {
+  position: relative;
+  display: grid;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-4);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--crewbot-border);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+/* The buttons sit 8px from the bottom edge. The thank-you state has no buttons and keeps even padding. */
+.github-star-toast:has(.github-star-toast-actions) {
+  padding-bottom: var(--crewbot-space-2);
+}
+
+/* The close control sits on the corner, mostly outside the card, so the title keeps a small space. */
+.github-star-toast-head {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  padding-inline-end: var(--crewbot-space-1);
+}
+
+.github-star-toast-head > strong {
+  font-weight: var(--crewbot-weight-semibold);
+  text-wrap: balance;
+}
+
+.github-star-toast-mark {
+  width: var(--crewbot-icon-lg);
+  height: var(--crewbot-icon-lg);
+  flex: none;
+}
+
+/* A full star fill with a darker edge, so the star also reads on the light main button. */
+.github-star-toast-star {
+  color: var(--crewbot-text-primary);
+  fill: var(--crewbot-text-primary);
+}
+
+/* The words start in one column after the mark, as in the shared toast. */
+.github-star-toast-body {
+  margin: 0;
+  padding-inline-start: calc(var(--crewbot-icon-lg) + var(--crewbot-space-2));
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-wrap: pretty;
+}
+
+/* With the grid gap, the button row is 12px below the words. */
+.github-star-toast-actions {
+  margin-top: var(--crewbot-space-1);
+}

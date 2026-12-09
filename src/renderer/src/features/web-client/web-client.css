@@ -1,0 +1,479 @@
+@import "../../styles.css";
+@source "../../";
+
+.web-app {
+  min-width: 0;
+  height: 100dvh;
+  color: var(--crewbot-text-primary);
+  background: var(--crewbot-bg-canvas);
+}
+.web-app-frame {
+  min-width: 0;
+  height: 100%;
+}
+
+/* The browser has no window controls, so the rail starts at the top. */
+.web-app-frame > .server-rail,
+.web-other-tab-window > .server-rail {
+  padding-top: var(--crewbot-space-3);
+}
+
+.web-app-frame > .server-rail::before,
+.web-other-tab-window > .server-rail::before {
+  display: none;
+}
+
+.web-app-frame > .server-rail::after,
+.web-other-tab-window > .server-rail::after {
+  top: 0;
+}
+
+.web-mobile-navigation,
+.web-mobile-page-back {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .web-app {
+    overflow-x: clip;
+  }
+
+  .web-app-window {
+    --web-mobile-navigation-height: 60px;
+    overflow-x: clip;
+  }
+
+  .web-mobile-page-back {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: var(--crewbot-space-1) var(--crewbot-space-2);
+    border-bottom: 1px solid var(--crewbot-border);
+    background: var(--crewbot-bg-sidebar);
+  }
+
+  .ui-button.web-mobile-page-back-button {
+    min-height: 44px;
+    gap: var(--crewbot-space-1);
+    font-size: var(--crewbot-text-md);
+    font-weight: var(--crewbot-weight-medium);
+  }
+
+  .web-mobile-page-back-button > svg {
+    width: var(--crewbot-icon-md);
+    height: var(--crewbot-icon-md);
+  }
+
+  /* The workspace pane shows the page rail at its left, so its pages stay in reach on a phone. */
+  .web-app-window:has(> .web-app-frame[data-web-mobile-pane="workspace"]) > .window-rail {
+    display: flex;
+    padding-bottom: calc(
+      var(--web-mobile-navigation-height) +
+      env(safe-area-inset-bottom, 0px) +
+      var(--crewbot-space-3)
+    );
+  }
+
+  .web-app-frame {
+    /* The workspace pane gives the rail a 56px column, also in the macOS geometry. */
+    --server-rail-width: 56px;
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: calc(var(--web-mobile-navigation-height) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] > .server-rail,
+  .web-app-frame[data-web-mobile-pane="conversation"] > .sidebar {
+    display: none;
+  }
+
+  /* One pane at a time leaves nothing to resize. */
+  .web-app-frame > .left-panel-resizer {
+    display: none;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-panel,
+  .web-app-frame[data-web-mobile-pane="conversation"] .diagram-view,
+  .web-app-frame[data-web-mobile-pane="conversation"] .remote-compatibility-screen {
+    grid-column: 1;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .web-app-frame[data-web-mobile-pane="workspace"] {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .web-app-frame[data-web-mobile-pane="workspace"] .conversation-panel,
+  .web-app-frame[data-web-mobile-pane="workspace"] .diagram-view,
+  .web-app-frame[data-web-mobile-pane="workspace"] .remote-compatibility-screen,
+  .web-app-frame[data-web-mobile-pane="workspace"] > .server-connection-workspace {
+    display: none;
+  }
+
+  .web-app-frame[data-web-mobile-pane="workspace"] > .server-rail {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .web-app-frame[data-web-mobile-pane="workspace"] > .sidebar {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+  }
+
+  /* The server menu view draws no rail, so the sidebar takes the full width. */
+  .web-app-frame[data-web-mobile-pane="workspace"]:not(.app-frame-with-server-rail) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .web-app-frame[data-web-mobile-pane="workspace"]:not(.app-frame-with-server-rail) > .sidebar {
+    grid-column: 1;
+  }
+
+  .web-mobile-navigation {
+    position: fixed;
+    z-index: var(--crewbot-layer-popover);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    min-height: var(--web-mobile-navigation-height);
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid var(--crewbot-border);
+    background: var(--crewbot-bg-sidebar);
+    padding: var(--crewbot-space-2) max(var(--crewbot-space-3), env(safe-area-inset-left, 0px))
+      calc(var(--crewbot-space-2) + env(safe-area-inset-bottom, 0px))
+      max(var(--crewbot-space-3), env(safe-area-inset-right, 0px));
+  }
+
+  .web-mobile-navigation-list {
+    display: grid;
+    width: min(100%, 360px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--crewbot-space-1);
+  }
+
+  .web-mobile-navigation-button {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--crewbot-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--crewbot-radius-lg);
+    color: var(--crewbot-text-muted);
+    font-size: var(--crewbot-text-sm);
+    font-weight: var(--crewbot-weight-semibold);
+  }
+
+  .web-mobile-navigation-button > svg {
+    width: var(--crewbot-icon-md);
+    height: var(--crewbot-icon-md);
+    stroke-width: var(--crewbot-icon-stroke);
+  }
+
+  .web-mobile-navigation-button[data-active="true"] {
+    border-color: var(--crewbot-border);
+    background: var(--crewbot-bg-control);
+    color: var(--crewbot-text-primary);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-header {
+    padding-inline: var(--crewbot-space-2);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-header-actions {
+    gap: var(--crewbot-space-1);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-header .provider-model-trigger {
+    max-width: 132px;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-panel[data-settings-panel] .settings-panel {
+    width: 100%;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .conversation-panel.browser-panel-active {
+    padding-inline-end: 0;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .browser-panel {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /*
+   * A phone has no room beside the chat. An open pane takes the full width under the chat header,
+   * which keeps its panel button, and the tab row is a second row. A maximized pane covers the chat
+   * header, as on desktop.
+   */
+  .web-app-frame[data-web-mobile-pane="conversation"]
+    .side-panel-docked:not(.side-panel-maximized)
+    > .conversation-header {
+    width: 100%;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"]
+    .side-panel-docked
+    > :is(.conversation-scroll, .composer-wrap, .unread-messages-banner, .chat-search, .subagents-dock) {
+    visibility: hidden;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .side-panel-docked > .side-panel-header {
+    width: 100%;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"]
+    .side-panel-docked:not(.side-panel-maximized)
+    > .side-panel-header {
+    top: var(--left-header-height, 38px);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .side-panel-docked > .side-panel-header::before,
+  .web-app-frame[data-web-mobile-pane="conversation"] .side-panel-docked .right-panel-resizer {
+    display: none;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"]
+    .side-panel-docked:not(.side-panel-maximized)
+    > :is(.browser-panel, .settings-panel) {
+    top: calc(2 * var(--left-header-height, 38px));
+  }
+
+  /* The pane list has no tabs, so it starts under the chat header. */
+  .web-app-frame[data-web-mobile-pane="conversation"] .side-panel-docked:has(> .side-panel-empty) > .side-panel-header {
+    display: none;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .side-panel-docked:has(> .side-panel-empty) > .side-panel-empty {
+    top: var(--left-header-height, 38px);
+  }
+
+  .web-app .join-server-backdrop {
+    padding: var(--crewbot-space-3);
+  }
+
+  .web-app .join-server-content {
+    padding: var(--crewbot-space-6) var(--crewbot-space-4);
+  }
+
+  .web-app .ui-dialog-content {
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Keep the bottom composer unobstructed above the mobile soft keyboard when typing. */
+  .web-app-frame[data-web-mobile-pane="conversation"]:has(.composer-wrap :focus-within) {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"]:has(.composer-wrap :focus-within) .web-mobile-navigation {
+    display: none;
+  }
+
+  .web-app-frame[data-web-mobile-pane="conversation"] .composer-wrap {
+    padding-inline: var(--crewbot-space-2);
+    padding-bottom: max(var(--crewbot-space-2), env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Large touch-friendly hit targets on approval and takeover prompts. */
+  .web-app-frame .approval-card,
+  .web-app-frame .browser-takeover-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .web-app-frame .approval-card .ui-block-card-footer .ui-button,
+  .web-app-frame .browser-takeover-card .ui-block-card-footer .ui-button {
+    min-height: 44px;
+    flex: 1 1 120px;
+  }
+
+  /* Responsive browser thumbnail previews with visible touch controls. */
+  .web-app-frame .browser-preview-list {
+    padding-inline: var(--crewbot-space-3);
+  }
+
+  .web-app-frame .browser-preview-card {
+    max-width: 100%;
+  }
+
+  .web-app-frame .browser-preview-close {
+    min-width: 36px;
+    min-height: 36px;
+    opacity: 1;
+  }
+
+  .web-app-frame .browser-preview-open-label {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-mobile-navigation-button {
+    transition: none;
+  }
+}
+
+/* Takes the conversation-panel grid cell, so it follows the same desktop and mobile placement. */
+.web-connect.conversation-panel {
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: var(--crewbot-space-8) var(--crewbot-space-4);
+}
+
+.web-connect-card {
+  display: flex;
+  width: min(420px, 100%);
+  flex-direction: column;
+  gap: var(--crewbot-space-6);
+}
+
+.web-connect-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  text-align: center;
+}
+
+.web-connect-header .ui-heading {
+  font-size: var(--crewbot-text-3xl);
+  font-weight: var(--crewbot-weight-bold);
+  line-height: var(--crewbot-leading-3xl);
+}
+
+.web-connect-header .ui-text {
+  max-width: 340px;
+  line-height: var(--crewbot-leading-sm);
+}
+
+.web-connect-logo {
+  --app-logo-background: var(--crewbot-surface-light);
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  margin-bottom: var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  box-shadow: var(--crewbot-shadow-menu);
+}
+
+.web-connect-steps {
+  display: grid;
+  margin: 0;
+  padding: var(--crewbot-space-1);
+  list-style: none;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+}
+
+.web-connect-steps li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+}
+
+.web-connect-steps li + li {
+  border-top: 1px solid var(--crewbot-border);
+}
+
+.web-connect-steps .ui-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.web-connect-step-number {
+  display: grid;
+  width: var(--crewbot-control-xs);
+  height: var(--crewbot-control-xs);
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-control-active);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.web-connect-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+}
+
+/* Side by side; the buttons stack when the card is too narrow for both labels. */
+.web-connect-primary-actions {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: var(--crewbot-space-2);
+}
+
+.web-connect-primary-actions .ui-button {
+  min-width: 160px;
+  flex: 1 1 0;
+}
+
+/* The public site sets `a { color: inherit }`, which beats the zero-specificity button colour. */
+.web-connect-download.ui-button-variant-default,
+.web-connect-download.ui-button-variant-default:hover {
+  color: var(--crewbot-text-on-light);
+}
+
+.web-connect-download.ui-button-variant-outline {
+  color: var(--crewbot-text-secondary);
+}
+
+/* The same hover query as the shared outline button, so a tap leaves no hover colour. */
+@media (hover: hover) and (pointer: fine) and (min-width: 601px) {
+  .web-connect-download.ui-button-variant-outline:hover {
+    color: var(--crewbot-text-primary);
+  }
+}
+
+.web-connect-refresh.ui-button {
+  color: var(--crewbot-text-muted);
+}
+
+.web-connect-actions .ui-button svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  flex: 0 0 auto;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.web-connect-refresh.ui-button svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+/* Takes the whole window in place of the workspace. */
+.web-other-tab-window {
+  display: flex;
+  height: 100%;
+}
+
+.web-other-tab.web-connect.conversation-panel {
+  height: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.web-other-tab-use.ui-button {
+  min-width: 200px;
+}

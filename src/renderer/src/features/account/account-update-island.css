@@ -1,0 +1,322 @@
+.account-update-island {
+  --panel-open-dur: calc(var(--crewbot-duration-slow) + var(--crewbot-duration-slow));
+  --panel-close-dur: calc(var(--crewbot-duration-slow) + var(--crewbot-duration-normal));
+  --panel-translate-y: calc(100% - var(--crewbot-space-3));
+  --panel-blur: var(--crewbot-space-0-5);
+  --panel-ease: var(--crewbot-ease-out);
+  --text-swap-dur: var(--crewbot-duration-normal);
+  --text-swap-translate-y: var(--crewbot-space-1);
+  --text-swap-blur: var(--crewbot-space-0-5);
+  --text-swap-ease: var(--crewbot-ease-in-out);
+  --digit-dur: var(--crewbot-duration-slow);
+  --digit-distance: var(--crewbot-space-1);
+  --digit-stagger: calc(var(--crewbot-duration-fast) - var(--crewbot-duration-dialog));
+  --digit-blur: var(--crewbot-space-0-5);
+  --digit-ease: var(--crewbot-ease-out);
+  --digit-dir-x: 0;
+  --digit-dir-y: 1;
+
+  position: absolute;
+  z-index: 0;
+  right: var(--crewbot-space-4);
+  bottom: var(--crewbot-control-xl);
+  left: var(--crewbot-space-4);
+  display: grid;
+  min-height: calc(var(--crewbot-control-xl) + var(--crewbot-radius-card));
+  align-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg) var(--crewbot-radius-lg) var(--crewbot-radius-md) var(--crewbot-radius-md);
+  background: var(--crewbot-bg-overlay);
+  box-shadow: var(--crewbot-shadow-menu);
+  padding: calc(var(--crewbot-space-1) + 1px) var(--crewbot-space-1-5)
+    calc(var(--crewbot-space-4) + var(--crewbot-space-1) - 1px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--crewbot-space-2);
+  color: var(--crewbot-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.account-update-island.t-panel-slide {
+  transform: translateY(var(--panel-translate-y));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--panel-close-dur) var(--panel-ease),
+    opacity var(--panel-close-dur) var(--panel-ease);
+  will-change: transform, opacity;
+}
+
+.account-update-island.t-panel-slide[data-open="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    transform var(--panel-open-dur) var(--panel-ease),
+    opacity var(--panel-open-dur) var(--panel-ease);
+}
+
+/* The island only enters the DOM once there is an update to announce, so it is
+   already `data-open="true"` on its first frame and the closed rule above never
+   applies. This gives that first frame something to slide in from. */
+@starting-style {
+  .account-update-island.t-panel-slide[data-open="true"] {
+    transform: translateY(var(--panel-translate-y));
+    opacity: 0;
+  }
+}
+
+.account-update-island__copy {
+  min-width: 0;
+}
+
+.account-update-island__copy strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-sm);
+  white-space: nowrap;
+}
+
+.account-update-island .t-update-text-swap {
+  display: inline-grid;
+}
+
+.account-update-island .t-update-text-swap > [data-text] {
+  grid-area: 1 / 1;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    opacity var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, opacity;
+}
+
+.account-update-island
+  .t-update-text-swap:is([data-state="available"], [data-state="action"])
+  > [data-text]:is([data-text="ready"], [data-text="progress"], [data-text="error"]) {
+  transform: translateY(var(--text-swap-translate-y));
+  opacity: 0;
+}
+
+.account-update-island
+  .t-update-text-swap:is([data-state="ready"], [data-state="progress"])
+  > [data-text]:is([data-text="available"], [data-text="action"], [data-text="error"]) {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  opacity: 0;
+}
+
+.account-update-island .t-update-text-swap[data-state="error"] > [data-text]:not([data-text="error"]) {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  opacity: 0;
+}
+
+.account-update-island__action-shell {
+  position: relative;
+  display: grid;
+  /* A floor, not a fixed width: translated labels such as "Uruchom ponownie" are wider than the
+     English ones, and the button grows to hold them while the status text gives way. */
+  min-width: calc(
+    var(--crewbot-control-xl) +
+    var(--crewbot-control-xl) +
+    var(--crewbot-space-6) +
+    var(--crewbot-space-1)
+  );
+  flex-shrink: 0;
+}
+
+.account-update-island__action.ui-button {
+  width: 100%;
+  height: var(--crewbot-control-sm);
+  min-height: var(--crewbot-control-sm);
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-surface-light);
+  box-shadow: none;
+  padding-block: 0;
+  padding-inline: var(--crewbot-space-2) var(--crewbot-space-3);
+  color: var(--crewbot-text-on-light);
+  transition:
+    box-shadow var(--crewbot-duration-normal) var(--crewbot-ease-out),
+    transform var(--crewbot-duration-fast) var(--crewbot-ease-out);
+}
+
+.account-update-island__action.ui-button::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + var(--crewbot-space-4));
+  min-width: var(--crewbot-control-xl);
+  height: var(--crewbot-control-xl);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.account-update-island__action.ui-button:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
+.account-update-island__action-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.account-update-island__action-label {
+  min-width: calc(var(--crewbot-control-xl) + var(--crewbot-space-3));
+  color: var(--crewbot-text-on-light);
+  font-weight: var(--crewbot-weight-semibold);
+  text-align: start;
+}
+
+.account-update-island__progress-value {
+  display: inline-grid;
+  align-items: baseline;
+  grid-template-columns: 3ch max-content;
+  /* "45%" in every page direction, as the percent of the locale. */
+  direction: ltr;
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.account-update-island__progress-digits {
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+.account-update-island__progress-suffix,
+.account-update-island__busy-label {
+  display: inline-block;
+}
+
+@keyframes account-update-digit-pop-in {
+  0% {
+    transform: translate(
+      calc(var(--digit-distance) * var(--digit-dir-x)),
+      calc(var(--digit-distance) * var(--digit-dir-y))
+    );
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+.account-update-island__progress-value .t-digit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.account-update-island__progress-digits.is-animating .t-digit {
+  animation: account-update-digit-pop-in var(--digit-dur) var(--digit-ease) both;
+}
+
+.account-update-island__progress-digits.is-animating .t-digit[data-stagger="1"] {
+  animation-delay: var(--digit-stagger);
+}
+
+.account-update-island__progress-digits.is-animating .t-digit[data-stagger="2"] {
+  animation-delay: calc(var(--digit-stagger) * 2);
+}
+
+.account-update-island__action-shell[data-downloading="true"] .account-update-island__action-label {
+  min-width: var(--crewbot-control-md);
+  text-align: center;
+}
+
+.account-update-island__action-shell[data-downloading="true"] .account-update-island__action.ui-button {
+  padding-inline: var(--crewbot-space-2);
+}
+
+.account-update-island__icon.t-icon-swap {
+  --icon-swap-dur: var(--crewbot-duration-overlay);
+  --icon-swap-blur: var(--crewbot-space-0-5);
+  --icon-swap-start-scale: 0.25;
+  --icon-swap-ease: var(--crewbot-ease-in-out);
+
+  position: relative;
+  display: inline-grid;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.account-update-island__icon.t-icon-swap .t-icon {
+  position: relative;
+  top: 1px;
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  transition:
+    opacity var(--icon-swap-dur) var(--icon-swap-ease),
+    transform var(--icon-swap-dur) var(--icon-swap-ease);
+  will-change: opacity, transform;
+}
+
+.account-update-island__icon.t-icon-swap svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.account-update-island__icon.t-icon-swap .ui-spinner {
+  border-color: var(--crewbot-text-dim-on-light);
+  border-top-color: currentColor;
+}
+
+.account-update-island__icon.t-icon-swap[data-state="a"] .t-icon[data-icon="a"],
+.account-update-island__icon.t-icon-swap[data-state="b"] .t-icon[data-icon="b"] {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.account-update-island__icon.t-icon-swap[data-state="a"] .t-icon[data-icon="b"],
+.account-update-island__icon.t-icon-swap[data-state="b"] .t-icon[data-icon="a"] {
+  transform: scale(var(--icon-swap-start-scale));
+  opacity: 0;
+}
+
+.account-update-island__action.ui-button:active:not(:disabled):not([data-disabled]) {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .account-update-island__action.ui-button:hover:not(:disabled):not([data-disabled]) {
+    background: var(--crewbot-surface-light);
+    box-shadow: 0 0 0 1px var(--crewbot-text-dim-on-light);
+    color: var(--crewbot-text-on-light);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-update-island.t-panel-slide,
+  .account-update-island__action.ui-button,
+  .account-update-island__icon.t-icon-swap .t-icon,
+  .account-update-island .t-update-text-swap > [data-text] {
+    transition: none;
+  }
+
+  .account-update-island__progress-value .t-digit {
+    animation: none;
+  }
+}
+
+/* In the sidebar there is no account box to come out of: the island is in the flow at the end of
+ * the sidebar, with four round corners and the same space above and below its button. */
+.sidebar-update-island > .account-update-island {
+  position: relative;
+  inset: auto;
+  min-height: 0;
+  margin: var(--crewbot-space-2) var(--crewbot-space-3) var(--crewbot-space-3);
+  border-radius: var(--crewbot-radius-lg);
+  padding-block: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-1-5);
+}

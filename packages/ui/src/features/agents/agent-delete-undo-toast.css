@@ -1,0 +1,76 @@
+/* Sonner gives an unstyled toast no width, so the host takes the toaster width. */
+.agent-delete-undo-toast-host {
+  width: var(--width);
+}
+
+/* The raised toast surface with the 1px ring only. Undo sits on its own row, 8px from the bottom and
+   end edges, as in the shared toast. The bar runs along the bottom edge below it. */
+.agent-delete-undo-toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  overflow: hidden;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4) var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--crewbot-border);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+}
+
+.agent-delete-undo-toast-actions {
+  grid-column: 1 / -1;
+}
+
+/* Without a fixed track, the grid row grows to the drawing's width, and the drawing's 128% height
+   then resolves against that row. The drawing becomes taller than wide and the body sits low. */
+.agent-delete-undo-toast-avatar {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 32px;
+  height: 32px;
+}
+
+.agent-delete-undo-toast-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.agent-delete-undo-toast-title {
+  overflow: hidden;
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-delete-undo-toast-detail {
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The bar sits on the bottom edge, inside the rounded corners. */
+.agent-delete-undo-toast-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.agent-delete-undo-toast-bar .ui-progress-track {
+  border-radius: 0;
+  background: transparent;
+}
+
+.agent-delete-undo-toast-bar .ui-progress-fill {
+  background: var(--crewbot-text-primary);
+  transition-duration: var(--crewbot-duration-fast);
+  transition-timing-function: linear;
+}

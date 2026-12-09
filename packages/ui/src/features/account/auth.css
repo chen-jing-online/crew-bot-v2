@@ -1,0 +1,1648 @@
+.account-login-screen,
+.initial-setup-screen {
+  position: absolute;
+  z-index: var(--crewbot-layer-dialog);
+  inset: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  -webkit-app-region: drag;
+}
+
+.account-login-screen {
+  padding: var(--crewbot-space-6);
+  background: var(--crewbot-bg-canvas);
+}
+
+.initial-setup-screen {
+  justify-content: center;
+  padding: 52px 24px 32px;
+  background: var(--crewbot-bg-canvas);
+}
+
+.account-login-topbar {
+  position: absolute;
+  top: var(--crewbot-space-4);
+  inset-inline-end: var(--crewbot-space-6);
+  z-index: var(--crewbot-layer-dropdown);
+  -webkit-app-region: no-drag;
+}
+
+:root[data-window-titlebar]:not(:has(.window-titlebar[data-platform="darwin"])) .account-login-topbar {
+  top: var(--crewbot-space-2);
+  inset-inline-end: 148px;
+}
+
+.ui-button.account-login-lang-trigger {
+  gap: var(--crewbot-space-1-5);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-action-menu.account-login-lang-menu {
+  min-width: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.account-login-lang-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.account-login-lang-code {
+  color: var(--crewbot-text-placeholder);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.account-login-lang-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-login-lang-check {
+  color: var(--crewbot-text-primary);
+}
+
+.account-login-shell {
+  width: min(100%, 360px);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.account-login-shell-centered {
+  justify-content: center;
+}
+
+.account-login-spacer-top {
+  flex: 0.55 1 var(--crewbot-space-6);
+}
+
+.account-login-spacer-bottom {
+  flex: 1 1 var(--crewbot-space-6);
+}
+
+.account-login-shell[data-unavailable] .account-login-spacer-top {
+  flex: 1.08 1 var(--crewbot-space-6);
+}
+
+.account-login-shell[data-unavailable] .account-login-spacer-bottom {
+  flex: 0.92 1 var(--crewbot-space-6);
+}
+
+.account-login-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 24px;
+  margin-bottom: 42px;
+}
+
+.account-login-logo {
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+
+.account-login-wordmark {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-display);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: var(--crewbot-leading-display);
+}
+
+.account-login {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: center;
+}
+
+.account-login-header {
+  display: grid;
+  justify-items: center;
+}
+
+.account-login-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  color: var(--crewbot-text-primary);
+}
+
+.account-login-mark.is-breathing {
+  animation: account-login-breathe var(--crewbot-duration-breathe) ease-in-out infinite;
+}
+
+@keyframes account-login-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.account-login-connecting {
+  display: grid;
+  justify-items: center;
+  gap: var(--crewbot-space-4);
+}
+
+.account-login-connecting-text {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.account-login-unavailable {
+  display: grid;
+  justify-items: center;
+  gap: var(--crewbot-space-2);
+  padding-block: var(--crewbot-space-4);
+}
+
+.account-login-unavailable-icon {
+  margin-bottom: var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.account-login-unavailable-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-heading);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-heading);
+}
+
+.account-login-unavailable-description {
+  max-width: 360px;
+  margin: 0 0 var(--crewbot-space-3);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.ui-button.account-login-retry-btn {
+  min-width: 160px;
+  height: var(--crewbot-control-lg);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.account-login-retry-btn:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--crewbot-primary-btn-hover);
+}
+
+.account-login .account-login-serif-title {
+  margin: var(--crewbot-space-4) 0 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-display);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: -0.02em;
+  line-height: var(--crewbot-leading-display);
+}
+
+.account-login-description {
+  margin: var(--crewbot-space-2) 0 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-base);
+  line-height: var(--crewbot-leading-base);
+}
+
+.account-login-description strong {
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.account-login-error {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  margin: 0;
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  text-align: start;
+}
+
+.account-login-error-icon {
+  flex: 0 0 auto;
+}
+
+.account-login-error-copy {
+  min-width: 0;
+}
+
+.account-login-loader {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+}
+
+.account-login-spinner,
+.account-login-button-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--crewbot-border-strong);
+  border-top-color: currentColor;
+  border-radius: var(--crewbot-radius-pill);
+  animation: account-login-spin 900ms linear infinite;
+}
+
+.account-login-button-spinner {
+  width: 13px;
+  height: 13px;
+}
+
+.ui-button.account-login-primary {
+  width: 100%;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-2);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+@keyframes account-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.account-login-form {
+  width: 100%;
+  display: grid;
+  gap: var(--crewbot-space-3);
+  margin-top: calc(var(--crewbot-space-6) + var(--crewbot-space-1));
+}
+
+.account-login-footer {
+  width: 100%;
+  display: grid;
+  gap: var(--crewbot-space-1);
+  margin-top: 0;
+  padding-top: var(--crewbot-space-4);
+}
+
+.account-login-local-data {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-1-5);
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-align: center;
+}
+
+.account-login-field {
+  display: grid;
+  gap: var(--crewbot-space-1-5);
+  text-align: start;
+}
+
+.account-login-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+}
+
+.account-login-label {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+}
+
+.account-login-label-hint {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.account-login-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.account-login-form .ui-input.account-login-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-md);
+  outline: 0;
+  background: var(--crewbot-bg-field);
+  padding: 0 var(--crewbot-space-3);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  transition:
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    box-shadow var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.account-login-form .ui-input.account-login-input.account-login-input-password {
+  padding-inline-end: var(--crewbot-control-xl);
+}
+
+.ui-button.account-login-password-toggle {
+  position: absolute;
+  inset-inline-end: var(--crewbot-space-1-5);
+  width: 30px;
+  height: 30px;
+  color: var(--crewbot-text-secondary);
+}
+
+.account-login-form .ui-input.account-login-input:focus-visible {
+  border-color: var(--crewbot-border-focus);
+  background: var(--crewbot-bg-canvas);
+  box-shadow: var(--crewbot-focus-ring);
+}
+
+.account-login-form .ui-input.account-login-input.is-error,
+.account-login-form .ui-input.account-login-input[aria-invalid="true"] {
+  border-color: var(--crewbot-danger);
+}
+
+.account-login-form .ui-input.account-login-input::placeholder {
+  color: var(--crewbot-text-placeholder);
+}
+
+.ui-button.account-login-invite-toggle {
+  justify-self: start;
+  height: auto;
+  padding-inline: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.ui-button.account-login-invite-toggle:hover:not(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--crewbot-text-primary);
+}
+
+.account-login-note {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-align: center;
+}
+
+.ui-button.account-login-link-btn {
+  justify-self: center;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+}
+
+.ui-button.account-login-primary:disabled,
+.ui-button.account-login-primary[aria-disabled="true"] {
+  cursor: default;
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-placeholder);
+  opacity: 1;
+}
+
+.account-login-code-action:disabled,
+.account-login-code-action[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.account-login-code-actions {
+  width: 100%;
+  min-height: var(--crewbot-control-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-4);
+}
+
+.account-login-code-action {
+  width: auto;
+  color: var(--crewbot-text-secondary);
+}
+
+.account-login-code-action-change {
+  justify-content: flex-start;
+}
+
+.account-login-code-action-resend {
+  justify-content: flex-end;
+}
+
+.account-login-development-code {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  text-align: start;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button.account-login-primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: var(--crewbot-primary-btn-hover);
+  }
+}
+
+.initial-setup {
+  width: min(100%, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: start;
+  -webkit-app-region: no-drag;
+}
+
+.initial-setup-header {
+  max-width: 560px;
+}
+
+.initial-setup-account-row {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.initial-setup-account {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.initial-setup-account i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+}
+
+.initial-setup-signout,
+.initial-setup-back {
+  border: 0;
+  background: transparent;
+  color: var(--crewbot-text-muted);
+}
+
+.initial-setup-signout {
+  margin-inline-start: 2px;
+  padding: 5px 7px;
+  font-size: var(--crewbot-text-sm);
+}
+
+.initial-setup-signout:hover,
+.initial-setup-back:hover {
+  color: var(--crewbot-text-secondary);
+}
+
+.initial-setup-back {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  margin-inline-end: 3px;
+  border-radius: var(--crewbot-radius-pill);
+  padding: 0;
+}
+
+.initial-setup-back:hover {
+  background: var(--crewbot-hover);
+}
+
+.initial-setup-back svg {
+  width: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.initial-setup-eyebrow {
+  margin: 0 0 9px;
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 600;
+}
+
+.initial-setup h1 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--crewbot-text-display);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.initial-setup-intro {
+  max-width: 540px;
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: 1.55;
+}
+
+.setup-route-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-route-button {
+  width: 100%;
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-canvas);
+  padding: 15px 17px;
+  color: var(--crewbot-text-primary);
+  text-align: start;
+  transition:
+    border-color var(--crewbot-duration-hover) ease,
+    background-color var(--crewbot-duration-hover) ease,
+    transform var(--crewbot-duration-hover) ease;
+}
+
+.setup-route-button:hover {
+  border-color: var(--crewbot-text-dim);
+  background: var(--crewbot-bg-sidebar);
+  transform: translateY(-1px);
+}
+
+.setup-route-button:active {
+  transform: translateY(0);
+  transition-duration: var(--crewbot-duration-hover), var(--crewbot-duration-hover), var(--crewbot-duration-fast);
+}
+
+.setup-route-icon {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-secondary);
+}
+
+.setup-route-icon svg {
+  width: 23px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.setup-route-icon i {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--crewbot-bg-canvas);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+}
+
+.setup-route-icon-local i {
+  background: var(--crewbot-text-primary);
+}
+
+.setup-route-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.setup-route-copy strong {
+  font-size: var(--crewbot-text-lg);
+  font-weight: 600;
+}
+
+.setup-route-copy small {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 17px;
+}
+
+.setup-route-arrow {
+  width: 19px;
+  fill: none;
+  stroke: var(--crewbot-text-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--crewbot-duration-hover) ease;
+}
+
+.setup-route-button:hover .setup-route-arrow {
+  transform: translateX(2px);
+}
+
+/* Right to left, the onboarding styles mirror the arrow, so the hover nudge keeps the mirror. */
+.setup-route-button:hover .setup-route-arrow:dir(rtl) {
+  transform: translateX(-2px) scaleX(-1);
+}
+
+.setup-local-content {
+  margin-top: 28px;
+}
+
+.setup-remote-form {
+  display: grid;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.setup-remote-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 560;
+}
+
+.setup-remote-form input,
+.setup-remote-form textarea {
+  width: 100%;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  outline: 0;
+  background: var(--crewbot-bg-canvas);
+  padding: 11px 12px;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  line-height: 18px;
+  resize: none;
+}
+
+.setup-remote-form input {
+  min-height: 43px;
+}
+
+.setup-remote-form input:focus,
+.setup-remote-form textarea:focus {
+  border-color: var(--crewbot-text-dim);
+  background: var(--crewbot-bg-sidebar);
+}
+
+.setup-remote-form input::placeholder,
+.setup-remote-form textarea::placeholder {
+  color: var(--crewbot-text-dim);
+}
+
+.setup-remote-note {
+  margin: -2px 1px 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+}
+
+.setup-remote-change {
+  width: fit-content;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.setup-remote-change:hover:not(:disabled) {
+  color: var(--crewbot-text-secondary);
+}
+
+.provider-picker {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.provider-picker-standalone {
+  margin-top: 24px;
+}
+
+.setup-local-content .provider-picker-standalone {
+  margin-top: 0;
+}
+
+.provider-picker-label {
+  margin-bottom: 7px;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 560;
+}
+
+.provider-picker-heading {
+  display: flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  margin-bottom: 7px;
+}
+
+.provider-picker-heading .provider-picker-label {
+  margin-bottom: 0;
+}
+
+.ui-button.provider-picker-refresh {
+  min-height: 25px;
+  gap: var(--crewbot-space-1);
+  border-radius: var(--crewbot-radius-md);
+  color: var(--crewbot-text-muted);
+  padding-inline: var(--crewbot-space-2);
+}
+
+.ui-button.provider-picker-refresh:hover:not(:disabled, [aria-disabled="true"]) {
+  color: var(--crewbot-text-primary);
+}
+
+.provider-picker-list {
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-sidebar);
+}
+
+.provider-picker-option {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.provider-picker-option-selection {
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 16px 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  padding-inline: 12px 0;
+  cursor: pointer;
+}
+
+/* The custom row follows the radio group rather than a radio, so the sibling rule cannot reach it. */
+.provider-picker-option + .provider-picker-option,
+.provider-picker-option-custom {
+  border-top: 1px solid var(--crewbot-border);
+}
+
+.provider-picker-option:hover:not(.provider-picker-option-unavailable),
+.provider-picker-option:focus-within {
+  background: var(--crewbot-hover);
+}
+
+.provider-picker-option-selected {
+  background: var(--crewbot-hover);
+}
+
+.provider-picker-option-unavailable {
+  color: var(--crewbot-text-muted);
+}
+
+.provider-picker-option-unavailable .provider-picker-option-selection {
+  cursor: default;
+}
+
+.provider-picker-option-selectable-unavailable .provider-picker-option-selection {
+  cursor: pointer;
+}
+
+.provider-picker-option-selectable-unavailable:hover {
+  background: var(--crewbot-hover);
+}
+
+.provider-picker-option input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--crewbot-text-primary);
+}
+
+/* The actions share the grid cell the row reserves for them. In this variant the buttons carry
+   their own trailing margin, which both separates them and holds the last one off the edge. */
+.provider-picker-actions {
+  display: flex;
+  align-items: center;
+}
+
+.ui-button.provider-picker-install {
+  min-width: 58px;
+  min-height: 28px;
+  margin-inline-end: 8px;
+  border-radius: var(--crewbot-radius-md);
+  padding-inline: 9px;
+}
+
+.ui-button.provider-picker-connect {
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button.provider-picker-connect:hover:not(:disabled):not([data-disabled]) {
+    background: var(--crewbot-primary-btn-bg);
+    opacity: 0.88;
+  }
+}
+
+.provider-picker-logo {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: var(--crewbot-provider-current);
+}
+
+/* A custom endpoint has no brand mark, so a stroke icon takes the logo column. Until an endpoint
+   exists the radio column before it stays empty, because the row can then only add. */
+.provider-picker-custom-mark {
+  width: 18px;
+  height: 18px;
+  grid-column: 2;
+  color: var(--crewbot-text-secondary);
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.provider-picker-option-unavailable .provider-picker-logo,
+.provider-picker-option-unavailable .provider-picker-custom-mark {
+  opacity: 0.44;
+}
+
+.provider-picker-option-runtime {
+  color: var(--crewbot-text-primary);
+}
+
+.provider-picker-option-runtime .provider-picker-logo {
+  opacity: 1;
+}
+
+.provider-picker-identity {
+  display: grid;
+  min-width: 0;
+}
+
+.provider-picker-name,
+.provider-picker-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.provider-picker-name {
+  font-size: var(--crewbot-text-md);
+  font-weight: 530;
+  line-height: 18px;
+}
+
+.provider-picker-email {
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 15px;
+}
+
+.provider-picker-check-error {
+  overflow: hidden;
+  color: var(--crewbot-danger-text);
+  font-size: var(--crewbot-text-sm);
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The reason a row is not ready is the sentence the user acts on, so it wraps rather than ends in an
+   ellipsis. */
+.provider-picker-status-message {
+  overflow: visible;
+  white-space: normal;
+}
+
+/* The agents that keep a provider on, on a line of its own below the row and in line with the name.
+   The row grows to show the whole sentence, because the user must read which agents to change. */
+.provider-picker-check-error.provider-picker-used-by {
+  grid-column: 1 / -1;
+  overflow: visible;
+  margin-top: -6px;
+  padding-block: 0 8px;
+  padding-inline: 66px 0;
+  white-space: normal;
+}
+
+.provider-picker-option-selected .provider-picker-email {
+  color: var(--crewbot-text-readable);
+}
+
+/* The same icon size as the other small buttons of the row. */
+.provider-picker-add-account svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+/* The accounts of a provider, on lines of their own below its row and in line with its name. */
+.provider-picker-accounts {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 4px;
+  margin-top: -6px;
+  padding-block: 0 8px;
+  padding-inline: 66px 0;
+}
+
+.provider-picker-account-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.provider-picker-account {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.provider-picker-account + .provider-picker-account {
+  border-top: 1px solid var(--crewbot-border);
+}
+
+.provider-picker-account-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+  gap: 2px;
+}
+
+.provider-picker-account .provider-picker-check-error {
+  white-space: normal;
+}
+
+.provider-picker-account-rename {
+  max-width: 220px;
+}
+
+/* The version and the status badge, in the one cell the row's last column reserves. They are read
+   together - "v2.1.246" and "Ready" answer one question between them - and a shared cell keeps a
+   provider with no version to report from leaving a gap where the badge used to sit. */
+.provider-picker-state {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The installed version. Muted, because it answers a question a user asks once and then stops
+   asking, and tabular so that a version which changes under a running update replaces itself
+   without shifting the badge beside it. */
+.provider-picker-version {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.provider-picker-option-selected .provider-picker-version {
+  color: var(--crewbot-text-readable);
+}
+
+.provider-picker-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* How many endpoints the Custom provider row stands for. It reads like a status badge, because it
+   sits in the same cell and answers the same kind of question, but it reports no state. */
+.provider-picker-custom-count {
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* The same count, as the button that opens the saved endpoints. It keeps the badge's quiet colour
+   and sits with the row's other actions, so it needs their margin and the button's own specificity. */
+.ui-button.provider-picker-custom-count {
+  min-height: 28px;
+  margin-inline-end: 8px;
+  border-radius: var(--crewbot-radius-md);
+  padding-inline: 9px;
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.provider-picker-status-available {
+  color: var(--crewbot-text-primary);
+}
+
+.provider-picker-status-sign-in-required,
+.provider-picker-status-outdated,
+.provider-picker-status-update-available {
+  color: var(--crewbot-text-secondary);
+}
+
+.provider-picker-status-ready {
+  color: var(--crewbot-text-primary);
+}
+
+.provider-picker-status-download-error {
+  color: var(--crewbot-danger);
+}
+
+.provider-picker-status-finishing {
+  color: var(--crewbot-text-secondary);
+}
+
+.provider-picker-status-not-installed,
+.provider-picker-status-checking,
+.provider-picker-status-error {
+  color: var(--crewbot-text-muted);
+}
+
+.provider-picker-status i {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-dim);
+}
+
+.provider-picker-status-available i {
+  background: var(--crewbot-text-primary);
+}
+
+.provider-picker-status-sign-in-required i,
+.provider-picker-status-outdated i,
+.provider-picker-status-update-available i {
+  background: var(--crewbot-text-secondary);
+}
+
+.provider-picker-status-not-installed i,
+.provider-picker-status-checking i,
+.provider-picker-status-error i {
+  background: var(--crewbot-text-dim);
+}
+
+.provider-picker-hint {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+}
+
+/* "More providers" is a button below the list, beside the hint. It uses the style of the heading's
+ * Refresh button, so the picker has one kind of small list action. */
+.provider-picker-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  margin-top: 7px;
+}
+
+.provider-picker-footer .provider-picker-hint {
+  margin: 0;
+}
+
+.ui-button.provider-picker-more {
+  flex: 0 0 auto;
+  gap: var(--crewbot-space-1-5);
+  margin-inline-start: auto;
+  margin-inline-end: calc(var(--crewbot-space-2) * -1);
+}
+
+.provider-picker-logo-stack {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+}
+
+.provider-picker-logo-stack-mark {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-control-active);
+  box-shadow: 0 0 0 2px var(--crewbot-bg-canvas);
+}
+
+.provider-picker-logo-stack-mark + .provider-picker-logo-stack-mark {
+  z-index: -1;
+  margin-inline-start: -4px;
+}
+
+.provider-picker-logo-stack-mark .provider-picker-logo {
+  width: 12px;
+  height: 12px;
+}
+
+/* The "More providers" dialog uses the custom provider dialog frame: a title, a close button and
+ * one plain list. It is pinned near the top, so it does not move when a search changes its height. */
+.custom-provider-backdrop.provider-more-backdrop {
+  align-items: start;
+  padding-top: min(14vh, 120px);
+}
+
+.custom-provider-dialog.provider-more-dialog {
+  width: min(400px, 100%);
+  max-height: min(600px, calc(100dvh - min(14vh, 120px) - var(--crewbot-space-6)));
+  padding: var(--crewbot-space-2);
+}
+
+.provider-more-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-1);
+}
+
+.provider-more-title {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.ui-input.provider-more-search {
+  flex-shrink: 0;
+  margin: var(--crewbot-space-1) 0 var(--crewbot-space-2);
+}
+
+.provider-more-search::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.provider-more-list {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* The name and description that the picker rows use; the full row is the target. */
+.ui-button.provider-more-row {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  color: inherit;
+  font: inherit;
+  line-height: normal;
+  text-align: start;
+  white-space: normal;
+}
+
+.ui-button.provider-more-row:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: -2px;
+}
+
+.provider-more-row .provider-picker-custom-mark {
+  grid-column: auto;
+}
+
+.provider-more-divider {
+  height: 1px;
+  margin: var(--crewbot-space-1) var(--crewbot-space-3);
+  border: 0;
+  background: var(--crewbot-border);
+}
+
+.provider-more-empty {
+  margin: 0;
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.initial-setup-error {
+  margin: 12px 2px 0;
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-md);
+  line-height: 1.45;
+}
+
+.initial-setup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.initial-setup-save {
+  min-height: 40px;
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-md);
+  padding: 12px 18px;
+  font-size: var(--crewbot-text-md);
+  font-weight: 620;
+}
+
+.initial-setup-save {
+  min-width: 180px;
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-bg-sidebar);
+  transition:
+    transform var(--crewbot-duration-normal) ease,
+    background var(--crewbot-duration-hover) ease;
+}
+
+.initial-setup-save:hover:not(:disabled) {
+  background: var(--crewbot-text-primary);
+}
+
+.initial-setup-save:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
+.initial-setup-save:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+@media (max-width: 620px) {
+  .initial-setup-screen {
+    place-items: start center;
+    padding: 52px 18px 24px;
+  }
+
+  .account-login-screen {
+    padding-inline: 18px;
+  }
+
+  .initial-setup-actions,
+  .initial-setup-save {
+    width: 100%;
+  }
+
+  .initial-setup-actions {
+    flex-direction: column-reverse;
+  }
+
+  .setup-route-button {
+    grid-template-columns: 42px minmax(0, 1fr) 18px;
+    gap: 12px;
+    padding-inline: 13px;
+  }
+
+  .setup-route-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .initial-setup-account {
+    max-width: 55vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-login-screen {
+    padding: 40px 20px;
+  }
+
+  .account-login-brand-lockup {
+    margin-bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .account-login,
+  .initial-setup {
+    animation: setup-enter var(--crewbot-duration-slow) var(--crewbot-ease-standard) both;
+  }
+
+  .account-login[data-transition="forward"] .account-login-header,
+  .account-login[data-transition="forward"] .account-login-form,
+  .account-login[data-transition="back"] .account-login-header,
+  .account-login[data-transition="back"] .account-login-form {
+    animation: setup-enter var(--crewbot-duration-slow) var(--crewbot-ease-standard) both;
+  }
+
+  @keyframes setup-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-login-spinner,
+  .account-login-button-spinner,
+  .account-login-mark.is-breathing,
+  .approval-card {
+    animation: none;
+  }
+
+  .account-login[data-transition] .account-login-header,
+  .account-login[data-transition] .account-login-form {
+    animation: account-login-fade-in var(--crewbot-duration-slow) var(--crewbot-ease-standard) both;
+  }
+
+  @keyframes account-login-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+button:not(.ui-button):focus-visible,
+input:not(.ui-input):focus-visible,
+textarea:not(.ui-textarea):focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--crewbot-bg-selected);
+}
+
+/* No vertical scroll bar: the wheel, the trackpad and the keyboard still scroll. Horizontal bars
+ * stay, because a mouse wheel cannot scroll a code block or a table sideways. */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-border-strong);
+  background-clip: padding-box;
+}
+
+.scroll-fade-top:not(.scroll-fade-bottom) {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--crewbot-text-primary) 18px,
+    var(--crewbot-text-primary) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--crewbot-text-primary) 18px,
+    var(--crewbot-text-primary) 100%
+  );
+}
+
+.scroll-fade-bottom:not(.scroll-fade-top) {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    var(--crewbot-text-primary) 0,
+    var(--crewbot-text-primary) calc(100% - 18px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    var(--crewbot-text-primary) 0,
+    var(--crewbot-text-primary) calc(100% - 18px),
+    transparent 100%
+  );
+}
+
+.scroll-fade-top.scroll-fade-bottom {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--crewbot-text-primary) 18px,
+    var(--crewbot-text-primary) calc(100% - 18px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    var(--crewbot-text-primary) 18px,
+    var(--crewbot-text-primary) calc(100% - 18px),
+    transparent 100%
+  );
+}
+
+body,
+.account-login-screen,
+.initial-setup-screen,
+.app-frame,
+.conversation-panel,
+.direct-conversation {
+  background: var(--crewbot-bg-canvas);
+}
+
+.panel-edge,
+.direct-conversation-header,
+.settings-panel,
+.browser-panel,
+.provider-picker-list {
+  border-color: var(--crewbot-border);
+}
+
+.search-field,
+.composer,
+.direct-composer,
+.settings-field input,
+.settings-field textarea,
+.settings-field select,
+.setup-remote-form input,
+.setup-remote-form textarea {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-surface);
+  color: var(--crewbot-text-primary);
+}
+
+.search-field:focus-within,
+.composer:focus-within,
+.direct-composer:focus-within,
+.settings-field input:focus,
+.settings-field textarea:focus,
+.settings-field select:focus,
+.setup-remote-form input:focus,
+.setup-remote-form textarea:focus {
+  border-color: var(--crewbot-border-focus);
+  background: var(--crewbot-bg-surface-raised);
+}
+
+.search-field input::placeholder,
+.composer-editor-placeholder,
+.direct-composer textarea::placeholder,
+.settings-field input::placeholder,
+.settings-field textarea::placeholder,
+.setup-remote-form input::placeholder,
+.setup-remote-form textarea::placeholder {
+  color: var(--crewbot-text-placeholder);
+}
+
+.provider-picker-option-selected,
+.provider-model-option-selected {
+  border-color: var(--crewbot-border-focus);
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+}
+
+.provider-picker-option,
+.provider-model-option {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-secondary);
+}
+
+.provider-picker-option:hover:not(.provider-picker-option-unavailable),
+.provider-picker-option:focus-within,
+.provider-model-option:hover,
+.provider-model-option:focus-visible {
+  background: var(--crewbot-bg-control-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.voice-button,
+.voice-button-active,
+.initial-setup-save {
+  background: var(--crewbot-surface-light);
+  color: var(--crewbot-text-on-light);
+}
+
+.voice-button:hover,
+.voice-button-active:hover,
+.initial-setup-save:hover:not(:disabled) {
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-text-on-light);
+}
+
+.initial-setup-error {
+  border-color: var(--crewbot-danger-soft);
+  background: var(--crewbot-danger-soft);
+  color: var(--crewbot-danger);
+}
+
+.account-login-error {
+  color: var(--crewbot-danger);
+}
+
+.setup-route-button,
+.setup-route-icon,
+.setup-remote-form input,
+.setup-remote-form textarea {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-surface);
+}
+
+.setup-route-button:hover,
+.setup-route-button:focus-visible {
+  border-color: var(--crewbot-border-focus);
+  background: var(--crewbot-bg-surface-raised);
+}
+
+.setup-route-icon-local i,
+.provider-picker-status-available i {
+  color: var(--crewbot-text-primary);
+}
+
+.account-login-development-code,
+.provider-picker-status-sign-in-required i,
+.provider-picker-status-outdated i {
+  color: var(--crewbot-text-secondary);
+}
+
+/* Change email goes back, so its arrow follows the reading direction. */
+.account-login-code-action-change > svg[class~="lucide-arrow-left"]:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.account-login-modes.ui-sliding-tabs {
+  display: grid;
+  width: 100%;
+  height: var(--crewbot-control-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  margin-bottom: var(--crewbot-space-1);
+}
+
+.account-login-modes .ui-sliding-tabs-trigger {
+  height: 100%;
+}

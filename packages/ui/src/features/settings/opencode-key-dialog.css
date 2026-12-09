@@ -1,0 +1,76 @@
+/*
+ * The OpenCode Go key dialog. It opens on top of the settings modal, so its layer is one above
+ * the shared dialog layer rather than the same one -- both portals are children of `body`, and
+ * relying on insertion order alone would break the first time a caller mounts it from elsewhere.
+ *
+ * Minimal on purpose: left-aligned title with one dynamic description line instead of stacked
+ * notice cards, matching the small confirm dialogs.
+ */
+
+.opencode-key-backdrop {
+  z-index: calc(var(--crewbot-layer-dialog) + 1);
+}
+
+.opencode-key-dialog {
+  width: min(400px, 100%);
+  max-height: calc(100dvh - var(--crewbot-space-6) * 2);
+  overflow-y: auto;
+  outline: 0;
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-control);
+  padding: var(--crewbot-space-6);
+  color: var(--crewbot-text-primary);
+  animation: opencode-key-dialog-in var(--crewbot-duration-slow) var(--crewbot-ease-out) both;
+}
+
+.opencode-key-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--crewbot-space-1);
+}
+
+.opencode-key-title {
+  margin: 0;
+  font-size: var(--crewbot-text-xl);
+  line-height: var(--crewbot-leading-xl);
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.opencode-key-description {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.opencode-key-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+}
+
+.opencode-key-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  margin: var(--crewbot-space-4) 0 0;
+}
+
+.opencode-key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+}
+
+@keyframes opencode-key-dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

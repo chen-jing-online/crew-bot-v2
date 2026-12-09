@@ -1,0 +1,1506 @@
+.message-entry-user .ui-bubble {
+  max-width: var(--message-narrow-bubble-width);
+}
+
+/* A table needs the width of an agent table. The bubble still fits a short table. */
+.message-entry-user .ui-bubble:has(.message-markdown-table-scroll) {
+  max-width: var(--message-wide-bubble-width);
+}
+
+.message-copy {
+  margin: 0;
+  font-size: var(--crewbot-text-base);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  user-select: text;
+}
+
+.message-entry-user .message-copy {
+  font-size: var(--crewbot-text-base);
+  line-height: 1.55;
+}
+
+.message-markdown {
+  white-space: normal;
+}
+
+/* Each line of a block takes its direction and its start side from its own text, so a Hebrew
+   line after a line break aligns right in an English paragraph. A table cell keeps the table's
+   direction, so its borders stay on the same side in each cell. */
+.message-markdown :is(p, li, h1, h2, h3, h4, h5, h6, th, td) {
+  unicode-bidi: plaintext;
+}
+
+.message-markdown > *,
+.message-markdown :is(p, ul, ol, blockquote) {
+  margin: 0;
+}
+
+.message-markdown > :not(:first-child) {
+  margin-top: var(--crewbot-space-3);
+}
+
+.message-markdown-heading {
+  margin: 0;
+  color: inherit;
+  font-weight: var(--crewbot-weight-semibold);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.message-markdown-heading[data-level="1"] {
+  font-size: var(--crewbot-text-2xl);
+  line-height: var(--crewbot-leading-2xl);
+}
+
+.message-markdown-heading[data-level="2"] {
+  font-size: var(--crewbot-text-xl);
+  line-height: var(--crewbot-leading-xl);
+}
+
+.message-markdown-heading:is([data-level="3"], [data-level="4"], [data-level="5"], [data-level="6"]) {
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.message-markdown strong {
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.message-markdown del {
+  color: var(--crewbot-text-secondary);
+}
+
+.message-markdown :is(ul, ol) {
+  padding-inline-start: var(--crewbot-space-6);
+}
+
+.message-markdown ul {
+  list-style: disc;
+}
+
+.message-markdown ul ul {
+  list-style: circle;
+}
+
+.message-markdown ol {
+  list-style: decimal;
+}
+
+.message-markdown li + li,
+.message-markdown li > :is(ul, ol) {
+  margin-top: var(--crewbot-space-1);
+}
+
+.message-markdown-task {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--crewbot-space-1-5);
+  list-style: none;
+}
+
+.message-markdown-checkbox {
+  margin-top: var(--crewbot-space-1);
+  opacity: 1;
+}
+
+.message-markdown blockquote {
+  border-inline-start: 2px solid var(--crewbot-border);
+  padding-inline-start: var(--crewbot-space-3);
+  color: var(--crewbot-text-secondary);
+}
+
+.message-markdown blockquote > :not(:first-child) {
+  margin-top: var(--crewbot-space-2);
+}
+
+.message-markdown :not(pre) > code {
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-control);
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-1);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-md);
+  white-space: break-spaces;
+}
+
+.message-markdown hr {
+  height: 1px;
+  border: 0;
+  background: var(--crewbot-border-strong);
+}
+
+.message-markdown-raw-html {
+  display: block;
+  color: var(--crewbot-text-secondary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-md);
+  white-space: pre-wrap;
+}
+
+.message-markdown-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: var(--crewbot-radius-md);
+  object-fit: contain;
+}
+
+/* The image opens in the image viewer. The button keeps the image's own size. */
+.message-markdown-image-button {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: var(--crewbot-radius-md);
+  cursor: zoom-in;
+}
+
+.message-markdown-image-button:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+.message-markdown-table-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+/* B15: clean borderless horizontal-rule tables with secondary 500-weight headers and zero background fills. */
+.message-markdown-table {
+  width: 100%;
+  min-width: calc(var(--message-markdown-table-columns) * 112px);
+  border-collapse: collapse;
+  background: transparent;
+  color: var(--crewbot-text-primary);
+}
+
+.message-markdown-table :is(th, td) {
+  border-inline-end: 0;
+  border-bottom: 1px solid var(--crewbot-border);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  overflow-wrap: break-word;
+  text-align: start;
+  vertical-align: top;
+}
+
+.message-markdown-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.message-markdown-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.message-markdown-table th {
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.message-markdown-table [data-align="center"] {
+  text-align: center;
+}
+
+.message-markdown-table [data-align="right"] {
+  text-align: right;
+}
+
+::highlight(crewbot-message-selection) {
+  background: var(--crewbot-bg-selected);
+  color: inherit;
+}
+
+/* The passage that a quote points to, after a click on the quote. */
+::highlight(crewbot-quote-target) {
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+}
+
+.selection-highlight-layer {
+  position: fixed;
+  z-index: 18;
+  inset: 0;
+  pointer-events: none;
+}
+
+.selection-highlight-layer span {
+  position: fixed;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-selected);
+}
+
+.selection-actions-layer {
+  position: fixed;
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px) scale(0.97);
+  transform-origin: 50% 0;
+  transition:
+    opacity var(--crewbot-duration-slow) var(--crewbot-ease-standard),
+    transform var(--crewbot-duration-slow) var(--crewbot-ease-standard);
+  will-change: top, left, transform;
+}
+
+.selection-actions-layer[data-placement="top"] {
+  transform-origin: 50% 100%;
+}
+
+.selection-actions-layer[data-ready="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.selection-actions-bar {
+  display: flex;
+  max-width: calc(100vw - var(--crewbot-space-6));
+  min-height: var(--crewbot-control-lg);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-overlay);
+  padding: var(--crewbot-space-1);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+}
+
+.selection-actions-content {
+  display: flex;
+  width: max-content;
+  min-width: 0;
+  height: var(--crewbot-control-sm);
+  align-items: center;
+  gap: var(--crewbot-space-1);
+}
+
+.selection-actions-form {
+  display: flex;
+  width: 180px;
+  height: var(--crewbot-control-sm);
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.selection-actions-form input {
+  width: 100%;
+  height: var(--crewbot-control-sm);
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-field);
+  padding-block: 0;
+  padding-inline: var(--crewbot-space-2);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-control-sm);
+  outline: 0;
+}
+
+.selection-actions-form input::placeholder {
+  color: var(--crewbot-text-muted);
+}
+
+.selection-actions-form input:focus-visible {
+  outline: 0;
+}
+
+.selection-actions-control,
+.selection-actions-icon-button,
+.selection-actions-send {
+  display: inline-flex;
+  height: var(--crewbot-control-sm);
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  padding: 0;
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    opacity var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.selection-actions-control {
+  gap: var(--crewbot-space-1);
+  border: 0;
+  background: transparent;
+  padding: 0 var(--crewbot-space-2);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+}
+
+.selection-actions-icon-button,
+.selection-actions-send {
+  width: 28px;
+}
+
+.selection-actions-icon-button {
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+}
+
+.selection-actions-send {
+  background: var(--crewbot-text-primary);
+  color: var(--crewbot-bg-canvas);
+}
+
+.selection-actions-control:active,
+.selection-actions-icon-button:active,
+.selection-actions-send:active {
+  transform: scale(0.94);
+}
+
+.selection-actions-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.selection-actions-status,
+.selection-actions-error {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: var(--crewbot-text-sm);
+  white-space: nowrap;
+}
+
+.selection-actions-status {
+  color: var(--crewbot-text-secondary);
+}
+
+.selection-actions-error {
+  color: var(--crewbot-danger);
+}
+
+.selection-actions-spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--crewbot-border-strong);
+  border-top-color: var(--crewbot-text-secondary);
+  border-radius: var(--crewbot-radius-pill);
+  animation: selection-actions-spin var(--crewbot-duration-spin) linear infinite;
+}
+
+.message-selection-quote {
+  max-width: 100%;
+  max-height: 124px;
+  overflow: auto;
+  margin: 0;
+  border-inline-start: 2px solid var(--crewbot-border);
+  border-start-start-radius: 0;
+  border-start-end-radius: var(--crewbot-radius-sm);
+  border-end-end-radius: var(--crewbot-radius-sm);
+  border-end-start-radius: 0;
+  background: var(--crewbot-bg-field);
+  padding: 6px 8px;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: 17px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .selection-actions-control:hover {
+    border-color: var(--crewbot-border);
+    background: var(--crewbot-bg-selected);
+    box-shadow: none;
+    color: var(--crewbot-text-primary);
+  }
+
+  .selection-actions-icon-button:hover {
+    background: var(--crewbot-bg-control-hover);
+    color: var(--crewbot-text-primary);
+  }
+
+  .selection-actions-send:hover {
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 480px) {
+  .selection-actions-control {
+    width: 28px;
+    padding: 0;
+  }
+
+  .selection-actions-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-actions-layer,
+  .selection-actions-bar,
+  .selection-actions-form {
+    transition: none;
+  }
+
+  .selection-actions-spinner {
+    animation: none;
+  }
+}
+
+@keyframes selection-actions-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* One column as wide as the bubble. The implicit `auto` column grew to the content's min-content
+   width, and a file chip's percentage cap does not count there, so a long path made the text run
+   past the bubble and the chat ask for a column wider than the window. */
+.message-content-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 10px;
+}
+
+.message-show-full {
+  justify-self: start;
+}
+
+.message-content-resize {
+  min-width: 0;
+}
+
+.message-content-resize[data-resizing="true"],
+.agent-queue-panel-resize[data-resizing="true"] {
+  overflow: hidden;
+  will-change: height;
+}
+
+/* Opacity only: a blur filter on text repaints every fading word on each frame. */
+.t-stream-w {
+  animation: t-stream-in var(--stream-fade) var(--stream-ease) both;
+}
+
+@keyframes t-stream-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-stream-w {
+    animation: none;
+  }
+}
+
+.message-entry-agent .ui-bubble:has(:is(.message-data-table-scroll, .message-code-block)) {
+  width: var(--message-wide-bubble-width);
+  max-width: var(--message-wide-bubble-width);
+}
+
+.message-entry-agent .ui-bubble:has(.message-data-table-scroll) > .ui-bubble-content {
+  width: 100%;
+}
+
+.message-entry-agent .message-shell:has(.message-data-table-scroll) {
+  align-items: flex-end;
+}
+
+.message-code-block {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-field);
+}
+
+.message-code-header {
+  height: var(--crewbot-control-lg);
+  min-height: var(--crewbot-control-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  border-bottom: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-field);
+  padding-block: 0;
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-2);
+}
+
+.message-code-heading {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.message-code-filename {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-code-language {
+  flex: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.message-code-language:only-child {
+  font-family: var(--crewbot-font-sans);
+}
+
+:where(.ui-button).message-code-copy {
+  position: relative;
+  height: 26px;
+  flex: none;
+  gap: var(--crewbot-space-1);
+  border-radius: var(--crewbot-radius-sm);
+  padding-inline: 7px;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(.ui-button).message-code-copy:hover:not(:disabled) {
+    background: var(--crewbot-bg-control-active);
+    box-shadow: 0 0 0 1px var(--crewbot-border-strong);
+    color: var(--crewbot-text-primary);
+  }
+}
+
+:where(.ui-button).message-code-copy:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+:where(.ui-button).message-code-copy::after {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  content: "";
+}
+
+.message-code-copy-icons {
+  position: relative;
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+  display: grid;
+  place-items: center;
+}
+
+.message-code-copy-icons > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  scale: 0.25;
+  transition:
+    opacity var(--crewbot-duration-slow) var(--crewbot-ease-standard),
+    scale var(--crewbot-duration-slow) var(--crewbot-ease-standard);
+}
+
+.message-code-copy-icons > span[data-visible="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+.message-code-copy-icons svg {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.message-code-scroll {
+  width: 100%;
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  background: var(--crewbot-bg-field);
+  padding-block: var(--crewbot-space-2) var(--crewbot-space-3);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-md);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--crewbot-leading-lg);
+  /* Only the inline axis: Chromium stops a vertical wheel at a contained block even when the block
+     cannot scroll, so the chat would not scroll under the pointer. */
+  overscroll-behavior-x: contain;
+  tab-size: 2;
+}
+
+.message-code-scroll:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: -2px;
+}
+
+.message-code-scroll > code {
+  min-width: 100%;
+  display: block;
+  font: inherit;
+}
+
+.message-code-line {
+  min-height: 19px;
+  display: flex;
+}
+
+.message-code-line-number {
+  width: 40px;
+  flex: none;
+  padding-inline-end: 8px;
+  color: var(--crewbot-text-dim);
+  font-size: var(--crewbot-text-sm);
+  text-align: end;
+  user-select: none;
+}
+
+.message-code-line-source {
+  min-width: 0;
+  padding-inline-end: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-code-caret {
+  width: 2px;
+  height: 13px;
+  display: inline-block;
+  margin-inline-start: 2px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-text-primary);
+  transform: translateY(2px);
+}
+
+[data-code-token="cmnt"] {
+  color: var(--crewbot-text-dim);
+  font-style: italic;
+}
+
+[data-code-token="kwd"],
+[data-code-token="section"] {
+  color: var(--crewbot-text-primary);
+}
+
+[data-code-token="str"],
+[data-code-token="insert"] {
+  color: var(--crewbot-text-secondary);
+}
+
+[data-code-token="num"],
+[data-code-token="bool"],
+[data-code-token="class"] {
+  color: var(--crewbot-text-secondary);
+}
+
+[data-code-token="func"],
+[data-code-token="type"] {
+  color: var(--crewbot-text-primary);
+}
+
+[data-code-token="oper"],
+[data-code-token="esc"] {
+  color: var(--crewbot-text-muted);
+}
+
+[data-code-token="err"],
+[data-code-token="deleted"] {
+  color: var(--crewbot-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-code-copy-icons > span {
+    transition: none;
+  }
+}
+
+.message-data-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--crewbot-radius-lg);
+  overscroll-behavior-inline: contain;
+}
+
+.message-data-table-frame {
+  width: 100%;
+  min-width: 0;
+}
+
+/* The copy actions under the table. */
+.message-data-table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-1);
+  margin-top: var(--crewbot-space-1);
+}
+
+.message-data-table-scroll:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+.message-data-table {
+  width: 100%;
+  min-width: calc(var(--message-data-table-columns) * 112px);
+  border-collapse: collapse;
+  background: transparent;
+  font-size: var(--crewbot-text-md);
+}
+
+.message-data-table thead {
+  color: var(--crewbot-data-table-header-text);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.message-data-table tbody {
+  background: transparent;
+}
+
+.message-data-table tbody tr td {
+  border-bottom: 1px solid var(--crewbot-data-table-border);
+}
+
+.message-data-table th,
+.message-data-table td {
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  color: var(--crewbot-data-table-text);
+  font-weight: inherit;
+  overflow-wrap: break-word;
+  text-align: start;
+  vertical-align: top;
+  /* A cell's text takes its own direction, and the cell keeps the table's for its borders. */
+  unicode-bidi: plaintext;
+}
+
+.message-data-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.message-data-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.message-data-table thead th {
+  border-bottom: 1px solid var(--crewbot-data-table-border);
+  padding-top: var(--crewbot-space-2);
+  padding-bottom: var(--crewbot-space-2);
+  color: var(--crewbot-data-table-header-text);
+}
+
+.message-data-table th:not(:last-child),
+.message-data-table td:not(:last-child) {
+  border-inline-end: 0;
+}
+
+/* Links and code can be one long token. Break them inside the column, so they do not make the
+   table wider than the message. Auto table layout sizes a column to its longest plain word, so a
+   short column does not split a word. */
+:is(.message-data-table, .message-markdown-table) :is(th, td) :is(a, code) {
+  overflow-wrap: anywhere;
+}
+
+.message-data-table [data-align="center"] {
+  text-align: center;
+}
+
+.message-data-table [data-align="right"] {
+  text-align: right;
+}
+
+.message-comparison-table-yes {
+  color: var(--crewbot-text-primary);
+}
+
+.message-comparison-table-no {
+  color: var(--crewbot-data-table-header-text);
+}
+
+.message-link {
+  border-radius: var(--crewbot-radius-xs);
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-regular);
+  text-decoration-color: var(--crewbot-text-secondary);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition:
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    text-decoration-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.message-link-icon {
+  position: relative;
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: 4px;
+  color: currentColor;
+  vertical-align: -2px;
+}
+
+.message-link-icon img,
+.message-link-fallback {
+  width: 14px;
+  height: 14px;
+}
+
+.message-link-icon img {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--crewbot-radius-xs);
+  object-fit: contain;
+}
+
+.message-link-fallback {
+  opacity: 0.72;
+}
+
+.message-link:hover {
+  color: var(--crewbot-text-primary);
+  text-decoration-color: currentColor;
+}
+
+.message-link:focus-visible {
+  outline: 2px solid var(--crewbot-text-secondary);
+  outline-offset: 2px;
+}
+
+.message-citation {
+  position: relative;
+  display: inline;
+}
+
+.message-citation-mark {
+  display: inline-flex;
+  width: auto;
+  min-width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  border: 0;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  padding: 0 var(--crewbot-space-1-5);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 4px;
+  transition:
+    background var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.message-citation-mark:hover,
+.message-citation-mark:focus-visible {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+}
+
+.message-citation-mark:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+.anchored-tooltip {
+  position: fixed;
+  z-index: var(--crewbot-layer-tooltip);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  border: 1px solid var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-surface-raised);
+  padding: 6px 8px;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 500;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  text-align: start;
+  white-space: normal;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--crewbot-duration-fast) ease,
+    transform var(--crewbot-duration-fast) ease;
+}
+
+.anchored-tooltip[data-placement="bottom"] {
+  transform: translateY(-4px);
+}
+
+.anchored-tooltip[data-ready="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anchored-tooltip-light {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-surface-light);
+  color: var(--crewbot-text-on-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchored-tooltip,
+  .anchored-tooltip[data-placement="bottom"],
+  .anchored-tooltip[data-ready="true"] {
+    transform: none;
+  }
+}
+
+.message-citation-footer {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  border-top: 1px solid var(--crewbot-border);
+  padding-top: 10px;
+}
+
+.message-citation-ref {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 425;
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.message-citation-ref .message-citation-mark {
+  flex: 0 0 18px;
+  margin: 0;
+}
+
+.message-citation-ref-label {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-citation-separator {
+  color: var(--crewbot-text-dim);
+}
+
+.message-citation-ref-host {
+  color: var(--crewbot-text-muted);
+  white-space: nowrap;
+}
+
+.message-citation-arrow {
+  display: flex;
+  width: 14px;
+  height: 14px;
+  margin-inline-start: -2px;
+  color: var(--crewbot-text-dim);
+  opacity: 0;
+  transform: rotate(45deg) translate(-1px, 1px);
+  transition:
+    color var(--crewbot-duration-hover) ease,
+    opacity var(--crewbot-duration-hover) ease,
+    transform var(--crewbot-duration-hover) ease;
+}
+
+.message-citation-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke);
+}
+
+.message-citation-ref:hover,
+.message-citation-ref:focus-visible {
+  color: var(--crewbot-text-secondary);
+}
+
+.message-citation-ref:hover .message-citation-arrow,
+.message-citation-ref:focus-visible .message-citation-arrow {
+  color: var(--crewbot-text-secondary);
+  opacity: 1;
+  transform: rotate(45deg) translate(0, 0);
+}
+
+.message-citation-ref:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 3px;
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-mark {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-secondary);
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-mark:hover,
+[data-slot="bubble"][data-author="user"] .message-citation-mark:focus-visible {
+  background: var(--crewbot-bg-selected);
+  color: var(--crewbot-text-primary);
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-footer {
+  border-top-color: var(--crewbot-border);
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-ref-label {
+  color: var(--crewbot-text-primary);
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-ref-host {
+  color: var(--crewbot-text-secondary);
+}
+
+[data-slot="bubble"][data-author="user"] .message-citation-separator {
+  color: var(--crewbot-text-placeholder);
+}
+
+.message-reply-context {
+  max-width: 360px;
+  margin: -1px 0 7px;
+  border-inline-start: 2px solid var(--crewbot-border);
+  padding-inline-start: 8px;
+  color: var(--crewbot-text-secondary);
+}
+
+.message-reply-context > span {
+  display: block;
+  margin-bottom: 1px;
+  font-size: var(--crewbot-text-sm);
+  font-weight: 550;
+  line-height: 14px;
+}
+
+/*
+ * The quoted message, rendered as Markdown and cut to four lines. The full body is parsed before
+ * the cut, so an open code fence or a long heading cannot spill into the message under it.
+ */
+.message-reply-quote {
+  max-height: 60px;
+  overflow: hidden;
+  font-size: var(--crewbot-text-sm);
+  line-height: 15px;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Only a quote that the cut shortens fades out. A mask reads only alpha, and the text colour can be
+ * translucent, so the mask uses an opaque token.
+ */
+.message-reply-quote[data-clipped] {
+  mask-image: linear-gradient(to bottom, var(--crewbot-text-primary) 45px, transparent 60px);
+}
+
+.message-reply-quote blockquote > :not(:first-child) {
+  margin-top: var(--crewbot-space-1);
+}
+
+.message-reply-quote > .message-markdown > :not(:first-child) {
+  margin-top: var(--crewbot-space-1);
+}
+
+.message-reply-quote .message-markdown-heading {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.message-reply-quote :not(pre) > code {
+  padding-block: 0;
+  font-size: inherit;
+}
+
+.message-reply-quote .message-markdown-excerpt-code {
+  font-family: var(--crewbot-font-mono);
+  white-space: pre-wrap;
+}
+
+[data-slot="bubble"][data-author="user"] .message-reply-context {
+  border-inline-start-color: var(--crewbot-border-strong);
+  color: var(--crewbot-text-readable);
+}
+
+/* A quote that opens its original. The button lies over the whole quote, its start mark included. */
+.message-reply-context[data-opens] {
+  position: relative;
+  transition: border-inline-start-color var(--crewbot-duration-hover) var(--crewbot-ease-out);
+}
+
+/* The spinner takes the end column; the author and the text flow into the start one. */
+.message-reply-context[data-loading] {
+  display: grid;
+  align-items: center;
+  column-gap: var(--crewbot-space-2);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.message-reply-context[data-opens]:hover {
+  border-inline-start-color: var(--crewbot-text-primary);
+}
+
+.message-reply-context .message-reply-open,
+.message-reply-context .message-reply-open:hover:not(:disabled):not([data-disabled]) {
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  inset-inline: -2px 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border-radius: var(--crewbot-radius-xs);
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.message-reply-context .message-reply-open:focus-visible {
+  outline: 2px solid var(--crewbot-border-focus);
+  outline-offset: 2px;
+}
+
+.message-reply-loading {
+  width: 14px;
+  height: 14px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  animation: message-reply-spin var(--crewbot-duration-spin) linear infinite;
+}
+
+.message-reply-context[data-unavailable] {
+  border-inline-start-style: dashed;
+}
+
+.message-reply-unavailable {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  margin: -1px 0 7px;
+  font-size: var(--crewbot-text-sm);
+  line-height: 15px;
+}
+
+.message-reply-unavailable-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+@keyframes message-reply-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-reply-loading {
+    animation: none;
+  }
+}
+
+[data-slot="bubble"][data-author="user"] .message-copy {
+  font-size: var(--crewbot-text-lg);
+}
+
+.message-tag-unavailable {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  gap: 4px;
+  margin: 0 1px;
+  border: 1px dashed var(--crewbot-border-strong);
+  border-radius: var(--crewbot-radius-sm);
+  background: transparent;
+  padding: 0 6px;
+  color: var(--crewbot-text-muted);
+  font: inherit;
+  line-height: 20px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* No optical offset: the inline face's margin below already lifts the plush body to the chip's centre. */
+.message-agent-tag .agent-avatar {
+  width: 16px;
+  height: 16px;
+}
+
+.message-file-reference,
+.composer-file-reference {
+  --file-reference-color: var(--crewbot-text-primary);
+  --file-reference-soft: var(--crewbot-bg-field);
+
+  display: inline-flex;
+  min-width: 0;
+  max-width: min(240px, calc(100% - 8px));
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  margin: 0 1px;
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-field);
+  padding-block: 1px;
+  padding-inline: var(--crewbot-space-1) var(--crewbot-space-1-5);
+  color: var(--file-reference-color);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-lg);
+  vertical-align: middle;
+  white-space: nowrap;
+  transition:
+    background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+/* Keep message references in inline flow. Flex/grid children make Chromium add line breaks to
+   copied selections, even when the child is an icon that cannot be selected. The chip shows the
+   ellipsis itself: a percentage cap on the name resolves against the chip's shrink-to-fit width,
+   so it cut short names. */
+.reference-chip.message-reference-chip,
+.message-file-reference {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+
+/* A table measures its columns before it knows their widths, so the percentage cap above does not
+   apply there, and a long path makes its column as wide as the path. A fixed cap keeps it short. */
+:is(.message-data-table, .message-markdown-table) .message-file-reference {
+  max-width: 240px;
+}
+
+:is(
+  .message-file-reference,
+  .composer-file-reference,
+  .attachment-file-visual,
+  .files-file-visual,
+  .composer-attachment-preview,
+  .side-panel-file-badge
+)[data-file-tone] {
+  --file-reference-color: var(--crewbot-text-primary);
+  --file-reference-soft: var(--crewbot-bg-field);
+}
+
+.inline-file-reference-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-button.message-file-reference {
+  height: 22px;
+  cursor: pointer;
+}
+
+.ui-button.message-file-reference:focus-visible,
+.composer-file-reference:focus-visible {
+  outline: 2px solid var(--file-reference-color);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.attachment-reference-visual {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--file-reference-soft);
+  color: var(--file-reference-color);
+}
+
+.attachment-reference-visual[data-badge-length="3"] {
+  width: 20px;
+}
+
+.attachment-reference-visual[data-badge-length="4"] {
+  width: 24px;
+}
+
+.attachment-reference-visual > span {
+  font-size: var(--crewbot-glyph-sm);
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.attachment-reference-visual[data-badge-length="4"] > span {
+  font-size: var(--crewbot-glyph-xs);
+  letter-spacing: -0.4px;
+}
+
+/* The page icon is on a 20-unit grid, so its stroke is scaled to match lucide's 24, as `.ui-glyph-20` does. */
+.attachment-reference-visual > svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: calc(var(--crewbot-icon-stroke) * 20 / 24);
+}
+
+[data-slot="bubble"][data-author="user"] .message-file-reference {
+  color: var(--file-reference-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-button.message-file-reference:hover:not(:disabled),
+  .composer-file-reference:hover {
+    background-color: var(--file-reference-soft);
+    color: var(--file-reference-color);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .message-file-reference,
+  .composer-file-reference {
+    max-width: calc(100% - 8px);
+  }
+}
+
+/* The action that failed, over the text of the failure. Only an error bubble draws one. */
+.message-error-label {
+  margin: 0 0 var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.attachment-file-visual {
+  --file-reference-color: var(--crewbot-text-primary);
+  --file-reference-soft: var(--crewbot-bg-field);
+
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--file-reference-soft);
+  color: var(--file-reference-color);
+}
+
+.attachment-file-visual svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+/* Inline icons align to the top of the chip's line, not to `middle`, which sets them by the text's
+   x-height and puts them below the centre of the name. */
+.reference-chip.message-reference-chip .reference-chip-icon,
+.message-file-reference .attachment-reference-visual {
+  display: inline-block;
+  margin-inline-end: var(--crewbot-space-1);
+  text-align: center;
+  vertical-align: top;
+  user-select: none;
+}
+
+/* A file chip's line is 20px high and its icon 16px. */
+.message-file-reference .attachment-reference-visual {
+  margin-top: var(--crewbot-space-0-5);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-glyph-sm);
+  line-height: var(--crewbot-space-4);
+}
+
+.message-file-reference .attachment-reference-visual[data-badge-length="4"] {
+  font-size: var(--crewbot-glyph-xs);
+}
+
+.reference-chip.message-reference-chip .agent-avatar {
+  display: inline-block;
+  height: var(--crewbot-space-4);
+  vertical-align: top;
+}
+
+/* The page icon is 12px in the 16px badge. */
+.message-file-reference .attachment-reference-visual > svg {
+  display: inline;
+  margin-top: var(--crewbot-space-0-5);
+  vertical-align: top;
+}
+
+.reference-chip.message-reference-chip .reference-chip-icon > svg,
+.reference-chip.message-reference-chip .agent-avatar > svg {
+  display: inline;
+  vertical-align: top;
+}
+
+/* A line icon is 12px in the 16px box, as the page icon of a file chip is. */
+.reference-chip.message-reference-chip .reference-chip-icon > svg.lucide {
+  margin-top: var(--crewbot-space-0-5);
+}
+
+/* The face is 128% of the avatar. The grid avatar centres it; inline, half the excess goes to the start and up. */
+.reference-chip.message-reference-chip .agent-avatar > svg:not(.expression-avatar) {
+  margin-block: -14% 0;
+  margin-inline: -14% 0;
+}
+
+.reference-chip.message-reference-chip .reference-chip-name,
+.message-file-reference .inline-file-reference-name {
+  display: inline;
+}
+
+.reference-chip.message-reference-chip > .sr-only {
+  user-select: none;
+}

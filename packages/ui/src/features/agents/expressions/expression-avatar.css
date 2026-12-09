@@ -1,0 +1,440 @@
+/*
+ * Sixteen flat line-art expressions inside a circular shell, colored from currentColor.
+ * All animation durations and delays use tokens declared in packages/brand/src/tokens.css.
+ */
+.expression-avatar {
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+  color: var(--crewbot-text-primary);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.agent-avatar > svg.expression-avatar {
+  width: 100%;
+  height: 100%;
+  translate: 0 0;
+}
+
+.expression-avatar[data-size-tier="48"] {
+  stroke-width: 2;
+}
+
+.expression-avatar[data-size-tier="32"] {
+  stroke-width: 2.15;
+}
+
+.expression-avatar[data-size-tier="24"] {
+  stroke-width: 2.6;
+}
+
+.expression-avatar[data-size-tier="18"] {
+  stroke-width: 3;
+}
+
+.expression-avatar :is(.expr-shell, .expr-face, .expr-part, .expr-blush) {
+  fill: none;
+  stroke: currentColor;
+}
+
+.expression-avatar .expr-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.expression-avatar .expr-cheeks {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.expression-avatar .expr-face,
+.expression-avatar .expr-part,
+.expression-avatar .expr-blush,
+.expression-avatar .expr-z {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.expression-avatar[data-expression="happy"] .expr-face {
+  transform-origin: 50% 90%;
+}
+
+/* Working state: loops one calm 2D animation at a time via coordinator. */
+.expression-avatar[data-expression="smile"][data-motion-state="working"] .expr-eyes {
+  animation: expr-blink var(--crewbot-duration-face-blink) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="laugh"][data-motion-state="working"] .expr-face {
+  animation: expr-bounce var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="happy"][data-motion-state="working"] .expr-face {
+  animation: expr-sway var(--crewbot-duration-face-sway) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="squint"][data-motion-state="working"] .expr-face {
+  animation: expr-shake var(--crewbot-duration-face-shake) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="love"][data-motion-state="working"] .expr-heart {
+  animation: expr-pulse var(--crewbot-duration-face-pulse) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="wow"][data-motion-state="working"] .expr-face {
+  animation: expr-pop var(--crewbot-duration-face-pop) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="angry"][data-motion-state="working"] .expr-face {
+  animation: expr-jitter var(--crewbot-duration-face-jitter) steps(2) infinite;
+}
+
+.expression-avatar[data-expression="worried"][data-motion-state="working"] .expr-mouth {
+  animation: expr-wobble var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="dizzy"][data-motion-state="working"] .expr-xeye {
+  animation: expr-spin var(--crewbot-duration-face-spin) linear infinite;
+}
+
+.expression-avatar[data-expression="money"][data-motion-state="working"] .expr-coin {
+  animation: expr-flip var(--crewbot-duration-face-spin) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="star"][data-motion-state="working"] .expr-spark {
+  animation: expr-twinkle var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="star"][data-motion-state="working"] .expr-spark:nth-of-type(2) {
+  animation-delay: var(--crewbot-delay-face-star);
+}
+
+.expression-avatar[data-expression="wink"][data-motion-state="working"] .expr-lid {
+  animation: expr-wink var(--crewbot-duration-face-wink) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="cat"][data-motion-state="working"] .expr-blush {
+  animation: expr-fade var(--crewbot-duration-face-fade) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="meh"][data-motion-state="working"] .expr-eyes {
+  animation: expr-drift var(--crewbot-duration-face-drift) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="kiss"][data-motion-state="working"] .expr-mouth {
+  animation: expr-kiss var(--crewbot-duration-face-spin) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="sleep"][data-motion-state="working"] .expr-face {
+  animation: expr-breathe var(--crewbot-duration-face-sleep) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="sleep"][data-motion-state="working"] .expr-z {
+  animation: expr-rise var(--crewbot-duration-face-sleep) var(--crewbot-ease-standard) infinite;
+}
+
+/* Hover state: plays once immediately on pointer enter and returns to frame zero. */
+.expression-avatar[data-expression="smile"][data-motion-state="hover"] .expr-eyes {
+  animation: expr-blink-once var(--crewbot-duration-playful) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="laugh"][data-motion-state="hover"] .expr-face {
+  animation: expr-bounce var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="happy"][data-motion-state="hover"] .expr-face {
+  animation: expr-sway var(--crewbot-duration-face-sway) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="squint"][data-motion-state="hover"] .expr-face {
+  animation: expr-shake var(--crewbot-duration-face-shake) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="love"][data-motion-state="hover"] .expr-heart {
+  animation: expr-pulse var(--crewbot-duration-face-pulse) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="wow"][data-motion-state="hover"] .expr-face {
+  animation: expr-pop-once var(--crewbot-duration-face-shake) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="angry"][data-motion-state="hover"] .expr-face {
+  animation: expr-jitter var(--crewbot-duration-face-jitter) steps(2) 4;
+}
+
+.expression-avatar[data-expression="worried"][data-motion-state="hover"] .expr-mouth {
+  animation: expr-wobble var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="dizzy"][data-motion-state="hover"] .expr-xeye {
+  animation: expr-spin var(--crewbot-duration-face-spin) linear 1;
+}
+
+.expression-avatar[data-expression="money"][data-motion-state="hover"] .expr-coin {
+  animation: expr-flip var(--crewbot-duration-face-spin) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="star"][data-motion-state="hover"] .expr-spark {
+  animation: expr-twinkle var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="star"][data-motion-state="hover"] .expr-spark:nth-of-type(2) {
+  animation-delay: var(--crewbot-delay-face-star);
+}
+
+.expression-avatar[data-expression="wink"][data-motion-state="hover"] .expr-lid {
+  animation: expr-wink-once var(--crewbot-duration-face-shake) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="cat"][data-motion-state="hover"] .expr-blush {
+  animation: expr-fade var(--crewbot-duration-face-fade) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="meh"][data-motion-state="hover"] .expr-eyes {
+  animation: expr-drift var(--crewbot-duration-face-drift) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="kiss"][data-motion-state="hover"] .expr-mouth {
+  animation: expr-kiss var(--crewbot-duration-face-spin) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="sleep"][data-motion-state="hover"] .expr-face {
+  animation: expr-breathe var(--crewbot-duration-face-sleep) var(--crewbot-ease-standard) 1;
+}
+
+.expression-avatar[data-expression="sleep"][data-motion-state="hover"] .expr-z {
+  animation: expr-rise var(--crewbot-duration-face-sleep) var(--crewbot-ease-standard) 1;
+}
+
+/* Below 32px cheeks are hidden, so cat uses gentle sway as fallback motion. */
+.expression-avatar[data-expression="cat"]:is([data-size-tier="18"], [data-size-tier="24"])[data-motion-state="working"]
+.expr-face {
+  animation: expr-sway var(--crewbot-duration-face-sway) var(--crewbot-ease-standard) infinite;
+}
+
+.expression-avatar[data-expression="cat"]:is([data-size-tier="18"], [data-size-tier="24"])[data-motion-state="hover"]
+  .expr-face {
+  animation: expr-sway var(--crewbot-duration-face-sway) var(--crewbot-ease-standard) 1;
+}
+
+@keyframes expr-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes expr-blink-once {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes expr-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes expr-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes expr-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes expr-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes expr-pop {
+  0%,
+  70%,
+  100% {
+    transform: scale(1);
+  }
+  78% {
+    transform: scale(1.12);
+  }
+  86% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes expr-pop-once {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  75% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes expr-jitter {
+  0% {
+    transform: translate(-1px, 0);
+  }
+  100% {
+    transform: translate(1px, 0);
+  }
+}
+
+@keyframes expr-wobble {
+  0%,
+  100% {
+    transform: translateX(-1.5px);
+  }
+  50% {
+    transform: translateX(1.5px);
+  }
+}
+
+@keyframes expr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes expr-flip {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes expr-twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.35) rotate(20deg);
+  }
+}
+
+@keyframes expr-wink {
+  0%,
+  80%,
+  100% {
+    transform: scaleY(1);
+  }
+  88% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes expr-wink-once {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes expr-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes expr-drift {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes expr-kiss {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35) translateX(1px);
+  }
+}
+
+@keyframes expr-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes expr-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 2px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expression-avatar,
+  .expression-avatar * {
+    animation: none;
+  }
+}

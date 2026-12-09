@@ -1,0 +1,214 @@
+/*
+ * The workspace keeps its place in the app frame grid while Usage is open, so the wrapper draws no
+ * box of its own. Its children are still grid items of the frame, but they are no longer its DOM
+ * children, so `.app-frame > *` no longer reaches them: without this, a conversation panel grows to
+ * its content height and pushes the composer under the window edge.
+ */
+.app-frame-panes {
+  display: contents;
+}
+.app-frame-panes > * {
+  min-height: 0;
+}
+.app-frame-page-open .app-frame-panes {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* A selected tab in the chat sets itself visible, so every part of the chat hides, not only its root. */
+.app-frame.app-frame-page-open .app-frame-panes * {
+  visibility: hidden;
+}
+.window-page {
+  z-index: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.agent-usage {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  color: var(--crewbot-text-primary);
+  background: var(--crewbot-bg-canvas);
+}
+.agent-usage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-4);
+}
+.agent-usage-title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+}
+.agent-usage-back {
+  margin-inline-start: calc(-1 * var(--crewbot-space-2));
+}
+.agent-usage-title {
+  margin: 0;
+  min-width: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+.agent-usage-title:focus {
+  outline: none;
+}
+.agent-usage-host {
+  color: var(--crewbot-text-dim);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-regular);
+}
+/* The machine meter, agent filter, period segmented control, and refresh button wrap cleanly when narrow. */
+.agent-usage-controls {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+  margin-inline-start: auto;
+}
+.agent-usage-body {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+.agent-usage-container {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: calc(var(--crewbot-space-6) + var(--crewbot-space-1)) var(--crewbot-space-8) calc(var(--crewbot-space-8) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-6);
+}
+.agent-usage h3 {
+  font-size: var(--crewbot-text-base);
+  font-weight: var(--crewbot-weight-semibold);
+}
+.agent-usage-notice {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  padding: var(--crewbot-space-4);
+  background: var(--crewbot-bg-surface);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+}
+.agent-usage-notice .ui-button {
+  margin-top: var(--crewbot-space-3);
+}
+.agent-usage-loading {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+}
+.agent-usage-placeholder {
+  height: 280px;
+  margin-top: var(--crewbot-space-6);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface);
+}
+
+/* The header filters share one compact 32px row height and soft neutral surface. */
+.agent-usage-controls .ui-select {
+  width: auto;
+  flex-shrink: 0;
+}
+.agent-usage-controls .ui-select-trigger {
+  width: max-content;
+  height: var(--crewbot-control-md);
+  border-color: transparent;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  box-shadow: none;
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+.agent-usage-controls .ui-icon-button {
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  border-radius: var(--crewbot-radius-md);
+}
+.agent-usage-period-tabs {
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  padding: 3px;
+  gap: var(--crewbot-space-0-5);
+}
+.agent-usage-period-tabs .ui-sliding-tabs-trigger {
+  height: calc(var(--crewbot-control-md) - var(--crewbot-space-1-5));
+  padding: 0 var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-sm);
+  font-size: var(--crewbot-text-md);
+}
+.agent-usage-period-tabs .ui-sliding-tabs-pill {
+  border-radius: var(--crewbot-radius-sm);
+  background: var(--crewbot-bg-canvas);
+  box-shadow: inset 0 0 0 1px var(--crewbot-border);
+}
+@container (max-width: 760px) {
+  .agent-usage-container {
+    padding: var(--crewbot-space-4) var(--crewbot-space-4) var(--crewbot-space-8);
+    gap: var(--crewbot-space-4);
+  }
+  .agent-usage-controls {
+    width: 100%;
+    margin-inline-start: 0;
+    justify-content: flex-start;
+  }
+  .agent-usage-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agent-usage-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .agent-usage-section-header {
+    flex-wrap: wrap;
+  }
+  .agent-usage-period-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .agent-usage-period-tabs .ui-sliding-tabs-trigger {
+    padding: 0 var(--crewbot-space-2);
+  }
+}
+
+.app-frame-panes.server-connection-workspace {
+  position: relative;
+  grid-column: -2 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+/* The pane makes no stacking context, so the dialog layer of the loading screen would paint over the
+ * menus that open from the sidebar. The screen covers only the pane, so one layer is sufficient. */
+.server-connection-workspace > .app-loading {
+  z-index: 1;
+}
+/* The panes were grid items of the frame and stretched to its height. In this column they grow to
+ * fill it, so a short chat keeps its composer at the bottom. */
+.server-connection-content > * {
+  min-height: 0;
+  flex: 1;
+}
+/* The first load covers the whole window: the page rail, the server rail and the sidebar too. The frame
+ * is a size container, so the screen is a child of the window and not of the frame. */
+.app-window > .app-loading {
+  position: fixed;
+}

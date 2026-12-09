@@ -1,0 +1,2648 @@
+/* The Marketplace window: agents, apps and skills, and a page for each. Tokens only. */
+
+/* ---------------------------------------------------------------- window */
+
+/* A page of the window: the window card draws the surface, the line and the corner. */
+.skills-marketplace {
+  /* One inset for the whole window: the top bar title and the body start on it. */
+  --marketplace-inset: var(--crewbot-space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+}
+
+/* Menus and the connect and confirm dialogs open over the window. */
+.marketplace-menu {
+  z-index: calc(var(--crewbot-layer-dialog-host) + 1);
+}
+
+/* `MarketplacePage` sets the body attribute; a `body:has()` rule restyles the whole page on each chat change. */
+body[data-skills-marketplace] :is(.integration-dialog-backdrop, .integration-wizard-dialog):not([data-nested]) {
+  z-index: calc(var(--crewbot-layer-dialog-host) + 1);
+}
+
+.skills-marketplace-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  grid-column: 1 / -1;
+  min-height: 48px;
+  padding-block: var(--crewbot-space-2);
+  padding-inline: var(--marketplace-inset) var(--crewbot-space-2);
+  border-bottom: 1px solid var(--crewbot-border);
+}
+
+/* ---------------------------------------------------------------- side panel */
+
+/* As the settings page nav: the title and the kinds, then the apps that the user connected. */
+.marketplace-nav {
+  display: flex;
+  grid-row: 2;
+  grid-column: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  overflow-y: auto;
+  padding: var(--crewbot-space-4) var(--crewbot-space-3) var(--crewbot-space-3);
+  border-inline-end: 1px solid var(--crewbot-border);
+}
+
+.marketplace-nav-title {
+  margin: 0 0 var(--crewbot-space-3);
+  padding: 0 var(--crewbot-space-2);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-lg);
+}
+
+/* The title takes the focus when the page opens, only so a screen reader reads it. */
+.marketplace-nav-title:focus {
+  outline: none;
+}
+
+.marketplace-nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The icon column holds an app logo, which has its own margin, so it is one step bigger than a line icon. The kind
+   icons stay at their size in its center, so all names start at the same place. */
+.marketplace-nav-item {
+  grid-template-columns: var(--crewbot-icon-lg) minmax(0, 1fr) auto;
+}
+
+/* A row is a shared Button: it keeps the text of a settings row, not the larger text of a button. */
+.ui-button.marketplace-nav-item {
+  font: inherit;
+  font-size: var(--crewbot-text-md);
+  white-space: normal;
+}
+
+.ui-button.marketplace-nav-item[aria-current] {
+  font-weight: var(--crewbot-weight-medium);
+}
+
+/* The kind that holds the open page is selected, as the page itself is. */
+.marketplace-nav-item[aria-current="location"] {
+  background: var(--crewbot-bg-control-hover);
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.marketplace-nav-item > svg:first-child {
+  justify-self: center;
+}
+
+.marketplace-nav-count {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketplace-nav-heading {
+  margin: var(--crewbot-space-4) 0 var(--crewbot-space-1);
+  padding: 0 var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.marketplace-nav-mark {
+  display: grid;
+  width: var(--crewbot-icon-lg);
+  height: var(--crewbot-icon-lg);
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-xs);
+}
+
+.marketplace-nav-mark > :is(svg, img) {
+  width: 100%;
+  height: 100%;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.marketplace-nav-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-nav-item > .marketplace-nav-warning {
+  color: var(--crewbot-text-secondary);
+}
+
+.skills-marketplace-body {
+  position: relative;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+/* Each list and page has one width, so the content does not move when a page opens. */
+.marketplace-frame {
+  padding: var(--crewbot-space-6) var(--crewbot-space-8) var(--crewbot-space-8);
+}
+
+.marketplace-frame > * {
+  width: min(100%, 1080px);
+  margin-inline: auto;
+}
+
+.skills-marketplace-error {
+  position: sticky;
+  bottom: var(--crewbot-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto var(--crewbot-space-4);
+  padding-block: var(--crewbot-space-1);
+  padding-inline: var(--crewbot-space-3) var(--crewbot-space-1);
+  border: 1px solid var(--crewbot-danger);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-danger);
+  box-shadow: var(--crewbot-shadow-dialog);
+}
+
+.marketplace-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- heading */
+
+/* Right to left, the arrow points the other way. */
+.marketplace-skill-group-head .ui-button > svg[class~="lucide-chevron-right"]:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+/* A title takes focus when its view opens. The focus is for screen readers, not a control. */
+.skills-marketplace-body h3[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- views */
+
+.marketplace-view,
+.marketplace-stack {
+  display: grid;
+  align-content: start;
+  gap: var(--crewbot-space-6);
+  min-width: 0;
+}
+
+/* Why an app does not connect here: it wraps, as cut to one line it would lose what to do. */
+.marketplace-app-reason {
+  white-space: normal;
+}
+
+.marketplace-command {
+  overflow-wrap: anywhere;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-mono);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* The head of a list: its title and one line, then the search and the filter on one row. */
+.marketplace-browse {
+  gap: var(--crewbot-space-8);
+}
+
+.marketplace-browse-copy {
+  display: grid;
+  gap: var(--crewbot-space-1);
+}
+
+.marketplace-browse-copy > p {
+  margin: 0;
+}
+
+.marketplace-browse-title {
+  margin: 0;
+  font-size: var(--crewbot-text-3xl);
+}
+
+.marketplace-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.marketplace-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.marketplace-load-more {
+  justify-self: center;
+}
+
+/* ---------------------------------------------------------------- avatars and marks */
+
+.marketplace-avatar {
+  --marketplace-avatar-size: 20px;
+  display: inline-grid;
+  flex: none;
+  width: var(--marketplace-avatar-size);
+  height: var(--marketplace-avatar-size);
+}
+
+.marketplace-avatar[data-size="xs"] {
+  --marketplace-avatar-size: 16px;
+}
+
+.marketplace-avatar[data-size="md"] {
+  --marketplace-avatar-size: 40px;
+}
+
+.marketplace-avatar[data-size="lg"] {
+  --marketplace-avatar-size: 48px;
+}
+
+/* An agent avatar stands low in its box. Lift it to the middle, as the channel avatar does. */
+.marketplace-avatar > .agent-avatar {
+  --agent-avatar-optical-offset: calc(var(--marketplace-avatar-size) * -0.14);
+  width: 100%;
+  height: 100%;
+}
+
+/* A skill's icon, or a spark, on a quiet tile. */
+.marketplace-skill-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-muted);
+}
+
+.marketplace-skill-mark[data-size="row"] {
+  --marketplace-skill-fallback-size: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.marketplace-skill-mark[data-size="md"] {
+  --marketplace-skill-fallback-size: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--crewbot-radius-md);
+}
+
+/* A plugin icon in a row. `PluginIcon` also draws the icon of the MCP connect dialog. */
+.skills-marketplace-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-control);
+  color: var(--crewbot-text-primary);
+}
+
+.skills-marketplace-icon:has(img) {
+  border: 0;
+  background: transparent;
+}
+
+.skills-marketplace-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.skills-marketplace-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: var(--crewbot-icon-stroke-lg);
+}
+
+.marketplace-skill-mark[data-kind="icon"] {
+  background: transparent;
+}
+
+.marketplace-skill-mark[data-kind="icon"] > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.marketplace-skill-mark[data-kind="none"] > * {
+  display: block;
+  width: var(--marketplace-skill-fallback-size, 60%);
+  height: var(--marketplace-skill-fallback-size, 60%);
+}
+
+/* ---------------------------------------------------------------- cards */
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--crewbot-space-3);
+}
+
+.marketplace-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border-grouped);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-grouped);
+  transition: background var(--crewbot-duration-fast) var(--crewbot-ease-out);
+}
+
+.marketplace-card:hover:not(.marketplace-card-skeleton) {
+  background: var(--crewbot-bg-control-hover);
+}
+
+.marketplace-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.marketplace-card-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The action sits above the hit area, so "Add" adds and the rest of the card opens the page. */
+.marketplace-card-action {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+  max-width: 60%;
+}
+
+.marketplace-card-body {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.marketplace-card-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  min-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.marketplace-hitarea {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: transparent;
+}
+
+/* The card draws the hover. The shared ghost hover would cover the text above the hit area. */
+.marketplace-hitarea:hover:not(:disabled) {
+  background: transparent;
+}
+
+.marketplace-card-skeleton {
+  grid-template-rows: auto auto auto;
+}
+
+.marketplace-skeleton-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.marketplace-skeleton-line {
+  width: 100%;
+  height: 12px;
+}
+
+.marketplace-skeleton-line:last-child {
+  width: 60%;
+}
+
+.marketplace-done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  white-space: nowrap;
+}
+
+.marketplace-done > svg {
+  width: var(--marketplace-done-icon, 14px);
+  height: var(--marketplace-done-icon, 14px);
+  color: var(--marketplace-done-mark, currentColor);
+}
+
+/* ---------------------------------------------------------------- app list */
+
+.marketplace-app-group {
+  display: grid;
+  gap: var(--crewbot-space-3);
+  padding-top: var(--crewbot-space-4);
+  border-top: 1px solid var(--crewbot-border);
+}
+
+.marketplace-app-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--crewbot-space-2);
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.marketplace-app-group-count {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketplace-app-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  column-gap: var(--crewbot-space-6);
+  row-gap: var(--crewbot-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The row opens the app page; the status control sits above the hit area. */
+.marketplace-app-row {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-lg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketplace-app-row:hover {
+    background: var(--crewbot-bg-control-hover);
+  }
+
+  /* The row hover has the color of the Connect button, so on a hovered row the button is one step lighter. */
+  .marketplace-app-row:hover .marketplace-app-action[data-variant="secondary"]:not([data-disabled]) {
+    background: var(--crewbot-bg-control-active);
+  }
+}
+
+.skills-marketplace .marketplace-app-row-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+/* The row draws the hover. The shared ghost hover would cover the text above the hit area. */
+.skills-marketplace .marketplace-app-row-hit:hover:not(:disabled) {
+  background: transparent;
+}
+
+/* A little bigger than the settings tile, so that a logo with its own margin still reads. */
+.marketplace-app-row > .integration-logo-tile {
+  --integration-tile: 40px;
+  pointer-events: none;
+}
+
+.marketplace-app-row-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--crewbot-space-0-5);
+  pointer-events: none;
+}
+
+.marketplace-app-row-name {
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-app-row-tagline {
+  overflow: hidden;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-app-row-status {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+/* As tall as a button, so the rows keep one height. The check has the success color; the word stays quiet. */
+.marketplace-app-row-status > .marketplace-done {
+  height: var(--crewbot-control-md);
+  gap: var(--crewbot-space-1-5);
+  padding-inline: var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  --marketplace-done-icon: var(--crewbot-icon-md);
+  --marketplace-done-mark: var(--crewbot-text-primary);
+}
+
+/* ---------------------------------------------------------------- pages */
+
+/* `dt` and `dd` are direct children of the list, so each fact is one pair of grid rows. */
+.marketplace-props {
+  display: grid;
+  gap: var(--crewbot-space-0-5);
+  margin: 0;
+}
+
+.marketplace-props > dd {
+  margin: 0 0 var(--crewbot-space-3);
+}
+
+.marketplace-props > dd:last-child {
+  margin-bottom: 0;
+}
+
+/* The Information list of an app page: the label and the value side by side. */
+.marketplace-info {
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
+  column-gap: var(--crewbot-space-6);
+  row-gap: var(--crewbot-space-2);
+}
+
+.marketplace-info > dd {
+  margin: 0;
+}
+
+.skills-marketplace .marketplace-link {
+  height: auto;
+  padding: 0;
+  /* The size of the other values in the list. */
+  font-size: var(--crewbot-text-md);
+}
+
+/* The skill-preview card, with room for more than one request. */
+.marketplace-try {
+  display: grid;
+  gap: var(--crewbot-space-2);
+}
+
+.skill-preview-card.marketplace-try-card {
+  gap: var(--crewbot-space-2);
+}
+
+/* Every text line is as tall as the chip, so the chip and the text share one line. */
+.marketplace-try-card .skill-preview-request {
+  width: min(100%, 560px);
+  line-height: var(--crewbot-space-6);
+}
+
+.marketplace-try-card .skill-preview-chip {
+  margin-inline-end: var(--crewbot-space-0-5);
+  vertical-align: top;
+}
+
+.marketplace-try-card .reference-chip-icon > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+}
+
+/* The skill's SKILL.md, as the agent reads it. */
+.marketplace-doc {
+  min-width: 0;
+  padding: var(--crewbot-space-4) var(--crewbot-space-6);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  font-size: var(--crewbot-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.marketplace-doc > :first-child {
+  margin-top: 0;
+}
+
+.marketplace-doc > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- no results */
+
+.marketplace-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--crewbot-space-2);
+  padding: calc(var(--crewbot-space-8) + var(--crewbot-space-4)) var(--crewbot-space-6);
+  text-align: center;
+}
+
+.marketplace-empty-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--crewbot-text-muted);
+}
+
+.marketplace-empty-title {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  color: var(--crewbot-text-primary);
+}
+
+.marketplace-empty > p {
+  max-width: 440px;
+  margin: 0;
+}
+
+.marketplace-empty > .ui-button {
+  margin-top: var(--crewbot-space-2);
+}
+
+.marketplace-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--crewbot-space-2);
+}
+
+/* ---------------------------------------------------------------- narrow */
+
+/* A narrow window puts the kinds in a row above the list. The connected apps are in the list. */
+/* ---------------------------------------------------------------- skills */
+
+/* A state that needs the user: "Off", "Update available", "Changed by you", "Needs repair". */
+.marketplace-skill-attention {
+  color: var(--crewbot-text-secondary);
+}
+
+/* The skill mark sits under the row's hit area, as an app logo does. */
+.marketplace-skill-row > .marketplace-skill-mark {
+  pointer-events: none;
+}
+
+.marketplace-skill-row-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+/* The head keeps the height of its "See all" button, so the rows do not move when a search hides it. */
+.marketplace-skill-group-head {
+  display: flex;
+  min-height: var(--crewbot-control-md);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+}
+
+/* crew bot did not review a skill from GitHub. */
+.marketplace-github-trust {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+}
+
+.marketplace-github-trust > svg {
+  width: var(--crewbot-space-4);
+  height: var(--crewbot-space-4);
+  flex: none;
+  color: var(--crewbot-text-secondary);
+}
+
+.marketplace-github {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-2);
+}
+
+.marketplace-skill-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  border: 1px dashed var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  padding: var(--crewbot-space-4);
+}
+
+/* The search icon, as in the Marketplace search. */
+:is(.marketplace-skill-picker-search, .marketplace-skill-page-search) > svg {
+  width: var(--crewbot-space-4);
+  height: var(--crewbot-space-4);
+  flex: none;
+}
+
+.marketplace-skill-agents-trigger {
+  gap: var(--crewbot-space-1-5);
+}
+
+.marketplace-skill-stack {
+  display: inline-flex;
+}
+
+.marketplace-skill-stack > :not(:first-child) {
+  margin-inline-start: calc(var(--crewbot-space-1) * -1);
+}
+
+/* The agent picker in the agents dialog. */
+.marketplace-skill-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  font-size: var(--crewbot-text-md);
+}
+
+.marketplace-skill-picker-search {
+  margin-block-end: var(--crewbot-space-1);
+}
+
+/* Many agents do not fit: the list scrolls under the search field. */
+.marketplace-skill-picker-list {
+  --marketplace-skill-fade-top: 0px;
+  --marketplace-skill-fade-bottom: 0px;
+  display: flex;
+  max-height: calc(var(--crewbot-space-1) * 90);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex-direction: column;
+  list-style: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    var(--crewbot-transparent),
+    var(--crewbot-text-primary) var(--marketplace-skill-fade-top),
+    var(--crewbot-text-primary) calc(100% - var(--marketplace-skill-fade-bottom)),
+    var(--crewbot-transparent)
+  );
+}
+
+/* No scroll bar: the fades show that more rows are above or below. */
+.marketplace-skill-picker-list::-webkit-scrollbar {
+  display: none;
+}
+
+.marketplace-skill-picker-list.scroll-fade-top {
+  --marketplace-skill-fade-top: calc(var(--crewbot-space-1) * 6);
+}
+
+.marketplace-skill-picker-list.scroll-fade-bottom {
+  --marketplace-skill-fade-bottom: calc(var(--crewbot-space-1) * 6);
+}
+
+/* A drag over the rows sets them all, so it must not select their text. */
+.marketplace-skill-picker-list:has(label.marketplace-skill-picker-row) {
+  user-select: none;
+}
+
+.marketplace-skill-picker-row {
+  display: flex;
+  width: 100%;
+  min-height: calc(var(--crewbot-space-1) * 9);
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-md);
+  padding-inline: var(--crewbot-space-2);
+  cursor: pointer;
+  font-weight: inherit;
+  text-align: start;
+}
+
+label.marketplace-skill-picker-row:hover {
+  background: var(--crewbot-hover);
+}
+
+/* While a drag runs, the row under the pointer does not light up: the check boxes show the range. */
+.marketplace-skill-picker-list[data-dragging] label.marketplace-skill-picker-row:hover {
+  background: none;
+}
+
+.marketplace-skill-picker-row[aria-current="true"] {
+  background: var(--crewbot-bg-control-active);
+}
+
+.marketplace-skill-picker-all {
+  border-block-end: 1px solid var(--crewbot-border);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.marketplace-skill-picker-name {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The name and the title of an agent stay together; the note stays at the end of the row. */
+.marketplace-skill-picker-agent {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+}
+
+/* As in the sidebar, a long title gets smaller before the name does, to two characters. */
+.marketplace-skill-picker-agent:has(.agent-role-badge) {
+  --agent-role-badge-collapsed-width: calc(2ch + 9px);
+
+  display: grid;
+  grid-template-columns:
+    fit-content(calc(100% - var(--agent-role-badge-collapsed-width) - var(--crewbot-space-1)))
+    minmax(var(--agent-role-badge-collapsed-width), 1fr);
+}
+
+.marketplace-skill-picker-none {
+  padding: var(--crewbot-space-2);
+}
+
+/* The agents dialog names the skill, as a row does: its mark and its name. */
+.marketplace-skill-dialog-head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  margin-block: calc(var(--crewbot-space-2) * -1) calc(var(--crewbot-space-1) * -1);
+}
+
+.marketplace-skill-dialog-head h2 {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The dialog stays inside the window: the list takes the height that is left, and it scrolls. */
+.integration-wizard-dialog.marketplace-skill-agents-dialog {
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.marketplace-skill-agents-dialog .integration-wizard-form {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.marketplace-skill-agents-dialog .integration-wizard-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.marketplace-skill-agents-dialog .marketplace-skill-picker {
+  min-height: 0;
+}
+
+.marketplace-skill-agents-dialog .marketplace-skill-picker-list {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* A long list of agent names stops at the button edge; the title gives the full text. */
+.marketplace-skill-agents-dialog .integration-wizard-foot > .ui-button {
+  flex-shrink: 0;
+}
+
+.marketplace-skill-agents-dialog .integration-wizard-foot > .marketplace-skill-dialog-submit {
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.marketplace-skill-dialog-submit > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The skill page: a search over the agents that have the skill. */
+.marketplace-skill-page-search {
+  width: calc(var(--crewbot-space-1) * 56);
+}
+
+/* The skill name and, for a skill that crew bot checked, the verified mark after it. */
+.marketplace-skill-name {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  min-width: 0;
+}
+
+.marketplace-skill-verified {
+  flex: none;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-secondary);
+}
+
+/* The title on the left and the source switch (All, Verified, Public) on the right. */
+.marketplace-skill-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--crewbot-space-4);
+}
+
+.marketplace-skill-source .ui-sliding-tabs-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  white-space: nowrap;
+}
+
+/* A group page: the title, then the search and the sort, which stay at the top while the list scrolls. */
+.marketplace-skill-group-page {
+  display: grid;
+  align-content: start;
+  gap: var(--crewbot-space-4);
+}
+
+.marketplace-skill-group-bar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding-block: var(--crewbot-space-3);
+  border-bottom: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-canvas);
+}
+
+.marketplace-skill-group-list {
+  display: grid;
+  gap: var(--crewbot-space-3);
+}
+
+/* The highlights of a group: three cards over their artwork, so the page does not start as a flat list. */
+.marketplace-skill-featured {
+  display: grid;
+  gap: var(--crewbot-space-3);
+}
+
+.marketplace-skill-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--crewbot-space-3);
+}
+
+/* Its own stack, so "Add" above the hit area stays under the sticky search bar. */
+.marketplace-skill-feature {
+  isolation: isolate;
+  grid-template-rows: auto auto 1fr auto;
+  padding: var(--crewbot-space-3);
+}
+
+.marketplace-skill-feature > :not(.marketplace-hitarea, .marketplace-skill-feature-art) {
+  padding-inline: var(--crewbot-space-1);
+}
+
+.marketplace-skill-feature-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(var(--crewbot-space-1) * 24);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--crewbot-radius-xl);
+}
+
+.marketplace-skill-feature-art > :not(.skill-preview-gradient) {
+  position: relative;
+}
+
+/* The mark stays beside the last word when a long name wraps. */
+.marketplace-skill-feature .marketplace-skill-verified {
+  display: inline-block;
+  margin-inline-start: var(--crewbot-space-1);
+  vertical-align: text-bottom;
+}
+
+/* ---------------------------------------------------------------- agents */
+
+/* A featured agent: avatar and action, name and creator, two lines of text, then what it brings. The
+   avatar carries the color, so the card has no artwork. Its own stack keeps "Add" under the sticky bar. */
+.marketplace-agent-feature {
+  isolation: isolate;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.marketplace-agent-feature .marketplace-card-head {
+  justify-content: space-between;
+}
+
+.marketplace-agent-feature-copy {
+  display: grid;
+  gap: var(--crewbot-space-0-5);
+  min-width: 0;
+}
+
+/* The two lines of text keep their room, so the last line lines up across a row of cards. */
+.marketplace-agent-feature .marketplace-card-body {
+  align-self: start;
+  min-height: 2lh;
+}
+
+.marketplace-agent-feature .marketplace-skill-verified {
+  display: inline-block;
+  margin-inline-start: var(--crewbot-space-1);
+  vertical-align: text-bottom;
+}
+
+/* The creator after the name and the shield. It shrinks first, so the name stays. */
+.marketplace-agent-by {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The name and the creator share a baseline; the shield stays centred on the name. */
+.marketplace-agent-row .marketplace-skill-name {
+  align-items: baseline;
+}
+
+.marketplace-agent-row .marketplace-app-row-name {
+  min-width: 0;
+}
+
+.marketplace-agent-row .marketplace-skill-verified {
+  align-self: center;
+}
+
+/* Who made the agent and whether crew bot reviewed it, under the page header. */
+.marketplace-agent-trust {
+  display: flex;
+  gap: var(--crewbot-space-1-5);
+  align-items: center;
+}
+
+.marketplace-agent-trust svg {
+  flex: none;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+@media (max-width: 720px) {
+  .skills-marketplace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .marketplace-nav {
+    grid-row: 2;
+    overflow-x: auto;
+    padding: var(--crewbot-space-2) var(--crewbot-space-3);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--crewbot-border);
+  }
+
+  .marketplace-nav-title,
+  .marketplace-nav-group {
+    display: none;
+  }
+
+  .marketplace-nav-list {
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+  }
+
+  .skills-marketplace-body {
+    grid-row: 3;
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .skills-marketplace {
+    --marketplace-inset: var(--crewbot-space-4);
+  }
+}
+
+/* Last, because it is the most specific icon rule: every button icon in the window is 16px. */
+.skills-marketplace .ui-button > svg,
+.marketplace-search > svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* After the icon size rule, so that the warning color wins. */
+.marketplace-app-action[data-status="attention"] > svg {
+  color: var(--crewbot-text-secondary);
+}
+
+/* After the icon size rule: an agent avatar draws past its box, so a button must not shrink it. */
+:is(.marketplace-skill-agents-trigger, .marketplace-skill-picker-row) .agent-avatar > svg:not(.expression-avatar) {
+  width: 128%;
+  height: 128%;
+}
+
+/* After the icon size rule: the source switch icons are small. */
+.marketplace-skill-source .ui-sliding-tabs-trigger svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: none;
+}
+
+/* The agent update dialog: the skills with local changes, each with a Replace box. */
+.marketplace-agent-update-frame {
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-control);
+  overflow: hidden;
+}
+
+.ui-confirm-dialog-body .marketplace-agent-update-list {
+  --marketplace-agent-update-fade-top: 0px;
+  --marketplace-agent-update-fade-bottom: 0px;
+  display: flex;
+  max-height: calc(var(--crewbot-space-8) * 7);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex-direction: column;
+  list-style: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    var(--crewbot-transparent),
+    var(--crewbot-text-primary) var(--marketplace-agent-update-fade-top),
+    var(--crewbot-text-primary) calc(100% - var(--marketplace-agent-update-fade-bottom)),
+    var(--crewbot-transparent)
+  );
+}
+
+/* No scroll bar: the fades show that more rows are above or below. */
+.marketplace-agent-update-list::-webkit-scrollbar {
+  display: none;
+}
+
+.marketplace-agent-update-list.scroll-fade-top {
+  --marketplace-agent-update-fade-top: calc(var(--crewbot-space-1) * 6);
+}
+
+.marketplace-agent-update-list.scroll-fade-bottom {
+  --marketplace-agent-update-fade-bottom: calc(var(--crewbot-space-1) * 6);
+}
+
+.marketplace-agent-update-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+}
+
+.marketplace-agent-update-row + .marketplace-agent-update-row {
+  border-top: 1px solid var(--crewbot-border);
+}
+
+.marketplace-agent-update-text {
+  display: grid;
+  min-width: 0;
+}
+
+.marketplace-agent-update-name {
+  overflow: hidden;
+  color: var(--crewbot-text-secondary);
+  font-weight: var(--crewbot-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-agent-update-state {
+  color: var(--crewbot-text-dim);
+  font-size: var(--crewbot-text-sm);
+}
+
+.marketplace-agent-update-row[data-replace] .marketplace-agent-update-state {
+  color: var(--crewbot-danger-text);
+}
+
+/* Keep or Replace for one skill: the look of the window's sliding tabs, as a radio group. */
+.marketplace-agent-update-choice {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-tabs-bar-bg);
+  box-shadow: inset 0 0 0 1px var(--crewbot-border);
+  padding: 3px;
+}
+
+.marketplace-agent-update-option {
+  display: grid;
+}
+
+.marketplace-agent-update-option-label {
+  display: inline-flex;
+  height: var(--crewbot-control-sm);
+  align-items: center;
+  border-radius: var(--crewbot-radius-sm);
+  padding: 0 var(--crewbot-space-3);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--crewbot-duration-fast) ease,
+    color var(--crewbot-duration-fast) ease;
+}
+
+.marketplace-agent-update-option-label:hover,
+.marketplace-agent-update-option[data-checked] .marketplace-agent-update-option-label {
+  color: var(--crewbot-text-primary);
+}
+
+.marketplace-agent-update-option[data-checked] .marketplace-agent-update-option-label {
+  background: var(--crewbot-tabs-pill-bg);
+}
+
+.marketplace-agent-update-option:has(input:focus-visible) .marketplace-agent-update-option-label {
+  outline: var(--crewbot-focus-outline);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Replace loses the user's files, so the chosen Replace wears the danger color. */
+.marketplace-agent-update-option[data-choice="replace"][data-checked] .marketplace-agent-update-option-label {
+  color: var(--crewbot-danger-text);
+}
+
+.marketplace-agent-update-others {
+  margin: var(--crewbot-space-2) 0 0;
+  color: var(--crewbot-text-dim);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* ---------- Discover Redesign: TopBar, Tip Banner, 3-Column Compact Grid ---------- */
+
+.marketplace-skill-page .integration-detail-name {
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.marketplace-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  margin-bottom: var(--crewbot-space-6);
+}
+
+.marketplace-topbar-title {
+  margin: 0;
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+  color: var(--crewbot-text-primary);
+  outline: none;
+}
+
+.marketplace-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  flex-wrap: wrap;
+}
+
+.marketplace-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  flex-wrap: wrap;
+}
+
+.marketplace-scope-tabs {
+  flex-shrink: 0;
+  min-height: var(--crewbot-control-lg);
+}
+
+.marketplace-scope-tabs .ui-sliding-tabs-trigger {
+  height: calc(var(--crewbot-control-lg) - 2 * var(--sliding-tabs-inset));
+}
+
+.marketplace-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-left: auto;
+}
+
+.marketplace-top-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  width: min(272px, 100%);
+  padding: 0 var(--crewbot-space-3);
+  height: var(--crewbot-control-lg);
+  border-radius: var(--crewbot-radius-md);
+  border: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-top-search:focus-within {
+  border-color: var(--crewbot-border-focus);
+}
+
+.skills-marketplace .marketplace-top-search > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex-shrink: 0;
+}
+
+.marketplace-top-search .ui-input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+  height: calc(var(--crewbot-control-lg) - 2px);
+  font-size: var(--crewbot-text-md);
+}
+
+.marketplace-top-search .ui-input:focus {
+  box-shadow: none;
+}
+
+.ui-button.marketplace-topbar-icon-btn {
+  width: var(--crewbot-control-lg);
+  height: var(--crewbot-control-lg);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-secondary);
+}
+
+.ui-button.marketplace-topbar-icon-btn:hover:not(:disabled) {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-primary);
+}
+
+.ui-button.marketplace-topbar-icon-btn[data-filtered] {
+  border-color: var(--crewbot-border-strong);
+  color: var(--crewbot-text-primary);
+  background: var(--crewbot-bg-field);
+}
+
+.ui-button.marketplace-top-add {
+  height: var(--crewbot-control-lg);
+  padding-inline: var(--crewbot-space-3);
+  gap: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+/* Dismissible Tip Banner */
+.marketplace-tip-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--crewbot-radius-card);
+  border: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-field);
+}
+
+.marketplace-tip-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.marketplace-tip-title {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+  color: var(--crewbot-text-primary);
+}
+
+.marketplace-tip-description {
+  margin: 0;
+  font-size: var(--crewbot-text-md);
+  line-height: 1.5;
+  color: var(--crewbot-text-secondary);
+}
+
+.marketplace-tip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.marketplace-tip-dismiss {
+  color: var(--crewbot-text-muted);
+}
+
+/* Discover Section Headers */
+.marketplace-discover-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.marketplace-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marketplace-section-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-heading);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-heading);
+  color: var(--crewbot-text-primary);
+}
+
+.marketplace-section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.marketplace-see-all {
+  gap: 4px;
+  color: var(--crewbot-text-secondary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.skills-marketplace .marketplace-see-all > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 3-Column Flat Cards */
+.marketplace-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.marketplace-compact-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-4);
+  min-width: 0;
+  border-radius: var(--crewbot-radius-card);
+  border: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-card);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-compact-card:hover {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-card);
+}
+
+.marketplace-compact-card:focus-within {
+  border-color: var(--crewbot-border-strong);
+}
+
+.marketplace-compact-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--crewbot-text-secondary);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.marketplace-compact-body {
+  min-width: 0;
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+}
+
+.marketplace-compact-heading {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.marketplace-compact-title {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-lg);
+  color: var(--crewbot-text-primary);
+}
+
+.marketplace-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-success-soft);
+  color: var(--crewbot-success-text);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+  white-space: nowrap;
+}
+
+.marketplace-pack-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+  background: var(--crewbot-bg-field);
+  border: 1px solid var(--crewbot-border-subtle);
+  color: var(--crewbot-text-secondary);
+}
+
+.marketplace-compact-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  margin-top: auto;
+  padding-top: var(--crewbot-space-2);
+}
+
+.marketplace-compact-actions {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  margin-left: auto;
+}
+
+.marketplace-compact-try-btn {
+  height: var(--crewbot-control-sm);
+  padding-inline: var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-pill);
+  border: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.marketplace-compact-try-btn:hover:not(:disabled) {
+  background: var(--crewbot-bg-field);
+}
+
+.marketplace-compact-plus-btn,
+.marketplace-compact-added-btn {
+  width: var(--crewbot-control-sm);
+  height: var(--crewbot-control-sm);
+  padding: 0;
+  border-radius: var(--crewbot-radius-sm);
+  border: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-card);
+}
+
+.marketplace-compact-desc {
+  margin: 0;
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  color: var(--crewbot-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.marketplace-compact-meta {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  color: var(--crewbot-text-muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.marketplace-empty-box {
+  padding: 20px 22px;
+  border-radius: var(--crewbot-radius-card);
+  border: 1px solid var(--crewbot-border);
+  background: var(--crewbot-bg-field);
+}
+
+@media (max-width: 720px) {
+  .skills-marketplace {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .marketplace-topbar-title {
+    display: block;
+  }
+
+  .skills-marketplace-body {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .marketplace-topbar-right {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .marketplace-top-search {
+    flex: 1;
+    width: auto;
+    max-width: none;
+  }
+
+  .marketplace-tip-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Filter chips over a Discover page. */
+.marketplace-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.marketplace-filter-chip.ui-button {
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  padding-inline: 14px;
+}
+
+.marketplace-filter-chip.ui-button[aria-pressed="true"] {
+  border-color: var(--crewbot-primary-btn-bg);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+}
+
+.marketplace-cover-card,
+.marketplace-tile-card {
+  background: var(--crewbot-bg-card);
+  border-color: var(--crewbot-border);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-cover-card:hover,
+.marketplace-tile-card:hover {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-card);
+}
+
+/* Skills: exact 44×44 borderless slot so SkillMark fills cleanly without clipping. */
+.marketplace-cover-card .marketplace-compact-icon {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-md);
+}
+
+.marketplace-cover-card .marketplace-skill-mark {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* Connectors: unified horizontal card layout matching Skills with 44×44 logo slot and footer actions. */
+.marketplace-tile-card .marketplace-compact-icon {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: var(--crewbot-radius-md);
+  overflow: visible;
+}
+
+.marketplace-tile-card .marketplace-compact-icon > .integration-logo-tile {
+  --integration-tile: 100%;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: inherit;
+}
+
+.marketplace-tile-card .marketplace-compact-actions .ui-button {
+  height: var(--crewbot-control-sm);
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.marketplace-tile-card .marketplace-compact-actions .ui-button:hover:not(:disabled) {
+  background: var(--crewbot-bg-field);
+}
+
+/* Agents: dedicated 2-column (3-column on wide screens) card with live BloubBot stage and clear hierarchy. */
+.marketplace-agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--crewbot-space-3);
+}
+
+.marketplace-agent-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+  padding: var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-agent-card:hover,
+.marketplace-agent-card:focus-within {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-card);
+}
+
+.marketplace-agent-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.marketplace-agent-card-stage {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--crewbot-radius-xl);
+  border: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-field);
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.marketplace-agent-card-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  pointer-events: none;
+}
+
+.marketplace-agent-card-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.marketplace-agent-card-name {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-xl);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-agent-card-category {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-pill);
+  border: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.marketplace-agent-card-actions {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.marketplace-agent-card-desc {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-lg);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2lh;
+  pointer-events: none;
+}
+
+/* ---------- MK-2 Showcase: Starred Carousel + Side Promo Cards ---------- */
+
+.marketplace-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--crewbot-space-4);
+  align-items: stretch;
+}
+
+.marketplace-showcase[data-solo="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.marketplace-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.marketplace-carousel-slide {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--crewbot-space-6);
+  align-items: center;
+  min-height: 256px;
+  padding: var(--crewbot-space-8);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-field);
+  overflow: hidden;
+}
+
+.marketplace-carousel-slide[data-tone="0"] {
+  background: linear-gradient(135deg, var(--crewbot-success-soft), var(--crewbot-bg-field)), var(--crewbot-bg-card);
+}
+
+.marketplace-carousel-slide[data-tone="1"] {
+  background: linear-gradient(135deg, var(--crewbot-bg-selected), var(--crewbot-bg-field)), var(--crewbot-bg-card);
+}
+
+.marketplace-carousel-slide[data-tone="2"] {
+  background: var(--crewbot-bg-field);
+}
+
+.marketplace-carousel-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--crewbot-space-3);
+  min-width: 0;
+}
+
+.marketplace-carousel-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-2-5);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.marketplace-carousel-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+}
+
+.marketplace-carousel-desc {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.marketplace-carousel-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-top: var(--crewbot-space-1);
+}
+
+.ui-button.marketplace-carousel-cta {
+  height: var(--crewbot-control-lg);
+  padding-inline: var(--crewbot-space-4);
+  border-radius: var(--crewbot-radius-md);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.marketplace-carousel-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 176px;
+}
+
+.marketplace-carousel-art {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-card);
+  box-shadow: var(--crewbot-shadow-menu);
+  overflow: hidden;
+}
+
+.marketplace-carousel-art .marketplace-skill-mark {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--crewbot-radius-lg);
+}
+
+.marketplace-carousel-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  max-width: 160px;
+  padding: var(--crewbot-space-1) var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  box-shadow: var(--crewbot-shadow-menu);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.marketplace-carousel-chip-creator {
+  top: var(--crewbot-space-2);
+  inset-inline-end: var(--crewbot-space-1);
+}
+
+.marketplace-carousel-chip-stars {
+  bottom: var(--crewbot-space-2);
+  inset-inline-start: var(--crewbot-space-1);
+}
+
+.marketplace-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+}
+
+.marketplace-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.ui-button.marketplace-carousel-dot {
+  min-width: 0;
+  width: var(--crewbot-space-2);
+  height: var(--crewbot-space-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-border-strong);
+  cursor: pointer;
+}
+
+.ui-button.marketplace-carousel-dot:hover:not(:disabled) {
+  background: var(--crewbot-text-secondary);
+}
+
+.ui-button.marketplace-carousel-dot[aria-current="true"] {
+  width: var(--crewbot-space-6);
+  background: var(--crewbot-text-primary);
+}
+
+.marketplace-carousel-arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.ui-button.marketplace-carousel-arrow {
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  border-radius: var(--crewbot-radius-pill);
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+}
+
+.ui-button.marketplace-carousel-arrow:hover:not(:disabled) {
+  border-color: var(--crewbot-border-strong);
+  background: var(--crewbot-bg-field);
+}
+
+.marketplace-promo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  min-width: 0;
+}
+
+.marketplace-promo-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-6);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-xl);
+  background: var(--crewbot-bg-field);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-promo-card:hover,
+.marketplace-promo-card:focus-within {
+  border-color: var(--crewbot-border-strong);
+}
+
+.marketplace-promo-eyebrow {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-sm);
+  pointer-events: none;
+}
+
+.marketplace-promo-eyebrow[data-tone="guide"] {
+  color: var(--crewbot-success-text);
+}
+
+.marketplace-promo-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-heading);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-heading);
+  pointer-events: none;
+}
+
+.marketplace-promo-desc {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  pointer-events: none;
+}
+
+.marketplace-promo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  margin-top: var(--crewbot-space-1);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  pointer-events: none;
+}
+
+.marketplace-promo-card:hover .marketplace-promo-link > span {
+  text-decoration: underline;
+}
+
+.skills-marketplace .marketplace-promo-link > svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+/* ---------- MK-3 Star Leaderboard TOP 5, For You 2x2, and Browse by Scenario ---------- */
+
+.marketplace-featured-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+  gap: var(--crewbot-space-4);
+  align-items: stretch;
+}
+
+.marketplace-featured-split[data-solo="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.marketplace-rank-section,
+.marketplace-foryou-section {
+  min-width: 0;
+}
+
+.marketplace-rank-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  overflow: hidden;
+}
+
+.marketplace-rank-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  flex: 1;
+  min-width: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  transition: background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-rank-row + .marketplace-rank-row {
+  border-top: 1px solid var(--crewbot-border-subtle);
+}
+
+.marketplace-rank-row:hover,
+.marketplace-rank-row:focus-within {
+  background: var(--crewbot-bg-field);
+}
+
+.marketplace-rank-num {
+  flex: none;
+  width: 24px;
+  text-align: center;
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-2xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: 1;
+  color: var(--crewbot-text-muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.marketplace-rank-num[data-top="true"] {
+  color: var(--crewbot-info-fg);
+}
+
+.marketplace-rank-icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--crewbot-radius-md);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.marketplace-rank-icon .marketplace-skill-mark {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.marketplace-rank-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+  pointer-events: none;
+}
+
+.marketplace-rank-name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.marketplace-rank-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-md);
+}
+
+.marketplace-rank-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.marketplace-rank-action {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+
+.marketplace-foryou-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--crewbot-space-3);
+  flex: 1;
+}
+
+.marketplace-foryou-grid .marketplace-compact-card {
+  gap: var(--crewbot-space-2-5);
+  padding: var(--crewbot-space-3);
+}
+
+.marketplace-foryou-grid .marketplace-compact-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.marketplace-scenarios-section {
+  min-width: 0;
+}
+
+.marketplace-scenarios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--crewbot-space-3);
+}
+
+.marketplace-scenario-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--crewbot-space-2);
+  min-width: 0;
+  padding: var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-field);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.marketplace-scenario-card:hover,
+.marketplace-scenario-card:focus-within,
+.marketplace-scenario-card[data-active="true"] {
+  border-color: var(--crewbot-border-strong);
+}
+
+.marketplace-scenario-card[data-active="true"] {
+  background: var(--crewbot-bg-selected);
+}
+
+.marketplace-scenario-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--crewbot-radius-md);
+  border: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-primary);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.skills-marketplace .marketplace-scenario-icon > svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.marketplace-scenario-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-lg);
+  pointer-events: none;
+}
+
+.marketplace-scenario-desc {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+  pointer-events: none;
+}
+
+.marketplace-agent-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  margin-top: auto;
+  padding-top: var(--crewbot-space-2-5);
+  border-top: 1px solid var(--crewbot-border-subtle);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.marketplace-agent-card-by {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marketplace-agent-card-stats {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---------- MK-4 Motion (Design Plan §4) & Responsive Layout (< 920px / 390px) ---------- */
+
+@keyframes marketplace-slide-enter-next {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marketplace-slide-enter-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketplace-carousel-slide[data-dir="next"] {
+    animation: marketplace-slide-enter-next var(--crewbot-duration-playful) var(--crewbot-ease-standard);
+  }
+
+  .marketplace-carousel-slide[data-dir="prev"] {
+    animation: marketplace-slide-enter-prev var(--crewbot-duration-playful) var(--crewbot-ease-standard);
+  }
+
+  .ui-button.marketplace-carousel-dot {
+    transition:
+      width var(--crewbot-duration-normal) var(--crewbot-ease-standard),
+      background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+  }
+
+  .marketplace-compact-icon,
+  .marketplace-rank-icon,
+  .marketplace-scenario-icon {
+    transition: transform var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+  }
+
+  .marketplace-compact-card:hover .marketplace-compact-icon,
+  .marketplace-rank-row:hover .marketplace-rank-icon,
+  .marketplace-scenario-card:hover .marketplace-scenario-icon {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketplace-carousel-slide,
+  .ui-button.marketplace-carousel-dot,
+  .marketplace-compact-card,
+  .marketplace-compact-icon,
+  .marketplace-promo-card,
+  .marketplace-rank-row,
+  .marketplace-rank-icon,
+  .marketplace-scenario-card,
+  .marketplace-scenario-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .marketplace-showcase,
+  .marketplace-featured-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marketplace-compact-grid,
+  .marketplace-scenarios-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-marketplace {
+    --marketplace-inset: var(--crewbot-space-4);
+  }
+
+  .marketplace-topbar-row {
+    gap: var(--crewbot-space-2);
+  }
+
+  .marketplace-topbar-left {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .marketplace-scope-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .marketplace-topbar-right {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .marketplace-top-search {
+    flex: 1 1 180px;
+    width: auto;
+    max-width: none;
+  }
+
+  .marketplace-carousel-slide {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: var(--crewbot-space-4);
+    gap: var(--crewbot-space-4);
+  }
+
+  .marketplace-carousel-title {
+    font-size: var(--crewbot-text-3xl);
+    line-height: var(--crewbot-leading-3xl);
+  }
+
+  .marketplace-carousel-visual {
+    min-height: 136px;
+  }
+
+  .marketplace-promo-card {
+    padding: var(--crewbot-space-4);
+  }
+
+  .marketplace-foryou-grid,
+  .marketplace-compact-grid,
+  .marketplace-scenarios-grid,
+  .marketplace-agent-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .marketplace-rank-row {
+    padding: var(--crewbot-space-2-5) var(--crewbot-space-3);
+    gap: var(--crewbot-space-2-5);
+  }
+
+  .marketplace-compact-card {
+    padding: var(--crewbot-space-3);
+  }
+}

@@ -1,0 +1,132 @@
+/*
+ * G1 Startup & workspace transition screen + G3 Non-blocking offline/reconnecting top bar.
+ */
+
+.app-loading {
+  position: absolute;
+  z-index: var(--crewbot-layer-dialog);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--crewbot-bg-canvas);
+  -webkit-app-region: drag;
+}
+
+.app-loading-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-4);
+}
+
+.app-loading-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  color: var(--crewbot-text-primary);
+}
+
+.app-loading-status {
+  min-height: var(--crewbot-leading-lg);
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-lg);
+  line-height: var(--crewbot-leading-lg);
+  text-align: center;
+}
+
+.app-loading:not([data-phase="loading"]) {
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+
+/* G3 non-blocking top bar for reconnecting / offline states. */
+.server-connection-notice {
+  min-height: var(--crewbot-control-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-4);
+  background: var(--crewbot-bg-field);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.server-connection-notice-copy {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--crewbot-space-2);
+}
+
+.server-connection-notice p {
+  margin: 0;
+}
+
+.server-connection-detail {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.server-connection-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  -webkit-app-region: no-drag;
+}
+
+.server-connection-toast-host {
+  width: var(--width);
+}
+
+.server-connection-toast {
+  position: relative;
+  display: grid;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-4) var(--crewbot-space-4) var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--crewbot-border);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.server-connection-toast-title {
+  padding-right: var(--crewbot-space-1);
+  font-weight: var(--crewbot-weight-semibold);
+  text-wrap: balance;
+}
+
+.server-connection-toast-body {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+
+.server-connection-toast-actions {
+  margin-top: var(--crewbot-space-1);
+}
+
+.server-connection-content {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.server-connection-content[hidden] {
+  display: none;
+}

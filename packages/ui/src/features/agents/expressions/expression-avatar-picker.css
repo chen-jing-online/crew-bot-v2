@@ -1,0 +1,44 @@
+.expression-avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(48px, 1fr));
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.expression-avatar-choice {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-width: 48px;
+  min-height: 48px;
+  aspect-ratio: 1;
+  padding: var(--crewbot-space-0-5);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-primary);
+  transition: background-color var(--crewbot-duration-hover) var(--crewbot-ease-standard);
+}
+
+.ui-button.expression-avatar-choice:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-hover);
+}
+
+.ui-button.expression-avatar-selected,
+.ui-button.expression-avatar-selected:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-bg-selected);
+  box-shadow: none;
+}
+
+.expression-avatar-picker-glyph.expression-avatar {
+  width: 48px;
+  height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expression-avatar-choice {
+    transition: none;
+  }
+}

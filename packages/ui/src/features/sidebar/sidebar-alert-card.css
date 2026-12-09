@@ -1,0 +1,80 @@
+/* Quiet surface alert cards placed at the bottom of the expanded page drawer above the server row. */
+.sidebar-mobile-app {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+  margin: 0;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-card);
+  padding: 10px 12px;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.sidebar-alert-header,
+.sidebar-mobile-app-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.sidebar-alert-header > strong,
+.sidebar-mobile-app-header > strong {
+  overflow: hidden;
+  font-weight: var(--crewbot-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-mobile-app-icon {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  color: var(--crewbot-text-secondary);
+}
+
+.sidebar-mobile-app-dismiss {
+  margin-inline-end: calc(var(--crewbot-space-1) * -1);
+  color: var(--crewbot-text-secondary);
+}
+
+.sidebar-mobile-app-body {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+}
+
+.sidebar-alert-one-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-mobile-app > .ui-button {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-community-actions {
+  display: flex;
+  gap: var(--crewbot-space-1-5);
+}
+
+.sidebar-community-actions > .ui-button:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sidebar-community-mark {
+  flex: 0 0 auto;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.sidebar-storage[data-level="full"] {
+  border-color: var(--crewbot-danger-border);
+}

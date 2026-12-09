@@ -1,0 +1,1442 @@
+/* Routine calendar: unified Claude-style Schedule view + Scheduled tasks list. */
+.routine-planner {
+  container-type: inline-size;
+  display: grid;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  min-width: 0;
+  gap: var(--crewbot-space-4);
+  color: var(--crewbot-text-primary);
+}
+
+.routine-planner-header {
+  display: grid;
+  gap: var(--crewbot-space-4);
+}
+
+.routine-planner-title {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2) var(--crewbot-space-4);
+}
+
+section.routine-planner[data-frame="window"] > .routine-planner-header > header.routine-planner-title.page-header {
+  height: auto;
+  min-height: var(--left-header-height, 38px);
+  margin-inline-start: 0;
+  align-items: baseline;
+  padding-block: var(--crewbot-space-6) 0;
+  padding-inline: var(--crewbot-space-6);
+}
+
+.routine-planner-main-title,
+.routine-planner-title .page-header-title,
+section.routine-planner .routine-planner-header > .routine-planner-title.page-header .page-header-title {
+  margin: 0;
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+  color: var(--crewbot-text-primary);
+  outline: none;
+}
+
+.routine-planner-title p,
+.routine-planner-note {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+/* Three columns: the sections start, the range sits in the middle, the view and New end. The side
+ * columns share the rest equally, so the range stays centred whatever the labels' lengths. */
+.routine-planner-toolbar {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--crewbot-space-3);
+}
+
+.routine-planner-sections {
+  display: flex;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.routine-planner-nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.routine-planner-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+}
+
+.routine-planner-range {
+  margin: 0;
+  padding-inline: var(--crewbot-space-1);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.routine-planner-clock-change {
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-selected);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-3);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* Two columns: the calendar takes the width, the side column is 320px. A narrow page stacks them
+ * (the container query at the end). */
+.routine-planner-body {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: var(--crewbot-space-4);
+}
+
+/* `clip`, not `hidden`: a `hidden` box is a scroll container. In the fixed-height page of the app
+ * window its grid row then shrinks to nothing and the box paints over the column below it, and the
+ * weekday row cannot stick to the top of the page's scroller. */
+.routine-planner-grid {
+  display: grid;
+  min-width: 0;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  overflow: clip;
+}
+
+/* The weekday names stay at the top while the month scrolls under them. */
+.routine-planner-weekdays {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-card);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-planner-weekdays > * {
+  padding: var(--crewbot-space-2) var(--crewbot-space-3);
+  text-align: start;
+}
+
+/* Each day cell collapses cleanly inside the 1px grid. */
+.routine-planner-week {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-planner-day {
+  display: grid;
+  min-width: 0;
+  min-height: 7.5rem;
+  align-content: start;
+  gap: var(--crewbot-space-1-5);
+  border-inline-end: 1px solid var(--crewbot-border-subtle);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-2);
+}
+
+.routine-planner-day:nth-child(7n) {
+  border-inline-end: 0;
+}
+
+.routine-planner-day:nth-last-child(-n + 7) {
+  border-bottom: 0;
+}
+
+.routine-planner-day[data-past] {
+  background: var(--crewbot-bg-card);
+}
+
+.routine-planner-day-heading {
+  margin: 0;
+}
+
+.routine-planner-day-button.ui-button {
+  width: auto;
+  height: auto;
+  min-height: 24px;
+  padding: 0;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+}
+
+.routine-planner-day-button.ui-button:hover:not(:disabled) {
+  background: transparent;
+}
+
+.routine-planner-day-button strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: var(--crewbot-space-1);
+  border-radius: var(--crewbot-radius-pill);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-planner-day[aria-current="date"] .routine-planner-day-button strong {
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.routine-planner-runs,
+.routine-planner-entries {
+  display: grid;
+  min-width: 0;
+  gap: var(--crewbot-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-planner-status {
+  display: grid;
+  width: var(--crewbot-space-3);
+  height: var(--crewbot-space-3);
+  place-items: center;
+}
+
+.routine-planner-status > svg {
+  width: var(--crewbot-space-3);
+  height: var(--crewbot-space-3);
+  stroke-width: 2;
+}
+
+.routine-planner-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--crewbot-radius-pill);
+  background: currentColor;
+}
+
+.routine-planner-status[data-status="paused"] {
+  color: var(--crewbot-text-muted);
+}
+
+.routine-planner-status[data-status="failed"] {
+  color: var(--crewbot-danger-text);
+}
+
+.routine-planner-status[data-status="completed"] {
+  color: var(--crewbot-text-primary);
+}
+
+.routine-planner-avatars {
+  display: flex;
+}
+
+.routine-planner-avatar.agent-avatar {
+  width: var(--crewbot-space-4);
+  height: var(--crewbot-space-4);
+}
+
+.routine-planner-avatars .routine-planner-avatar + .routine-planner-avatar {
+  margin-inline-start: calc(var(--crewbot-space-1-5) * -1);
+}
+
+/* Routine colours (C-总则 exception, 2026-11-30): four chart colours by routine, the rest muted.
+ * `--routine-color` is the bar, the badge, the squares and the dot; chips and bars wash it to a soft fill. */
+:is(
+  .routine-planner-run,
+  .routine-bar,
+  .routine-bar-day,
+  .routine-today-pin,
+  .routine-week-days,
+  .routine-color-dot
+)[data-color="1"] {
+  --routine-color: var(--crewbot-chart-usage-1);
+}
+
+:is(
+  .routine-planner-run,
+  .routine-bar,
+  .routine-bar-day,
+  .routine-today-pin,
+  .routine-week-days,
+  .routine-color-dot
+)[data-color="2"] {
+  --routine-color: var(--crewbot-chart-usage-2);
+}
+
+:is(
+  .routine-planner-run,
+  .routine-bar,
+  .routine-bar-day,
+  .routine-today-pin,
+  .routine-week-days,
+  .routine-color-dot
+)[data-color="3"] {
+  --routine-color: var(--crewbot-chart-usage-3);
+}
+
+:is(
+  .routine-planner-run,
+  .routine-bar,
+  .routine-bar-day,
+  .routine-today-pin,
+  .routine-week-days,
+  .routine-color-dot
+)[data-color="4"] {
+  --routine-color: var(--crewbot-chart-heat-3);
+}
+
+:is(
+  .routine-planner-run,
+  .routine-bar,
+  .routine-bar-day,
+  .routine-today-pin,
+  .routine-week-days,
+  .routine-color-dot
+)[data-color="muted"] {
+  --routine-color: var(--crewbot-text-muted);
+}
+
+/* A run chip: a 3px colour bar, the time in muted figures and the routine name on one line. */
+.routine-planner-run.ui-button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: var(--crewbot-control-xs);
+  min-height: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-1-5);
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-sm);
+  background: color-mix(in srgb, var(--routine-color) 16%, transparent);
+  padding: 0 var(--crewbot-space-2) 0 var(--crewbot-space-3);
+  text-align: start;
+  font-size: var(--crewbot-text-sm);
+  white-space: nowrap;
+}
+
+.routine-planner-run.ui-button::before {
+  position: absolute;
+  inset-block: var(--crewbot-space-1-5);
+  inset-inline-start: var(--crewbot-space-1);
+  width: 3px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--routine-color);
+  content: "";
+}
+
+@media (hover: hover) {
+  .routine-planner-run.ui-button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--routine-color) 26%, transparent);
+  }
+}
+
+.routine-planner-run-time {
+  flex: none;
+  color: var(--crewbot-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-planner-run-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--crewbot-text-primary);
+  text-overflow: ellipsis;
+}
+
+.routine-planner-run-fail {
+  flex: none;
+  color: var(--crewbot-danger-text);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-planner-run[data-status="failed"] .routine-planner-run-name {
+  color: var(--crewbot-danger-text);
+}
+
+.routine-planner-run[data-status="completed"] .routine-planner-run-name {
+  color: var(--crewbot-text-secondary);
+}
+
+/* A paused routine keeps its place, dashed and faint, so the person sees what resuming brings back. */
+.routine-planner-run[data-status="paused"] {
+  border: 1px dashed var(--routine-color);
+  background: transparent;
+  opacity: 0.7;
+}
+
+.routine-planner-entry[data-status="paused"] {
+  opacity: 0.6;
+}
+
+.routine-planner-more.ui-button {
+  justify-self: start;
+  height: auto;
+  padding-inline: var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* The month: each day is a cell with its number at the top. Lines of repeating routines run along
+ * the bottom of a week row, so the cell keeps room for them. */
+.routine-planner[data-view="month"] .routine-planner-day {
+  position: relative;
+  min-height: 7rem;
+  gap: var(--crewbot-space-1);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-2) var(--crewbot-space-2);
+}
+
+.routine-planner[data-view="month"] .routine-planner-day-button > span {
+  display: none;
+}
+
+.routine-planner-day[data-weekend] {
+  background: var(--crewbot-bg-sidebar);
+}
+
+.routine-planner-day[data-outside] .routine-planner-day-button strong {
+  color: var(--crewbot-text-placeholder);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.routine-planner-day[data-outside] :is(.routine-planner-runs, .routine-bar, .routine-planner-more) {
+  opacity: 0.5;
+}
+
+/* The week: seven columns of 24 hours, in a box of its own height that scrolls. */
+.routine-planner-grid-week {
+  display: block;
+}
+
+.routine-week-scroll {
+  max-height: calc(var(--crewbot-space-1) * 160);
+  overflow-y: auto;
+}
+
+.routine-week-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.routine-week-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-2);
+  text-align: start;
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.routine-week-table thead th[data-weekend] {
+  background: var(--crewbot-bg-sidebar);
+}
+
+.routine-week-gutter {
+  width: calc(var(--crewbot-space-1) * 14);
+  padding: 0 var(--crewbot-space-2) 0 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  vertical-align: top;
+}
+
+.routine-week-day.ui-button {
+  height: auto;
+  min-height: 0;
+  gap: var(--crewbot-space-1);
+  padding: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.routine-week-day-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: var(--crewbot-space-1);
+  border-radius: var(--crewbot-radius-pill);
+  color: var(--crewbot-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-week-day[aria-current="date"] .routine-week-day-number {
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+}
+
+.routine-week-table tbody td {
+  position: relative;
+  height: calc(var(--crewbot-space-1) * 13);
+  border-inline-start: 1px solid var(--crewbot-border-subtle);
+  border-top: 1px solid var(--crewbot-border-subtle);
+  padding: var(--crewbot-space-1);
+  vertical-align: top;
+}
+
+.routine-week-table tbody td[data-weekend] {
+  background: var(--crewbot-bg-sidebar);
+}
+
+.routine-week-table tbody th.routine-week-gutter {
+  border-top: 1px solid var(--crewbot-border-subtle);
+  padding-top: var(--crewbot-space-1);
+}
+
+/* "Now" in today's column: a terracotta rule across the hour, at the minute. */
+.routine-now-line {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  height: 2px;
+  translate: 0 -50%;
+  background: var(--crewbot-chart-usage-bar);
+  pointer-events: none;
+}
+
+.routine-now-line::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(var(--crewbot-space-1) * -1);
+  width: var(--crewbot-space-2);
+  height: var(--crewbot-space-2);
+  translate: 0 -50%;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-chart-usage-bar);
+  content: "";
+}
+
+/* Scheduled tasks list tab */
+.routine-list-card {
+  display: grid;
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  overflow: hidden;
+}
+
+.routine-list-row.ui-button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-3);
+  border-radius: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  text-align: start;
+}
+
+.routine-list-row + .routine-list-row {
+  border-top: 1px solid var(--crewbot-border-subtle);
+}
+
+.routine-list-copy {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.routine-list-name {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-list-schedule {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.routine-side,
+.routine-planner-day-view {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: var(--crewbot-space-2);
+}
+
+/* The side column stays in view while the month scrolls beside it. */
+.routine-side {
+  position: sticky;
+  top: 0;
+  gap: var(--crewbot-space-3);
+}
+
+.routine-planner-hour h3 {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-planner-hour {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--crewbot-space-2);
+  border-top: 1px solid var(--crewbot-border-subtle);
+  padding-top: var(--crewbot-space-2);
+}
+
+.routine-planner-hour h3 {
+  padding-top: var(--crewbot-space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-planner-entry {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+}
+
+.routine-planner-entry-main.ui-button {
+  display: flex;
+  min-width: 0;
+  height: auto;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-md);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-2);
+  text-align: start;
+}
+
+.routine-planner-entry-text {
+  display: grid;
+  min-width: 0;
+}
+
+.routine-planner-entry-name,
+.routine-planner-entry-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routine-planner-entry-name {
+  font-size: var(--crewbot-text-md);
+}
+
+.routine-planner-entry-meta {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+}
+
+.routine-planner-entry[data-status="failed"] .routine-planner-entry-meta {
+  color: var(--crewbot-danger-text);
+}
+
+.routine-planner-entry-agents {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.routine-planner-agent .routine-planner-avatar.agent-avatar {
+  width: var(--crewbot-control-xs);
+  height: var(--crewbot-control-xs);
+}
+
+/* G8 linear-icon empty state */
+.routine-planner-empty {
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
+  padding: var(--crewbot-space-8) var(--crewbot-space-6);
+}
+
+.routine-planner-empty-pitch {
+  display: grid;
+  max-width: 28rem;
+  justify-items: center;
+  gap: var(--crewbot-space-3);
+  text-align: center;
+}
+
+.routine-planner-empty-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--crewbot-text-muted);
+}
+
+.routine-planner-empty-title {
+  margin: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-planner-empty-lines {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: 1.5;
+}
+
+.routine-planner-empty-action.ui-button {
+  margin-top: var(--crewbot-space-2);
+}
+
+.routine-planner-empty-menu {
+  min-width: 14rem;
+  max-height: min(520px, calc(100dvh - 16px), var(--kb-popper-content-available-height, 520px));
+  overflow-y: auto;
+}
+
+.routine-planner-skeleton-heading {
+  height: var(--crewbot-control-xs);
+}
+
+.routine-planner-skeleton-run {
+  height: var(--crewbot-control-md);
+}
+
+@container (max-width: 920px) {
+  /* The side column moves below the calendar. */
+  .routine-planner-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .routine-side {
+    position: static;
+  }
+
+  .routine-planner-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .routine-planner-day {
+    min-height: 0;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: start;
+    border-inline-end: 0;
+  }
+
+  .routine-planner-day > :not(.routine-planner-day-heading) {
+    grid-column: 2;
+  }
+
+  .routine-planner-loading .routine-planner-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .routine-planner-loading .routine-planner-day > * {
+    grid-column: 1;
+  }
+
+  .routine-planner-weekdays,
+  .routine-planner-day[data-outside] {
+    display: none;
+  }
+
+  .routine-planner[data-view="month"] .routine-planner-day {
+    min-height: 0;
+  }
+
+  .routine-planner[data-view="month"] .routine-planner-day-button > span {
+    display: inline;
+  }
+}
+
+:dir(rtl) .routine-planner-nav :is(svg[class~="lucide-chevron-left"], svg[class~="lucide-chevron-right"]) {
+  transform: scaleX(-1);
+}
+
+/* A narrow toolbar wraps: the sections and the actions share the first line, the range goes below. */
+@container (max-width: 640px) {
+  .routine-planner-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .routine-planner-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Every six hours is enough on a narrow line. */
+  .routine-today-tick:nth-child(even of .routine-today-tick) {
+    visibility: hidden;
+  }
+}
+
+/* "Now" in today's day view: an accent-blue rule with the time, before the first hour still to come. */
+.routine-day-now {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin: 0;
+  color: var(--crewbot-info-fg);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-day-now::after {
+  flex: 1;
+  height: 2px;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-chart-usage-bar);
+  content: "";
+}
+
+/* The left column: today's line above the calendar. */
+.routine-planner-main {
+  display: grid;
+  min-width: 0;
+  gap: var(--crewbot-space-3);
+}
+
+/* Today: one line from 00:00 to 24:00. */
+.routine-today {
+  display: grid;
+  gap: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4) var(--crewbot-space-3);
+}
+
+.routine-today-head {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--crewbot-space-1) var(--crewbot-space-3);
+}
+
+.routine-today-head h3 {
+  margin: 0;
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.routine-today-head p {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-today-track {
+  position: relative;
+  height: calc(var(--crewbot-space-1) * 13);
+  margin-inline: var(--crewbot-space-3);
+}
+
+.routine-today-axis,
+.routine-today-past {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(var(--crewbot-space-1) * 7);
+  border-radius: var(--crewbot-radius-pill);
+}
+
+.routine-today-axis {
+  inset-inline-end: 0;
+  height: 1px;
+  background: var(--crewbot-border-strong);
+}
+
+.routine-today-past {
+  height: 3px;
+  translate: 0 -1px;
+  background: var(--crewbot-border-strong);
+}
+
+.routine-today-tick {
+  position: absolute;
+  top: calc(var(--crewbot-space-1) * 9);
+  translate: -50% 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.routine-today-pins {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-today-pins > li {
+  position: absolute;
+  top: calc(var(--crewbot-space-1) * 7);
+  translate: -50% -50%;
+}
+
+/* A run on today's line: its routine's first letter in a round badge of the routine colour. Done is
+ * filled, to come is a ring, failed takes the danger colour. */
+.routine-today-pin.ui-button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  place-items: center;
+  border: 2px solid var(--routine-color);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-card);
+  padding: 0;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: 1;
+}
+
+.routine-today-pin[data-status="completed"].ui-button {
+  border-color: var(--crewbot-bg-card);
+  background: color-mix(in srgb, var(--routine-color) 22%, var(--crewbot-bg-card));
+}
+
+.routine-today-pin[data-status="failed"].ui-button {
+  border-color: var(--crewbot-danger);
+  background: var(--crewbot-danger-soft);
+  color: var(--crewbot-danger-text);
+}
+
+.routine-today-pin[data-status="paused"].ui-button {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* Now on today's line: an accent-blue rule with the time beside it. */
+.routine-today-now {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--crewbot-space-1) * 4);
+  width: 2px;
+  translate: -50% 0;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-chart-usage-bar);
+  pointer-events: none;
+}
+
+.routine-today-now-label {
+  position: absolute;
+  top: calc(var(--crewbot-space-1) * -1);
+  inset-inline-start: var(--crewbot-space-1-5);
+  color: var(--crewbot-info-fg);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The colour of a routine in the list of scheduled tasks. */
+.routine-color-dot {
+  flex: none;
+  width: var(--crewbot-space-2);
+  height: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--routine-color);
+}
+
+.routine-list-next {
+  flex: none;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A chip never grows past its day: the name ends in an ellipsis instead. */
+.routine-planner-runs > li {
+  min-width: 0;
+}
+
+.routine-planner-run.ui-button {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Motion, as on the usage page, only for people who have not asked for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Today's runs come in one after another; the "now" rule glides to the new minute. */
+  .routine-today-pin.ui-button {
+    animation: routine-pin-in var(--crewbot-duration-slow) var(--crewbot-ease-out) both;
+  }
+
+  .routine-today-pins > li:nth-child(2) .routine-today-pin {
+    animation-delay: calc(var(--crewbot-duration-fast) / 2);
+  }
+
+  .routine-today-pins > li:nth-child(3) .routine-today-pin {
+    animation-delay: var(--crewbot-duration-fast);
+  }
+
+  .routine-today-pins > li:nth-child(4) .routine-today-pin {
+    animation-delay: calc(var(--crewbot-duration-fast) * 1.5);
+  }
+
+  .routine-today-pins > li:nth-child(n + 5) .routine-today-pin {
+    animation-delay: calc(var(--crewbot-duration-fast) * 2);
+  }
+
+  .routine-today-now,
+  .routine-today-past {
+    transition:
+      inset-inline-start var(--crewbot-duration-playful) var(--crewbot-ease-out),
+      width var(--crewbot-duration-playful) var(--crewbot-ease-out);
+  }
+
+  /* A new month or week slides in from the side the person stepped to. */
+  .routine-planner-grid[data-slide="next"] {
+    animation: routine-slide-next var(--crewbot-duration-overlay) var(--crewbot-ease-out) both;
+  }
+
+  .routine-planner-grid[data-slide="previous"] {
+    animation: routine-slide-previous var(--crewbot-duration-overlay) var(--crewbot-ease-out) both;
+  }
+}
+
+@keyframes routine-pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes routine-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(var(--crewbot-space-6));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes routine-slide-previous {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--crewbot-space-6) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A narrow day lists its repeating routines first, under the date, then its other runs. */
+@container (max-width: 920px) {
+  .routine-planner-day > .routine-planner-day-heading {
+    order: -2;
+  }
+}
+
+/* Bars of repeating routines. Each day of a week row holds one slot a bar row, so the bars line up.
+ * A bar starts in the first day of its run of days and reaches across the next ones: its width is
+ * that many days plus the 1px borders between them. It paints over the days it covers. */
+.routine-bar-slot {
+  position: relative;
+  height: var(--crewbot-control-xs);
+  min-width: 0;
+}
+
+.routine-bar.ui-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  display: flex;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-sm);
+  background: color-mix(in srgb, var(--routine-color) 16%, var(--crewbot-bg-card));
+  padding: 0 var(--crewbot-space-2);
+  font-size: var(--crewbot-text-sm);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .routine-bar.ui-button:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--routine-color) 26%, var(--crewbot-bg-card));
+  }
+}
+
+/* The text mixes the routine colour with the text colour, so a light colour still reads. */
+.routine-bar-name {
+  flex: none;
+  color: color-mix(in srgb, var(--routine-color) 65%, var(--crewbot-text-primary));
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.routine-bar-schedule {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--routine-color) 65%, var(--crewbot-text-primary));
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* A paused routine: the bar keeps its place, dashed. */
+.routine-bar[data-status="paused"].ui-button {
+  border: 1px dashed var(--routine-color);
+  background: transparent;
+  opacity: 0.7;
+}
+
+/* A failed day: a mark in the danger colour on the bar at that day. */
+.routine-bar-fail {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: var(--crewbot-space-4);
+  height: var(--crewbot-space-4);
+  place-items: center;
+  translate: -50% -50%;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-danger);
+  color: var(--crewbot-bg-card);
+}
+
+.routine-bar-fail > svg {
+  width: var(--crewbot-space-3);
+  height: var(--crewbot-space-3);
+  stroke-width: 3;
+}
+
+/* The per-day row of a repeating routine is for a narrow page only. */
+.routine-bar-day.ui-button {
+  display: none;
+}
+
+@container (max-width: 920px) {
+  .routine-bar-slot {
+    display: none;
+  }
+
+  .routine-bar-day.ui-button {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: var(--crewbot-control-xs);
+    min-height: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--crewbot-space-1-5);
+    overflow: hidden;
+    border-radius: var(--crewbot-radius-sm);
+    background: color-mix(in srgb, var(--routine-color) 16%, transparent);
+    padding: 0 var(--crewbot-space-2) 0 var(--crewbot-space-3);
+    font-size: var(--crewbot-text-sm);
+    white-space: nowrap;
+  }
+
+  .routine-bar-day.ui-button::before {
+    position: absolute;
+    inset-block: var(--crewbot-space-1-5);
+    inset-inline-start: var(--crewbot-space-1);
+    width: 3px;
+    border-radius: var(--crewbot-radius-pill);
+    background: var(--routine-color);
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A bar unrolls from its first day, 60ms after the bar before it in the week. */
+  .routine-bar.ui-button {
+    animation: routine-bar-unroll var(--crewbot-duration-playful) var(--crewbot-ease-out) both;
+  }
+
+  .routine-planner-day:nth-child(7n + 2) .routine-bar.ui-button {
+    animation-delay: calc(var(--crewbot-duration-fast) / 2);
+  }
+
+  .routine-planner-day:nth-child(7n + 3) .routine-bar.ui-button {
+    animation-delay: var(--crewbot-duration-fast);
+  }
+
+  .routine-planner-day:nth-child(7n + 4) .routine-bar.ui-button {
+    animation-delay: calc(var(--crewbot-duration-fast) * 1.5);
+  }
+
+  .routine-planner-day:nth-child(7n + 5) .routine-bar.ui-button {
+    animation-delay: calc(var(--crewbot-duration-fast) * 2);
+  }
+
+  .routine-planner-day:nth-child(7n + 6) .routine-bar.ui-button {
+    animation-delay: calc(var(--crewbot-duration-fast) * 2.5);
+  }
+
+  .routine-planner-day:nth-child(7n) .routine-bar.ui-button {
+    animation-delay: calc(var(--crewbot-duration-fast) * 3);
+  }
+}
+
+@keyframes routine-bar-unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+:dir(rtl) .routine-bar.ui-button {
+  animation-name: routine-bar-unroll-rtl;
+}
+
+@keyframes routine-bar-unroll-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The side column: three cards, the countdown, the next 7 days by routine, and recent results. */
+.routine-side-card {
+  display: grid;
+  min-width: 0;
+  gap: var(--crewbot-space-2);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-card);
+  padding: var(--crewbot-space-4);
+}
+
+.routine-side-label {
+  margin: 0;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.routine-side-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* The countdown: the time to the next run in large serif figures. */
+.routine-countdown-value {
+  margin: 0;
+  font-family: var(--crewbot-font-serif);
+  font-size: var(--crewbot-text-title);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-title);
+  letter-spacing: var(--crewbot-tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-countdown-when {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.routine-countdown-what {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  margin-top: var(--crewbot-space-1);
+  border-top: 1px solid var(--crewbot-border-subtle);
+  padding-top: var(--crewbot-space-3);
+}
+
+.routine-countdown-avatar.agent-avatar {
+  width: var(--crewbot-control-sm);
+  height: var(--crewbot-control-sm);
+}
+
+.routine-countdown-routine.ui-button {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  height: auto;
+  justify-content: stretch;
+  justify-items: start;
+  gap: 0;
+  padding: var(--crewbot-space-0-5) var(--crewbot-space-1);
+  text-align: start;
+}
+
+.routine-countdown-name,
+.routine-countdown-agents,
+.routine-week-name,
+.routine-week-schedule,
+.routine-recent-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routine-countdown-name {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.routine-countdown-agents {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+/* The next 7 days: one row a routine, with seven squares for the days it runs on. */
+.routine-week-list,
+.routine-recent-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine-week-list > li + li {
+  border-top: 1px solid var(--crewbot-border-subtle);
+}
+
+.routine-week-row.ui-button {
+  display: grid;
+  width: 100%;
+  height: auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--crewbot-space-1) var(--crewbot-space-2-5);
+  padding: var(--crewbot-space-2-5) var(--crewbot-space-1);
+  text-align: start;
+}
+
+.routine-week-name {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.routine-week-when {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.routine-week-schedule {
+  grid-column: 2;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+}
+
+.routine-week-days {
+  display: flex;
+  grid-column: 3;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.routine-week-days > i {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--crewbot-radius-xs);
+  background: var(--crewbot-bg-field);
+}
+
+.routine-week-days > i[data-runs] {
+  background: var(--routine-color);
+}
+
+/* Recent results: a check or a cross, the routine, and when. */
+.routine-recent-row.ui-button {
+  display: flex;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2);
+  padding: var(--crewbot-space-1-5) var(--crewbot-space-1);
+  font-size: var(--crewbot-text-sm);
+}
+
+.routine-recent-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--crewbot-success-text);
+}
+
+.routine-recent-mark > svg {
+  width: var(--crewbot-space-3);
+  height: var(--crewbot-space-3);
+}
+
+.routine-recent-row[data-status="failed"] .routine-recent-mark {
+  color: var(--crewbot-danger-text);
+}
+
+.routine-recent-name {
+  color: var(--crewbot-text-primary);
+}
+
+.routine-recent-when {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--crewbot-text-muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,626 @@
+/*
+ * The side panel: a 48px tab strip at the top above the active right-side pane, aligned with the
+ * Antigravity seamless workbench canvas.
+ */
+.side-panel-header {
+  position: absolute;
+  z-index: 16;
+  top: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  width: var(--effective-side-panel-width, var(--side-panel-width, 380px));
+  height: 48px;
+  min-width: 0;
+  border-inline-start: 1px solid var(--crewbot-border);
+  border-bottom: 1px solid var(--crewbot-border-subtle);
+  background: var(--crewbot-bg-canvas);
+  padding: 0 var(--crewbot-space-2);
+  container: side-panel-header / inline-size;
+}
+
+.side-panel-tabs {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  /* A tab drag measures `offsetLeft` from the left edge (`SidePanel.tsx`), so the strip keeps LTR order. */
+  direction: ltr;
+}
+
+.side-panel-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.side-panel-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-0-5);
+  margin-inline-start: var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-actions svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.side-panel-collapse-button {
+  position: relative;
+}
+
+/* Pill-framed tabs matching the workbench header: selected tab lifts on the field fill with a 1px border. */
+.side-panel-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+  height: var(--crewbot-control-sm);
+  padding-block: 0;
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+  transition:
+    background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard),
+    color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.side-panel-tab:hover {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-tab[data-selected] {
+  border-color: var(--crewbot-border);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-tab-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--crewbot-text-md);
+  font-weight: 450;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.side-panel-file-tab .side-panel-tab-select {
+  flex: 0 1 auto;
+}
+
+.side-panel-tab[data-selected] .side-panel-tab-select {
+  font-weight: 500;
+}
+
+.side-panel-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The tab draws the hover fill, so the shared ghost hover of the button stays off. */
+.side-panel-tab-select:hover:not(:disabled):not([data-disabled]) {
+  background: transparent;
+  color: inherit;
+}
+
+/* The tab icon slot. On hover or focus, a round fill and an X replace the icon. */
+.side-panel-tab-close {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--crewbot-radius-pill);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.side-panel-file-tab {
+  max-width: 168px;
+  transition: transform var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.side-panel-file-tab .side-panel-tab-close {
+  width: auto;
+  min-width: var(--crewbot-icon-md);
+}
+
+.side-panel-tab-icon,
+.side-panel-tab-x {
+  display: block;
+  flex: none;
+  grid-area: 1 / 1;
+}
+
+.side-panel-tab-icon {
+  display: grid;
+  opacity: 0.75;
+}
+
+.side-panel-tab-icon svg,
+.side-panel-tab-x {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.side-panel-tab-x {
+  opacity: 0;
+}
+
+.side-panel-tab:is(:hover, :focus-within) .side-panel-tab-close {
+  background: var(--crewbot-bg-control-hover);
+}
+
+.side-panel-tab:is(:hover, :focus-within) .side-panel-tab-icon {
+  opacity: 0;
+}
+
+.side-panel-tab:is(:hover, :focus-within) .side-panel-tab-x {
+  opacity: 1;
+}
+
+.side-panel-tab-close:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-bg-control-active);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-tab-select:focus-visible {
+  box-shadow: var(--crewbot-focus-ring);
+  outline: none;
+}
+
+/* In the dock, a pane starts under the 48px tab header. */
+.side-panel-docked > :is(.browser-panel, .settings-panel) {
+  top: 48px;
+  border-inline-start: 1px solid var(--crewbot-border);
+}
+
+.conversation-panel:where([data-browser-side-panel], [data-file-preview-panel], .side-panel-docked):where(
+    :not(.side-panel-maximized)
+  )
+  > :is(.side-panel-header, .browser-panel, .file-preview-panel, .settings-panel) {
+  width: var(--effective-side-panel-width);
+}
+
+.app-frame-edge .side-panel-docked > :is(.browser-panel, .settings-panel)::before {
+  content: none;
+}
+
+/* 6px leading drag grip with centered 2x32px indicator bar. */
+.side-panel-docked > :is(.browser-panel, .settings-panel) > .right-panel-resizer {
+  width: calc(var(--crewbot-space-1) * 1.5);
+}
+
+.side-panel-docked:not(.side-panel-maximized) > :is(.browser-panel, .settings-panel) > .right-panel-resizer::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: var(--crewbot-space-8);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-border-composer);
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: background-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.side-panel-docked:not(.side-panel-maximized)
+  > :is(.browser-panel, .settings-panel)
+  > .right-panel-resizer:is(:hover, :focus-visible, .panel-resizer-active)::before {
+  background: var(--crewbot-text-muted);
+}
+
+/* The tab in the top row names the pane and closes it, so a pane does not repeat its title or its
+ * close button. A pane keeps only what the tab does not have: Back, the task actions, the file summary. */
+.side-panel-docked :is(.side-panel-pane-header, .side-panel-pane-title, .side-panel-pane-close) {
+  display: none;
+}
+
+/* The settings header is three fixed columns, so its title stays in the middle without the button. */
+.side-panel-docked .settings-panel-header > .side-panel-pane-close {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+/* Overview workbench surface: seamless canvas flush with the tab header. */
+.side-panel-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  background: var(--crewbot-bg-canvas);
+  padding: 0;
+  overflow: hidden;
+}
+
+.side-panel-card {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--crewbot-bg-canvas);
+  overflow-y: auto;
+}
+
+.side-panel-search-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  margin-bottom: var(--crewbot-space-2-5);
+}
+
+.side-panel-search-box {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--crewbot-control-lg);
+  align-items: center;
+  gap: var(--crewbot-space-2);
+  padding-inline: calc(var(--crewbot-space-1) * 3.5) var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border-composer);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-canvas);
+  transition: border-color var(--crewbot-duration-fast) var(--crewbot-ease-standard);
+}
+
+.side-panel-search-box:focus-within {
+  border-color: var(--crewbot-text-secondary);
+}
+
+.side-panel-search-icon {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-search-box .side-panel-search-input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+}
+
+.side-panel-search-box .side-panel-search-input::placeholder {
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-search-box .side-panel-search-input:focus,
+.side-panel-search-box .side-panel-search-input:focus-visible {
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+.side-panel-search-clear {
+  width: calc(var(--crewbot-space-1) * 5.5);
+  height: calc(var(--crewbot-space-1) * 5.5);
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: var(--crewbot-radius-pill);
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-search-clear svg {
+  width: 12px;
+  height: 12px;
+}
+
+.side-panel-more-trigger {
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-more-trigger svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.side-panel-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.side-panel-nav-item.ui-button {
+  display: flex;
+  width: 100%;
+  height: calc(var(--crewbot-space-1) * 8.5);
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2-5);
+  padding-inline: var(--crewbot-space-2);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: 400;
+  text-align: start;
+}
+
+.side-panel-nav-item.ui-button:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-nav-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--crewbot-text-secondary);
+}
+
+.side-panel-nav-icon svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+.side-panel-nav-label {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-panel-divider {
+  height: 1px;
+  margin-block: var(--crewbot-space-2-5);
+  border: 0;
+  background: var(--crewbot-border-subtle);
+}
+
+.side-panel-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel-group + .side-panel-group {
+  margin-top: var(--crewbot-space-2-5);
+}
+
+.side-panel-group-head {
+  display: flex;
+  height: calc(var(--crewbot-space-1) * 6.5);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+  padding-inline: var(--crewbot-space-2);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 500;
+}
+
+.side-panel-group-count {
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.side-panel-group-more.ui-button {
+  height: auto;
+  padding: 2px var(--crewbot-space-1-5);
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  font-weight: 500;
+}
+
+.side-panel-group-more.ui-button:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.side-panel-item-row.ui-button {
+  display: flex;
+  width: 100%;
+  height: var(--crewbot-space-8);
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--crewbot-space-2);
+  padding-inline: var(--crewbot-space-2);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: 400;
+  text-align: start;
+}
+
+.side-panel-item-row.ui-button:hover:not(:disabled):not([data-disabled]) {
+  background: var(--crewbot-hover);
+  color: var(--crewbot-text-primary);
+}
+
+.side-panel-item-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--crewbot-text-secondary);
+}
+
+.side-panel-item-icon svg {
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+}
+
+.side-panel-status-spin {
+  animation: side-panel-spin var(--crewbot-duration-slow) linear infinite;
+}
+
+.side-panel-status-ok {
+  color: var(--crewbot-success);
+}
+
+.side-panel-status-danger {
+  color: var(--crewbot-danger);
+}
+
+@keyframes side-panel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.side-panel-item-title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-panel-item-meta {
+  flex: 0 0 auto;
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  white-space: nowrap;
+}
+
+.side-panel-item-badge {
+  padding: 1px var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.side-panel-empty-hint {
+  margin: auto 0 0;
+  padding: var(--crewbot-space-3) var(--crewbot-space-2) var(--crewbot-space-1);
+  color: var(--crewbot-text-muted);
+  font-size: var(--crewbot-text-sm);
+  line-height: 1.5;
+}
+
+/* A maximized dock covers the chat and its header. */
+.side-panel-maximized > :is(.browser-panel, .file-preview-panel, .settings-panel, .side-panel-header) {
+  width: 100%;
+  border-inline-start: 0;
+}
+
+.side-panel-docked.side-panel-maximized > :is(.browser-panel, .settings-panel) > .right-panel-resizer,
+.side-panel-maximized .right-panel-resizer {
+  display: none;
+}
+
+.side-panel-maximized > :is(.conversation-header, .conversation-scroll, .composer-wrap) {
+  visibility: hidden;
+}
+
+.side-panel-menu-item svg {
+  flex: none;
+  width: var(--crewbot-icon-sm);
+  height: var(--crewbot-icon-sm);
+  color: var(--crewbot-text-muted);
+}
+
+.side-panel-file-badge {
+  display: inline-flex;
+}
+
+.side-panel-file-badge > .attachment-reference-visual > svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* In the dock, the file tab names the file. The title keeps its place, so the file actions stay at
+ * the end of the toolbar. The file comes in with its tab, as the other panes do, without a slide. */
+.side-panel-docked .file-preview-header > .file-preview-file-icon {
+  display: none;
+}
+
+.side-panel-docked .file-preview-header > h2 {
+  visibility: hidden;
+}
+
+.side-panel-docked > .file-preview-panel.t-panel-slide {
+  transition: none;
+}
+
+.side-panel-tabs[data-dragging],
+.side-panel-tabs[data-dragging] .side-panel-tab-select {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.side-panel-tabs[data-dragging] > .side-panel-file-tab[data-dragged=""] {
+  z-index: 2;
+  background-color: var(--crewbot-bg-control-active);
+  color: var(--crewbot-text-primary);
+  transition: none;
+}
+
+.side-panel-tabs[data-dragging] > .side-panel-tab::before,
+.side-panel-tabs[data-dragging] .side-panel-tab-x {
+  opacity: 0;
+}
+
+.side-panel-tabs[data-dragging] .side-panel-tab-close {
+  background: transparent;
+}
+
+.side-panel-tabs[data-dragging] .side-panel-tab-icon {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-panel-file-tab,
+  .side-panel-status-spin {
+    animation: none;
+    transition: none;
+  }
+}

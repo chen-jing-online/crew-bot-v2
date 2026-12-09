@@ -1,0 +1,52 @@
+node_modules/
+*.tsbuildinfo
+out/
+out-*/
+dist/
+coverage/
+.DS_Store
+*.log
+*.local
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.env.example
+*.key
+*.p12
+*.pem
+.idea/
+# Keep shared VS Code settings while ignoring other editor state.
+**/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+playwright-report/
+test-results/
+storybook-static/
+Shared/
+index-*.css
+.crewbot-browser-test/
+.crewbot-build/
+.worktrees/
+# Claude Code creates git worktrees here; they carry a nested biome.json.
+.claude/worktrees/
+.claude/settings.local.json
+/build/cloudflared/
+/build/cua-driver/
+/build/codex/
+/build/claude/
+/build/grok/
+Bots
+# Local dev-profile agent workspaces; root only, so tracked */agents/ paths stay visible.
+/Agents/
+mise.local.toml
+# Local provider credential export. Never commit.
+keys
+# A Firebase service account key sends Android notifications. It goes into the encrypted account
+# service settings only. Never commit.
+*firebase-adminsdk*.json
+# Agent task checklist. Local to one worktree.
+/TASKS.md
+
+# Persistent local development identity and migration recovery.
+.crewbot/

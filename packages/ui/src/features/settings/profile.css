@@ -1,0 +1,1143 @@
+/* The Profile tab of Settings: Module 4 account center, activity summary, and profile dialogs. */
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-6);
+}
+
+/* ─── Module 4 Account Center ─── */
+
+.profile-center {
+  box-sizing: content-box;
+  max-width: calc(var(--crewbot-space-8) * 20);
+  padding: var(--crewbot-space-6);
+  color: var(--crewbot-text-primary);
+  font-family: var(--crewbot-font-sans);
+}
+
+.profile-panel > .profile-center {
+  padding: 0;
+}
+
+.profile-activity-block {
+  margin-block-end: var(--crewbot-space-6);
+}
+
+.profile-heading {
+  margin: 0 0 calc(var(--crewbot-space-1) * 4.5);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-heading);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-heading);
+  letter-spacing: calc(var(--crewbot-tracking-tight) * 3);
+}
+
+/* 1. Identity Hero Card */
+.profile-hero-card {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--crewbot-space-1) * 3.5);
+  padding: var(--crewbot-space-4);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+}
+
+.profile-hero-avatar-btn.ui-button {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: calc(var(--crewbot-space-1) * 14.5);
+  height: calc(var(--crewbot-space-1) * 14.5);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--crewbot-radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.profile-hero-avatar-btn.ui-button:hover {
+  background: transparent;
+}
+
+.profile-hero-avatar-btn.ui-button:focus-visible {
+  outline: 0;
+  box-shadow: var(--crewbot-focus-ring);
+}
+
+.profile-hero-avatar {
+  display: grid;
+  place-items: center;
+  width: calc(var(--crewbot-space-1) * 14.5);
+  height: calc(var(--crewbot-space-1) * 14.5);
+  overflow: hidden;
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-agent-orange);
+  color: var(--crewbot-text-on-accent);
+  font-size: var(--crewbot-text-heading);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: 1;
+}
+
+.profile-hero-avatar.profile-hero-avatar-local {
+  background: var(--crewbot-agent-teal);
+}
+
+.profile-hero-avatar > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.profile-hero-camera-badge {
+  position: absolute;
+  inset-inline-end: calc(var(--crewbot-space-0-5) * -1);
+  inset-block-end: calc(var(--crewbot-space-0-5) * -1);
+  display: grid;
+  place-items: center;
+  width: calc(var(--crewbot-space-1) * 5.5);
+  height: calc(var(--crewbot-space-1) * 5.5);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-secondary);
+  pointer-events: none;
+}
+
+.profile-hero-camera-badge > svg {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+}
+
+.profile-hero-meta {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.profile-hero-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.profile-hero-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-xl);
+  font-weight: var(--crewbot-weight-semibold);
+  line-height: var(--crewbot-leading-xl);
+}
+
+.profile-status-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--crewbot-space-1) * 0.75);
+  height: calc(var(--crewbot-space-1) * 5);
+  padding-inline: calc(var(--crewbot-space-1) * 1.75);
+  border-radius: var(--crewbot-radius-pill);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.profile-status-pill-verified {
+  background: var(--crewbot-success-soft);
+  color: var(--crewbot-success-text);
+}
+
+.profile-status-pill-local {
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.profile-status-pill-icon {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+}
+
+.profile-hero-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.profile-hero-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+/* Section headings & grouped cards */
+.profile-section-heading {
+  margin: calc(var(--crewbot-space-1) * 5.5) 0 var(--crewbot-space-2);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.profile-group-card {
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-lg);
+}
+
+.profile-group-card > :not(:first-child) {
+  border-block-start: 1px solid var(--crewbot-border);
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  padding: calc(var(--crewbot-space-1) * 3.5) var(--crewbot-space-4);
+}
+
+.profile-row-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.profile-row-title {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.profile-row-desc {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.profile-row-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--crewbot-control-md);
+  height: var(--crewbot-control-md);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+}
+
+.profile-row-icon > svg {
+  width: var(--crewbot-icon-md);
+  height: var(--crewbot-icon-md);
+}
+
+/* Display name controls */
+.profile-name-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.profile-center .profile-name-input.ui-input,
+.profile-center .profile-field-input.ui-input {
+  height: calc(var(--crewbot-space-1) * 8.5);
+  min-height: 0;
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid var(--crewbot-border-composer);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.profile-center .profile-name-input.ui-input {
+  width: calc(var(--crewbot-space-1) * 35);
+}
+
+.profile-center .profile-field-input.ui-input {
+  width: 100%;
+}
+
+.profile-center .profile-name-input.ui-input::placeholder,
+.profile-center .profile-field-input.ui-input::placeholder {
+  color: var(--crewbot-text-placeholder);
+}
+
+.profile-center .profile-name-input.ui-input[aria-invalid="true"],
+.profile-center .profile-field-input.ui-input[aria-invalid="true"] {
+  border-color: var(--crewbot-danger);
+}
+
+.profile-saved-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crewbot-space-1);
+  color: var(--crewbot-success-text);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-sm);
+  white-space: nowrap;
+}
+
+.profile-saved-icon {
+  width: var(--crewbot-icon-xs);
+  height: var(--crewbot-icon-xs);
+}
+
+/* Profile buttons */
+.profile-primary-btn.ui-button {
+  height: var(--crewbot-control-md);
+  min-height: 0;
+  padding-inline: var(--crewbot-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-primary-btn-bg);
+  color: var(--crewbot-primary-btn-fg);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-primary-btn.ui-button:not(:disabled):hover {
+    background: var(--crewbot-primary-btn-hover);
+  }
+}
+
+.profile-secondary-btn.ui-button {
+  height: var(--crewbot-control-md);
+  min-height: 0;
+  padding-inline: var(--crewbot-space-3);
+  border: 1px solid var(--crewbot-border-composer);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-secondary-btn.ui-button:not(:disabled):hover {
+    background: var(--crewbot-hover);
+  }
+}
+
+.profile-ghost-btn.ui-button {
+  height: var(--crewbot-control-md);
+  min-height: 0;
+  padding-inline: var(--crewbot-space-2-5);
+  border: 1px solid transparent;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-regular);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-ghost-btn.ui-button:not(:disabled):hover {
+    background: var(--crewbot-hover);
+    color: var(--crewbot-text-primary);
+  }
+}
+
+.profile-readonly-email {
+  flex: none;
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-md);
+  line-height: var(--crewbot-leading-md);
+}
+
+.profile-inline-error {
+  margin: var(--crewbot-space-1) 0 0;
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+/* Collapsible password verification block */
+.profile-password-block {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-block-end: var(--crewbot-space-6);
+}
+
+.profile-password-expand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  padding: var(--crewbot-space-4);
+  border-block-start: 1px solid var(--crewbot-border);
+  border-radius: 0 0 var(--crewbot-radius-lg) var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-sidebar);
+}
+
+.profile-verify-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+}
+
+.profile-verify-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--crewbot-space-0-5);
+  height: var(--crewbot-control-md);
+  padding: calc(var(--crewbot-space-1) * 0.75);
+  border-radius: var(--crewbot-radius-md);
+  background: var(--crewbot-bg-field);
+}
+
+.profile-verify-seg-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--crewbot-space-1) * 6.5);
+  padding-inline: var(--crewbot-space-2-5);
+  border: 0;
+  border-radius: var(--crewbot-radius-sm);
+  background: transparent;
+  color: var(--crewbot-text-secondary);
+  font-family: inherit;
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.profile-verify-seg-item[data-selected] {
+  background: var(--crewbot-bg-canvas);
+  color: var(--crewbot-text-primary);
+  box-shadow: inset 0 0 0 1px var(--crewbot-border);
+}
+
+.profile-verify-seg-item:focus-visible {
+  outline: 0;
+  box-shadow: var(--crewbot-focus-ring);
+}
+
+.profile-verify-panel {
+  margin: 0;
+}
+
+.profile-verify-panel:focus-visible {
+  outline: 0;
+}
+
+.profile-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--crewbot-space-1) * 1.25);
+}
+
+.profile-field-label {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.profile-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2-5);
+}
+
+.profile-otp-wrap .otp-input {
+  justify-items: start;
+}
+
+.profile-otp-wrap .otp-input-slots {
+  --otp-slot-size: calc(var(--crewbot-space-1) * 6.5);
+  --otp-slot-height: var(--crewbot-control-lg);
+  --otp-slot-gap: var(--crewbot-space-1);
+  --otp-sep-width: var(--crewbot-space-2-5);
+  --otp-group-gap: calc(var(--crewbot-space-2-5) + var(--crewbot-space-1));
+  --otp-slot-border: var(--crewbot-border-composer);
+  --otp-slot-background: var(--crewbot-bg-canvas);
+  --otp-slot-filled-background: var(--crewbot-bg-canvas);
+}
+
+.profile-otp-wrap .otp-input-slot {
+  font-size: var(--crewbot-text-base);
+}
+
+.profile-center .otp-input .otp-input-native.ui-input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.profile-password-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--crewbot-space-2-5);
+}
+
+.profile-password-hint {
+  margin: 0;
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-md);
+}
+
+.profile-password-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-2);
+}
+
+/* Signed-in devices & sign-out */
+.profile-sessions-error-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  margin-block-end: var(--crewbot-space-2);
+}
+
+.profile-device-row {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-3);
+  min-height: calc(var(--crewbot-space-1) * 14);
+  padding: var(--crewbot-space-3) var(--crewbot-space-4);
+  box-sizing: border-box;
+}
+
+.profile-device-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+}
+
+.profile-device-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+}
+
+.profile-device-name {
+  color: var(--crewbot-text-primary);
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-medium);
+  line-height: var(--crewbot-leading-lg);
+}
+
+.profile-current-device-pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--crewbot-space-1) * 4.5);
+  padding-inline: var(--crewbot-space-1-5);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-field);
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  font-weight: var(--crewbot-weight-regular);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.profile-device-meta {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-signout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  margin-block-start: calc(var(--crewbot-space-1) * 4.5);
+}
+
+.profile-signout-hint {
+  color: var(--crewbot-text-secondary);
+  font-size: var(--crewbot-text-sm);
+  line-height: var(--crewbot-leading-sm);
+}
+
+.profile-signout-btn.ui-button {
+  height: var(--crewbot-control-md);
+  min-height: 0;
+  padding-inline: var(--crewbot-space-2-5);
+  border: 0;
+  border-radius: var(--crewbot-radius-md);
+  background: transparent;
+  color: var(--crewbot-danger);
+  font-size: var(--crewbot-text-md);
+  font-weight: var(--crewbot-weight-medium);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-signout-btn.ui-button:not(:disabled):hover {
+    background: var(--crewbot-danger-soft);
+    color: var(--crewbot-danger);
+  }
+}
+
+@media (max-width: 720px) {
+  .profile-center {
+    padding: var(--crewbot-space-4);
+  }
+
+  .profile-hero-card,
+  .profile-row {
+    flex-wrap: wrap;
+  }
+
+  .profile-password-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ─── Cards ─── */
+
+/* The surface of a settings card (`.settings-modal-card`), for content that is not a row list. */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-3);
+  margin: 0;
+  padding: var(--crewbot-space-4);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+}
+
+/* Lists of rows: the rows give the rhythm, as the rows of a settings card do. */
+.profile-card.profile-facts,
+.profile-card.profile-ranking,
+.profile-card.profile-bars {
+  row-gap: 0;
+  padding: var(--crewbot-space-1) var(--crewbot-space-4);
+}
+
+.profile-activity-placeholder {
+  align-items: flex-start;
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--crewbot-space-4);
+  align-items: start;
+}
+
+.profile-columns > .ui-settings-section {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.profile-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.profile-facts > div,
+.profile-ranking li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-3);
+  min-height: calc(var(--crewbot-space-8) + var(--crewbot-space-3));
+  border-top: 1px solid var(--crewbot-border);
+  font-size: var(--crewbot-text-sm);
+}
+
+.profile-facts > div:first-child,
+.profile-ranking li:first-child {
+  border-top: 0;
+}
+
+.profile-facts dt {
+  flex: none;
+  color: var(--crewbot-text-secondary);
+  transition: color var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.profile-facts dd {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--crewbot-text-primary);
+  font-weight: var(--crewbot-weight-medium);
+}
+
+.profile-ranking {
+  list-style: none;
+}
+
+.profile-ranking li {
+  justify-content: flex-start;
+  color: var(--crewbot-text-primary);
+  transition: opacity var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.profile-ranking-avatar {
+  width: var(--crewbot-space-6);
+  height: var(--crewbot-space-6);
+  flex: none;
+}
+
+.profile-ranking-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-ranking strong,
+.profile-bar-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--crewbot-weight-medium);
+}
+
+/* ─── Bars ─── */
+
+/*
+ * The label column is as wide as the longest model name, up to a limit, so every bar starts at the
+ * same place. A longer name ends with an ellipsis.
+ */
+.profile-bars {
+  display: grid;
+  grid-template-columns: fit-content(45%) 1fr auto;
+  column-gap: var(--crewbot-space-4);
+  margin: 0;
+  list-style: none;
+}
+
+.profile-bars li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: calc(var(--crewbot-space-8) + var(--crewbot-space-1));
+  font-size: var(--crewbot-text-sm);
+  color: var(--crewbot-text-primary);
+  transition: opacity var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.profile-bar-label {
+  display: flex;
+  align-items: center;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.profile-bar-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-bar-track {
+  height: var(--crewbot-space-2);
+  border-radius: var(--crewbot-radius-pill);
+  background: color-mix(in srgb, var(--crewbot-text-primary) 7%, var(--crewbot-transparent));
+  overflow: hidden;
+}
+
+.profile-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.profile-bar-value {
+  text-align: end;
+  color: var(--crewbot-text-secondary);
+}
+
+/* ─── Heatmap ─── */
+
+.profile-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1-5);
+  min-width: 0;
+}
+
+.profile-heatmap-months,
+.profile-heatmap-grid {
+  /* A time axis: the weeks run from the oldest on the left in every language. */
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(var(--profile-columns), minmax(0, 1fr));
+  column-gap: var(--crewbot-space-0-5);
+}
+
+.profile-heatmap-months {
+  font-size: var(--crewbot-text-sm);
+  color: var(--crewbot-text-muted);
+}
+
+.profile-heatmap-months span {
+  white-space: nowrap;
+}
+
+.profile-heatmap-grid {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  row-gap: var(--crewbot-space-0-5);
+}
+
+.profile-heat-cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--crewbot-radius-xs);
+  background: color-mix(in srgb, var(--crewbot-text-primary) 7%, var(--crewbot-transparent));
+}
+
+.profile-heat-cell[data-empty] {
+  background: var(--crewbot-transparent);
+}
+
+.profile-heat-cell[data-level="1"] {
+  background: color-mix(in srgb, var(--crewbot-text-primary) 20%, var(--crewbot-transparent));
+}
+
+.profile-heat-cell[data-level="2"] {
+  background: color-mix(in srgb, var(--crewbot-text-primary) 42%, var(--crewbot-transparent));
+}
+
+.profile-heat-cell[data-level="3"] {
+  background: color-mix(in srgb, var(--crewbot-text-primary) 68%, var(--crewbot-transparent));
+}
+
+.profile-heat-cell[data-level="4"] {
+  background: var(--crewbot-text-primary);
+}
+
+.profile-heatmap-grid .profile-heat-cell[data-active] {
+  outline: 1px solid var(--crewbot-text-primary);
+  outline-offset: 1px;
+}
+
+/* One label for the whole year. It is fixed to the viewport, so a card that clips its content
+   does not cut it. In a dialog it mounts in the dialog, above the overlay. */
+.profile-heat-tooltip {
+  position: fixed;
+  z-index: var(--crewbot-layer-toast);
+  transform: translate(-50%, calc(-100% - var(--crewbot-space-2)));
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--crewbot-shadow-raised);
+}
+
+.profile-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--crewbot-space-1);
+  font-size: var(--crewbot-text-sm);
+  color: var(--crewbot-text-muted);
+}
+
+.profile-heatmap-legend .profile-heat-cell {
+  width: var(--crewbot-space-3);
+}
+
+/* ─── Dialogs ─── */
+
+.profile-dialog {
+  width: min(880px, 100%);
+  max-height: calc(100dvh - 2 * var(--crewbot-space-6));
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+  overflow: auto;
+  padding: var(--crewbot-space-6);
+  outline: 0;
+  border-radius: var(--crewbot-radius-xl);
+  border: 1px solid var(--crewbot-dialog-ring);
+  background: var(--crewbot-bg-sidebar);
+  color: var(--crewbot-text-primary);
+}
+
+.profile-dialog-header,
+.profile-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--crewbot-space-2);
+}
+
+.profile-dialog-footer {
+  justify-content: flex-end;
+}
+
+.profile-dialog-title {
+  margin: 0;
+  font-size: var(--crewbot-text-lg);
+  font-weight: var(--crewbot-weight-semibold);
+}
+
+.profile-share-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--crewbot-radius-card);
+  box-shadow: var(--crewbot-shadow-card);
+}
+
+.profile-share-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1200 / 690;
+  border-radius: var(--crewbot-radius-card);
+  background: var(--crewbot-bg-surface);
+}
+
+.profile-edit {
+  width: min(440px, 100%);
+}
+
+.profile-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-4);
+}
+
+.profile-edit-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--crewbot-space-2);
+}
+
+.profile-edit-photo .profile-edit-photo-trigger {
+  width: calc(var(--crewbot-space-8) * 2.5);
+  height: calc(var(--crewbot-space-8) * 2.5);
+  overflow: visible;
+}
+
+.profile-edit-photo .profile-edit-avatar {
+  font-size: var(--crewbot-text-xl);
+}
+
+.profile-edit-photo-badge {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: var(--crewbot-space-6);
+  height: var(--crewbot-space-6);
+  border: 1px solid var(--crewbot-border);
+  border-radius: var(--crewbot-radius-pill);
+  background: var(--crewbot-bg-surface);
+  color: var(--crewbot-text-secondary);
+}
+
+.profile-edit-photo-badge > svg {
+  width: var(--crewbot-space-3);
+  height: var(--crewbot-space-3);
+}
+
+/* ─── Tiles (last, so that their descendant rules do not override the ones above) ─── */
+
+.profile-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: var(--crewbot-space-2);
+  margin: 0;
+}
+
+.profile-tile {
+  --profile-step: calc(var(--crewbot-duration-fast) / 3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-1);
+  padding: var(--crewbot-space-3);
+  border-radius: var(--crewbot-radius-lg);
+  background: var(--crewbot-bg-surface);
+  transition: background-color var(--crewbot-duration-normal) var(--crewbot-ease-out);
+}
+
+.profile-tile dt {
+  font-size: var(--crewbot-text-sm);
+  color: var(--crewbot-text-secondary);
+}
+
+.profile-tile dd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crewbot-space-0-5);
+  margin: 0;
+}
+
+.profile-tile strong {
+  font-size: var(--crewbot-text-2xl);
+  font-weight: var(--crewbot-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--crewbot-text-primary);
+}
+
+.profile-tile dd > span {
+  font-size: var(--crewbot-text-sm);
+  color: var(--crewbot-text-muted);
+}
+
+/* ─── Motion ─── */
+
+/* Colour-only hovers stay for every user. Movement is only for users who allow it. */
+
+.profile-tile:hover {
+  background: linear-gradient(var(--crewbot-hover), var(--crewbot-hover)), var(--crewbot-bg-surface);
+}
+
+.profile-tile-value {
+  white-space: pre;
+}
+
+.profile-tile .profile-tile-value.is-animating .t-digit {
+  animation-delay: calc(
+    var(--profile-i, 0) *
+    var(--profile-step) *
+    1.5 +
+    var(--profile-c, 0) *
+    var(--profile-step) /
+    2
+  );
+}
+
+.profile-facts > div:hover dt {
+  color: var(--crewbot-text-primary);
+}
+
+/* The row under the pointer stays bright; the other rows step back. */
+.profile-ranking:hover li:not(:hover),
+.profile-bars:hover li:not(:hover) {
+  opacity: 0.45;
+}
+
+.profile-bars li:hover .profile-bar-value {
+  color: var(--crewbot-text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-panel,
+  .profile-center {
+    --profile-step: calc(var(--crewbot-duration-fast) / 3);
+  }
+
+  .profile-hero-camera-badge {
+    transition:
+      color var(--crewbot-duration-hover) var(--crewbot-ease-out),
+      border-color var(--crewbot-duration-hover) var(--crewbot-ease-out);
+  }
+
+  .profile-hero-avatar-btn.ui-button:not(:disabled):hover .profile-hero-camera-badge {
+    border-color: var(--crewbot-border-composer);
+    color: var(--crewbot-text-primary);
+  }
+
+  .profile-tile {
+    transition: background-color var(--crewbot-duration-normal) var(--crewbot-ease-out);
+  }
+
+  /* The year fills in as a wave from the oldest week to this week. */
+  .profile-heatmap-grid .profile-heat-cell {
+    animation: profile-cell-in var(--crewbot-duration-overlay) var(--crewbot-ease-out) backwards;
+    animation-delay: calc(var(--profile-col, 0) * var(--crewbot-duration-fast) / 15);
+    transition: transform var(--crewbot-duration-fast) var(--crewbot-ease-out);
+  }
+
+  .profile-heatmap-grid .profile-heat-cell[data-active] {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.35);
+  }
+
+  /* The label fades in once, then glides from day to day. */
+  .profile-heat-tooltip {
+    animation: profile-tip-in var(--crewbot-duration-normal) var(--crewbot-ease-out) backwards;
+    transition:
+      left var(--crewbot-duration-fast) var(--crewbot-ease-out),
+      top var(--crewbot-duration-fast) var(--crewbot-ease-out);
+  }
+
+  .profile-ranking li {
+    animation: profile-slide-in var(--crewbot-duration-toast-enter) var(--crewbot-ease-out) backwards;
+    animation-delay: calc(var(--crewbot-duration-slow) + var(--profile-i, 0) * var(--profile-step));
+  }
+
+  .profile-ranking-avatar {
+    transition: opacity var(--crewbot-duration-normal) var(--crewbot-ease-out);
+  }
+
+  .profile-bar-fill {
+    transform-origin: left center;
+    animation: profile-grow calc(var(--crewbot-duration-overlay) * 2.5) var(--crewbot-ease-out) backwards;
+    animation-delay: calc(var(--crewbot-duration-overlay) + var(--profile-i, 0) * var(--profile-step) * 2);
+  }
+
+  /* The fill starts at the right edge of a right-to-left track, so it grows from there. */
+  .profile-bar-fill:dir(rtl) {
+    transform-origin: right center;
+  }
+}
+
+@keyframes profile-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes profile-tip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - var(--crewbot-space-1)));
+  }
+}
+
+@keyframes profile-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--crewbot-space-2) * -1));
+  }
+}
+
+@keyframes profile-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

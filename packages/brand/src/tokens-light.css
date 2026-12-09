@@ -1,0 +1,147 @@
+/*
+ * The light palette of the desktop app and the web client. tokens.css declares every
+ * token, dark; this file changes only the colors that must change, when the root element
+ * has data-crewbot-color-scheme="light". Each desktop window and the web client set that
+ * attribute from the saved choice, and resolve System from prefers-color-scheme. The public
+ * site never sets it, so it stays dark.
+ *
+ * The rules of the dark palette stay true here, turned over: a raised surface is lighter
+ * than the canvas, and a hover or a border is a translucent ink. In the dark palette that
+ * ink is white; here it is the primary text color, #141414.
+ *
+ * Not here, on purpose:
+ * - The native-only tokens (bg-native-canvas, chrome-*): mobile has its own light theme in
+ *   tokens-native.css. The desktop uses the native sidebar, sheet and grouped tokens, so they are here.
+ * - The landing-page materials (price-*, hero-grid, download-card-*): the public site is dark only.
+ * - The paper-* tokens: they stay on paper that is always light, such as a QR code.
+ * - Illustration and brand colors (logo-*, onboarding-*, sound-*, provider logos): a drawing
+ *   keeps its colors in both themes.
+ * - The Dynamic Island: it imitates the camera housing, so its window never sets the attribute.
+ */
+
+:root[data-crewbot-color-scheme="light"] {
+  color-scheme: light;
+
+  --crewbot-bg-canvas: #ffffff;
+  --crewbot-bg-canvas-clear: rgba(255, 255, 255, 0);
+  --crewbot-bg-sidebar: #fafafa;
+  --crewbot-border-sidebar: #e5e5e5;
+  --crewbot-bg-composer: #ffffff;
+  --crewbot-border-composer: #d8d8d8;
+  --crewbot-bg-card: #ffffff;
+  --crewbot-bg-card-thumb: #f3f3f3;
+  --crewbot-bg-overlay: #ffffff;
+  --crewbot-bg-overlay-nav: #ffffff;
+  --crewbot-bg-field: #f3f3f3;
+  --crewbot-bg-button: #f2f2f2;
+  --crewbot-bg-selected: #e5e5e5;
+  --crewbot-bg-selected-sidebar: #e1e1e1;
+  --crewbot-scrim: rgba(0, 0, 0, 0.4);
+  /* --crewbot-lightbox-scrim stays rgba(0, 0, 0, 0.9) from tokens.css in both themes. */
+
+  /* Retained for apps/auth-api light surface compatibility. */
+  --crewbot-bg-glass: rgba(255, 255, 255, 0.76);
+  --crewbot-glass-surface: rgba(20, 20, 20, 0.04);
+  --crewbot-glass-surface-hover: rgba(20, 20, 20, 0.07);
+  --crewbot-glass-border: rgba(20, 20, 20, 0.12);
+  --crewbot-glass-highlight: rgba(255, 255, 255, 0.6);
+  --crewbot-glass-shadow: transparent;
+  --crewbot-scroll-edge-overlay: rgba(255, 255, 255, 0.72);
+
+  --crewbot-border: #e5e5e5;
+  --crewbot-border-subtle: #f3f3f3;
+  --crewbot-image-outline: rgba(0, 0, 0, 0.08);
+  --crewbot-hover: rgba(0, 0, 0, 0.04);
+
+  --crewbot-text-primary: #191919;
+  --crewbot-text-secondary: #666666;
+  --crewbot-text-placeholder: #888888;
+  --crewbot-primary-btn-bg: #191919;
+  --crewbot-primary-btn-fg: #ffffff;
+  --crewbot-primary-btn-hover: #303030;
+  --crewbot-text-muted-on-light: rgba(255, 255, 255, 0.64);
+  --crewbot-text-dim-on-light: rgba(255, 255, 255, 0.45);
+  --crewbot-border-on-light: rgba(255, 255, 255, 0.16);
+
+  --crewbot-info-bg: #d8ebf2;
+  --crewbot-info-fg: #2b63c4;
+  --crewbot-brand-mark-fill: #8fd9fb;
+  --crewbot-brand-mark-eye: #191919;
+  --crewbot-search-highlight: rgba(250, 204, 21, 0.35);
+  --crewbot-search-highlight-current: rgba(234, 179, 8, 0.62);
+
+  /* Eight agent icon colors + 15% soft surfaces (inherited via tokens.css custom props). */
+  --crewbot-agent-orange: #d97706;
+  --crewbot-agent-yellow: #ca8a04;
+  --crewbot-agent-green: #16a34a;
+  --crewbot-agent-teal: #0d9488;
+  --crewbot-agent-blue: #2563eb;
+  --crewbot-agent-purple: #7c3aed;
+  --crewbot-agent-red: #dc2626;
+  --crewbot-agent-gray: #737373;
+
+  /* Multi-provider chart series (light surface, 8-step Baby Blue palette). */
+  --crewbot-chart-series-codex: #6495ed;
+  --crewbot-chart-series-claude: #2b63c4;
+  --crewbot-chart-series-grok: #328eb3;
+  --crewbot-chart-storage-workspaces: #171717;
+  --crewbot-chart-storage-files: #404040;
+  --crewbot-chart-storage-chats: #666666;
+  --crewbot-chart-storage-downloads: #8c8c8c;
+  --crewbot-chart-storage-runtimes: #b3b3b3;
+  --crewbot-chart-storage-app: #d4d4d4;
+  /* B17 light grayscale chart series (--crewbot-chart-gray-1 inherits --crewbot-text-primary). */
+  --crewbot-chart-gray-2: #4a4a4a;
+  --crewbot-chart-gray-3: #737373;
+  --crewbot-chart-gray-4: #9a9a9a;
+  --crewbot-chart-gray-5: #bcbcbc;
+  --crewbot-chart-gray-6: #d6d6d6;
+  /* Usage / schedule 8-step Baby Blue accent palette (light, registered exception in C-总则.md, 2026-12-03). */
+  --crewbot-chart-heat-0: #f0f0f0;
+  --crewbot-chart-heat-1: #d8ebf2;
+  --crewbot-chart-heat-2: #8fd9fb;
+  --crewbot-chart-heat-3: #87ceeb;
+  --crewbot-chart-heat-4: #6495ed;
+  --crewbot-chart-usage-1: #8fd9fb;
+  --crewbot-chart-usage-2: #6495ed;
+  --crewbot-chart-usage-3: #b3ebf2;
+  --crewbot-chart-usage-4: #b4cde6;
+  --crewbot-chart-usage-bar: #8fd9fb;
+
+  /* Status fills kept for non-desktop consumers (status/auth-api/mobile). */
+  --crewbot-success: #1fa85a;
+  --crewbot-success-text: #187a41;
+  --crewbot-success-soft: rgba(31, 168, 90, 0.12);
+  --crewbot-success-wash: rgba(31, 168, 90, 0.06);
+  --crewbot-warning: #f08a00;
+  --crewbot-warning-text: #9c5200;
+  --crewbot-warning-soft: rgba(240, 138, 0, 0.14);
+  --crewbot-danger: #b53333;
+  --crewbot-danger-fill: var(--crewbot-danger);
+  --crewbot-danger-hover: #992929;
+
+  /* File references kept for mobile/legacy compat; desktop chrome stays monochrome. */
+  --crewbot-file-blue: #2b63c4;
+  --crewbot-file-blue-soft: rgba(100, 149, 237, 0.14);
+  --crewbot-file-yellow: #9c5200;
+  --crewbot-file-yellow-soft: rgba(240, 138, 0, 0.14);
+  --crewbot-file-orange: #a8521a;
+  --crewbot-file-orange-soft: rgba(181, 90, 31, 0.12);
+  --crewbot-file-teal: #127589;
+  --crewbot-file-teal-soft: rgba(22, 132, 155, 0.12);
+  --crewbot-file-green: #187a41;
+  --crewbot-file-green-soft: rgba(31, 168, 90, 0.12);
+  --crewbot-file-red: #b53333;
+  --crewbot-file-red-soft: rgba(181, 51, 51, 0.12);
+  --crewbot-file-pink: #a3478f;
+  --crewbot-file-pink-soft: rgba(163, 71, 143, 0.12);
+  --crewbot-file-default: #2b63c4;
+  --crewbot-file-default-soft: rgba(100, 149, 237, 0.14);
+
+  /* Light shadows: only composer, menu, and dialog carry soft shadows. */
+  --crewbot-shadow-composer: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --crewbot-shadow-menu: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --crewbot-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --crewbot-shadow-raised: var(--crewbot-shadow-menu);
+  --crewbot-shadow-overlay: var(--crewbot-shadow-menu);
+}

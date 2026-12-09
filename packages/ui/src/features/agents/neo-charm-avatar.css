@@ -1,0 +1,272 @@
+.neo-charm-svg {
+  overflow: visible;
+}
+
+.neo-charm-body {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.neo-charm-svg[data-neo-charm="daruma"] .neo-charm-body {
+  transform-origin: 50% 82%;
+}
+
+.neo-charm-svg[data-neo-charm="lantern"] .neo-charm-body {
+  transform-origin: 50% 8%;
+}
+
+.neo-charm-svg[data-neo-charm="maneki"] .neo-charm-body {
+  transform-origin: 50% 64%;
+}
+
+.neo-charm-svg[data-neo-charm="auspicious-cloud"] .neo-charm-body {
+  transform-origin: 50% 50%;
+}
+
+.neo-charm-svg[data-neo-charm="ingot"] .neo-charm-body {
+  transform-origin: 50% 80%;
+}
+
+.neo-charm-svg[data-neo-charm="bamboo-sprout"] .neo-charm-body {
+  transform-origin: 50% 84%;
+}
+
+.neo-charm-svg[data-neo-charm="koi"] .neo-charm-body {
+  transform-origin: 46% 48%;
+}
+
+.neo-charm-svg[data-neo-charm="fan"] .neo-charm-body {
+  transform-origin: 50% 88%;
+}
+
+.bloub-avatar-svg .neo-charm-outline-part {
+  stroke: var(--agent-avatar-outline, transparent);
+  stroke-width: calc(var(--agent-avatar-outline-width, 1.5px) * 2);
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="daruma"] .neo-charm-body {
+  animation: neo-charm-tumbler-sway var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="lantern"] .neo-charm-body {
+  animation: neo-charm-lantern-swing var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="maneki"] .neo-charm-body {
+  animation: neo-charm-ear-tilt var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="auspicious-cloud"] .neo-charm-body {
+  animation: neo-charm-cloud-float var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="ingot"] .neo-charm-body {
+  animation: neo-charm-ingot-hop var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="bamboo-sprout"] .neo-charm-body {
+  animation: neo-charm-leaf-nod var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="koi"] .neo-charm-body {
+  animation: neo-charm-koi-wag var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+.neo-charm-svg[data-micro-motion="signature"][data-neo-charm="fan"] .neo-charm-body {
+  animation: neo-charm-fan-wave var(--crewbot-duration-face-wobble) var(--crewbot-ease-standard) both;
+}
+
+.agent-avatar-bloub[data-micro-motion="bounce"] > .bloub-avatar-svg {
+  animation: avatar-micro-bounce var(--crewbot-duration-playful) var(--crewbot-ease-standard) both;
+}
+
+.agent-avatar-bloub[data-micro-motion="peek"] > .bloub-avatar-svg {
+  animation: avatar-micro-peek var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+.agent-avatar-bloub[data-micro-motion="sparkle"] > .bloub-avatar-svg {
+  animation: avatar-micro-sparkle var(--crewbot-duration-face-pulse) var(--crewbot-ease-standard) both;
+}
+
+.agent-avatar-bloub[data-micro-motion="nod"] > .bloub-avatar-svg {
+  animation: avatar-micro-nod var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+.agent-avatar-bloub[data-micro-motion="signature"] > .bloub-avatar-svg:not(.neo-charm-svg) {
+  animation: avatar-micro-peek var(--crewbot-duration-face-bounce) var(--crewbot-ease-standard) both;
+}
+
+@keyframes neo-charm-tumbler-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-7deg);
+  }
+  52% {
+    transform: rotate(6deg);
+  }
+  78% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes neo-charm-lantern-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  24% {
+    transform: rotate(-6.5deg);
+  }
+  56% {
+    transform: rotate(5.5deg);
+  }
+  80% {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@keyframes neo-charm-ear-tilt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  28% {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+  66% {
+    transform: translateY(-2px) rotate(4.5deg);
+  }
+}
+
+@keyframes neo-charm-cloud-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-9px) scale(1.02);
+  }
+}
+
+@keyframes neo-charm-ingot-hop {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+  }
+  18% {
+    transform: translateY(2px) scaleX(1.06) scaleY(0.94);
+  }
+  46% {
+    transform: translateY(-12px) scaleX(0.96) scaleY(1.05);
+  }
+  76% {
+    transform: translateY(1px) scaleX(1.03) scaleY(0.97);
+  }
+}
+
+@keyframes neo-charm-leaf-nod {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  28% {
+    transform: rotate(5.5deg) scaleY(1.03);
+  }
+  64% {
+    transform: rotate(-4deg) scaleY(0.99);
+  }
+}
+
+@keyframes neo-charm-koi-wag {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  24% {
+    transform: translateX(-4px) rotate(-6deg);
+  }
+  52% {
+    transform: translateX(4px) rotate(6deg);
+  }
+  78% {
+    transform: translateX(-2px) rotate(-2.5deg);
+  }
+}
+
+@keyframes neo-charm-fan-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(-7deg);
+  }
+  64% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes avatar-micro-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  36% {
+    transform: translateY(-2.5px) scale(1.07);
+  }
+  72% {
+    transform: translateY(0.5px) scale(0.98);
+  }
+}
+
+@keyframes avatar-micro-peek {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-1.5px) rotate(-4.5deg);
+  }
+  68% {
+    transform: translateY(-1px) rotate(2.5deg);
+  }
+}
+
+@keyframes avatar-micro-sparkle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(-2px) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+@keyframes avatar-micro-nod {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  35% {
+    transform: translateY(2px) scaleY(0.96);
+  }
+  70% {
+    transform: translateY(-1px) scaleY(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neo-charm-svg .neo-charm-body,
+  .agent-avatar-bloub[data-micro-motion] > .bloub-avatar-svg {
+    animation: none;
+    transform: none;
+  }
+}

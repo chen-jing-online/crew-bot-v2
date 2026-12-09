@@ -1,0 +1,8 @@
+# Rotates the container logs of the crew bot instances. crewbot-logrotate.timer starts it.
+# `crewbot-instance setup` installs it. See docs/docker.md#logs.
+[Unit]
+Description=Rotate the container logs of the crew bot instances
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/logrotate --state /var/lib/logrotate/crewbot-docker.status /etc/crewbot-docker/logrotate.conf

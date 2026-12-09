@@ -1,0 +1,70 @@
+import { defineMessages } from "../../message";
+
+export const messages = defineMessages("knowledgeChat", {
+  "knowledgeChat.picker.triggerLabel": "Knowledge bases",
+  "knowledgeChat.picker.triggerWithCount": "Knowledge ({count})",
+  "knowledgeChat.picker.triggerDisabled": "Knowledge off",
+  "knowledgeChat.picker.title": "Mount knowledge bases",
+  "knowledgeChat.picker.searchPlaceholder": "Search knowledge bases…",
+  "knowledgeChat.picker.searchLabel": "Search knowledge bases",
+  "knowledgeChat.picker.empty": "No knowledge bases yet.",
+  "knowledgeChat.picker.noMatches": "No matching knowledge bases.",
+  "knowledgeChat.picker.defaultTag": "Default",
+  "knowledgeChat.picker.docCount": "{count} docs",
+  "knowledgeChat.picker.disableForTurn": "No KB this turn",
+  "knowledgeChat.picker.resetDefault": "Restore defaults",
+  "knowledgeChat.picker.openWorkbench": "Manage knowledge bases",
+  "knowledgeChat.picker.loading": "Loading knowledge bases…",
+
+  "knowledgeChat.pills.groupLabel": "Mounted knowledge bases",
+  "knowledgeChat.pills.remove": "Remove {name} from this conversation",
+  "knowledgeChat.pills.disabledBadge": "Knowledge off this turn",
+  "knowledgeChat.pills.restoreDefault": "Restore defaults",
+  "knowledgeChat.pills.countBadge": "{count} KB",
+
+  "knowledgeChat.trace.groupLabel": "Knowledge bases used",
+  "knowledgeChat.trace.noneUsed": "No knowledge base mounted",
+  "knowledgeChat.replyTrace.searched": "Searched {names} · {count} chunks",
+  "knowledgeChat.replyTrace.searchedFallback": "Searched knowledge base · {count} chunks",
+  "knowledgeChat.replyTrace.nameSeparator": ", ",
+
+  "knowledgeChat.cite.openSource": "Open citation {index}: {title}",
+  "knowledgeChat.cite.pageSingle": "p.{page}",
+  "knowledgeChat.cite.pageRange": "p.{start}–{end}",
+  "knowledgeChat.cite.stripHeading": "Sources ({count})",
+  "knowledgeChat.cite.stripToggleShow": "Show all {count} sources",
+  "knowledgeChat.cite.stripToggleHide": "Collapse sources",
+  "knowledgeChat.cite.panelTitle": "Citation source",
+  "knowledgeChat.cite.panelClose": "Close citation preview",
+  "knowledgeChat.cite.previewUnavailable": "Connect to a host with knowledge base support to preview this citation.",
+
+  "knowledgeChat.agentSettings.nav": "Knowledge",
+  "knowledgeChat.agentSettings.title": "Default knowledge bases",
+  "knowledgeChat.agentSettings.description":
+    "Choose which knowledge bases this assistant mounts by default when answering questions.",
+  "knowledgeChat.agentSettings.defaultOpenHint": "Always included (workspace default)",
+  "knowledgeChat.agentSettings.empty": "No knowledge bases available yet.",
+  "knowledgeChat.agentSettings.openWorkbench": "Open Knowledge Base",
+  "knowledgeChat.agentSettings.loading": "Loading knowledge bases…",
+  "knowledgeChat.agentSettings.saveFailed": "Could not update default knowledge bases.",
+  "knowledgeChat.agentSettings.readOnlyNotice": "Only a server owner or admin can change default knowledge bases.",
+
+  "knowledgeChat.channelPolicy.title": "Knowledge base policy",
+  "knowledgeChat.channelPolicy.description": "Control which knowledge bases agents in this channel may search.",
+  "knowledgeChat.channelPolicy.modeLabel": "Channel knowledge policy",
+  "knowledgeChat.channelPolicy.mode.INHERIT_BOT": "Inherit assistant defaults",
+  "knowledgeChat.channelPolicy.mode.RESTRICT_ALLOWLIST": "Restrict to allowlist",
+  "knowledgeChat.channelPolicy.mode.DENY_ALL": "Deny all knowledge bases",
+  "knowledgeChat.channelPolicy.modeHint.INHERIT_BOT":
+    "Each assistant uses its own bound and workspace-default knowledge bases.",
+  "knowledgeChat.channelPolicy.modeHint.RESTRICT_ALLOWLIST":
+    "Only the selected knowledge bases below can be searched in this channel.",
+  "knowledgeChat.channelPolicy.modeHint.DENY_ALL":
+    "Knowledge base retrieval is disabled for every turn in this channel.",
+  "knowledgeChat.channelPolicy.allowlistTitle": "Allowed knowledge bases",
+  "knowledgeChat.channelPolicy.allowlistEmpty": "Select at least one knowledge base to allow in this channel.",
+  "knowledgeChat.channelPolicy.noBases": "No knowledge bases have been created yet.",
+  "knowledgeChat.channelPolicy.saveFailed": "Could not save channel knowledge policy.",
+  "knowledgeChat.channelPolicy.saving": "Saving…",
+  "knowledgeChat.channelPolicy.saved": "Saved",
+});
